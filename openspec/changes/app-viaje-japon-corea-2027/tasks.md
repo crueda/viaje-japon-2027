@@ -49,8 +49,8 @@
 
 - [x] 6.1 `docs/.nojekyll`, `manifest.webmanifest`, `sw.js` y cabecera de "fichero generado" en `docs/index.html`
 - [x] 6.2 `README.md` con el flujo de trabajo y `CLAUDE.md` con las instrucciones de re-planificación
-- [ ] 6.3 Commit y push a `main`
-- [ ] 6.4 Activar GitHub Pages con origen `/docs` y comprobar que el sitio responde (lo tiene que hacer Carlos en los ajustes del repo)
+- [x] 6.3 Commit y push a `main`
+- [x] 6.4 Activar GitHub Pages con origen `/docs` y comprobar que el sitio responde
 
 ## 7. Pendiente de Carlos (no bloquea esta entrega)
 
