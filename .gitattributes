@@ -1,0 +1,19 @@
+# Todo en LF, dentro y fuera del repo.
+#
+# Esto no es cosmético: el build inyecta datos en src/app.template.html y el
+# docs/index.html resultante se versiona. Si Windows convirtiera a CRLF al hacer
+# checkout, el mismo build daría un fichero distinto en cada máquina y el
+# "dos builds seguidos son idénticos" dejaría de valer.
+* text=auto eol=lf
+
+# Binarios, por si algún día entra alguno.
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+
+# El artefacto generado: no ensuciar los diffs ni las estadísticas del repo.
+docs/index.html linguist-generated=true
+docs/sw.js      linguist-generated=true
+data/wishlist.json linguist-generated=true
+data/cobertura.md  linguist-generated=true

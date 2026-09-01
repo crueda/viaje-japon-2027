@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Itinerario día a día de Japón y Corea del Sur, julio de 2027. Funciona sin conexión.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japón 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Japón + Corea 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23bc002d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23bc002d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ─────────────────────────────── tokens ─────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #f7f5f2;
+  --bg-soft: #efece7;
+  --card: #ffffff;
+  --card-2: #faf8f5;
+  --line: #e3ded6;
+  --line-soft: #eee9e1;
+  --ink: #1d2024;
+  --ink-2: #4a5057;
+  --ink-3: #7c848d;
+  --accent: #bc002d;          /* rojo del sol naciente */
+  --accent-ink: #ffffff;
+  --jp: #bc002d;
+  --kr: #0f4c9e;
+  --es: #b8860b;
+  --ok: #15803d;
+  --warn: #b45309;
+  --warn-bg: #fdf6e7;
+  --shadow: 0 1px 2px rgba(24,20,14,.06), 0 6px 20px rgba(24,20,14,.05);
+  --radius: 16px;
+  --nav-h: 60px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161a;
+  --bg-soft: #1a1d22;
+  --card: #1e2228;
+  --card-2: #23272e;
+  --line: #2e343c;
+  --line-soft: #262b32;
+  --ink: #eef1f4;
+  --ink-2: #b6bec7;
+  --ink-3: #838d97;
+  --accent: #ff5a72;
+  --accent-ink: #1a0409;
+  --jp: #ff5a72;
+  --kr: #6fa8ff;
+  --es: #e0b64a;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --warn-bg: #2b2313;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--font);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+a { color: var(--accent); text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+
+/* ─────────────────────────────── cabecera ───────────────────────────── */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.6) blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.top h1 { font-size: 16px; }
+.top .sub { color: var(--ink-3); font-size: 11.5px; margin-top: 1px; }
+.top .grow { flex: 1; min-width: 0; }
+.icon-btn {
+  width: 38px; height: 38px; flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 11px;
+  background: var(--card); font-size: 17px;
+}
+
+/* ────────────────────────────── contenedores ────────────────────────── */
+main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 14px; margin-bottom: 12px;
+}
+.card.flat { box-shadow: none; background: var(--card-2); }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px;
+}
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; color: var(--ink-3); }
+.row { display: flex; gap: 10px; align-items: center; }
+.wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.sep { height: 1px; background: var(--line-soft); margin: 12px -14px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-2); white-space: nowrap;
+}
+.chip.jp { color: var(--jp); border-color: color-mix(in srgb, var(--jp) 35%, var(--line)); }
+.chip.kr { color: var(--kr); border-color: color-mix(in srgb, var(--kr) 35%, var(--line)); }
+.chip.es { color: var(--es); border-color: color-mix(in srgb, var(--es) 35%, var(--line)); }
+.chip.mine { font-size: 10.5px; color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+  background: color-mix(in srgb, var(--ok) 8%, var(--card)); }
+.badge-verify {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--warn-bg); color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.note {
+  background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+  border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-2);
+}
+.note b { color: var(--ink); }
+.quote {
+  border-left: 3px solid var(--accent); padding: 2px 0 2px 11px;
+  font-size: 13.5px; color: var(--ink-2);
+}
+
+/* ──────────────────────────────── Hoy ──────────────────────────────── */
+.hero {
+  background: linear-gradient(140deg,
+    color-mix(in srgb, var(--accent) 12%, var(--card)),
+    var(--card) 65%);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  border-radius: 20px; padding: 20px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.count { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--accent); }
+.count-unit { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 6px; }
+.people { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.person {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px; font-size: 12.5px;
+}
+
+/* ─────────────────────────────── Días ─────────────────────────────── */
+.strip-wrap { position: sticky; top: calc(env(safe-area-inset-top) + 59px); z-index: 30;
+  margin: -14px -14px 12px; padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
+.strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.strip::-webkit-scrollbar { display: none; }
+.pill {
+  flex: none; width: 58px; padding: 7px 0 8px; text-align: center;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--card);
+  transition: transform .12s ease;
+}
+.pill .n { font-size: 15px; font-weight: 700; }
+.pill .d { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+.pill .e { font-size: 14px; }
+.pill[aria-current="true"] {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+.pill[aria-current="true"] .d { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
+.pill.is-today::after {
+  content: ''; display: block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--ok); margin: 3px auto 0;
+}
+.day-nav { display: flex; gap: 8px; margin-bottom: 12px; }
+.day-nav button {
+  flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); font-size: 13px; color: var(--ink-2);
+}
+.day-nav button:disabled { opacity: .4; }
+
+.acts { list-style: none; margin: 0; padding: 0; }
+.acts li {
+  position: relative; padding: 6px 0 6px 20px; font-size: 14.5px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.acts li:last-child { border-bottom: 0; }
+.acts li::before {
+  content: ''; position: absolute; left: 4px; top: 14px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3);
+}
+.acts li.hl { font-weight: 600; }
+.acts li.hl::before { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.place {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--line-soft);
+}
+.place:last-child { border-bottom: 0; }
+.place .body { flex: 1; min-width: 0; }
+.place .name { font-weight: 600; font-size: 14px; }
+.place .desc { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+.map-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  color: var(--accent);
+}
+.map-btn.naver { color: var(--kr); background: color-mix(in srgb, var(--kr) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--kr) 28%, var(--line)); }
+
+/* ─────────────────────────────── Ruta ─────────────────────────────── */
+.tl { position: relative; padding-left: 26px; }
+.tl::before {
+  content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line);
+}
+.leg { position: relative; margin-bottom: 10px; }
+.leg::before {
+  content: ''; position: absolute; left: -22px; top: 16px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--accent);
+}
+.leg.kr::before { border-color: var(--kr); }
+.leg.es::before { border-color: var(--es); }
+.leg button {
+  width: 100%; text-align: left; display: flex; gap: 10px; align-items: center;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px; box-shadow: var(--shadow);
+}
+.leg .em { font-size: 22px; flex: none; }
+.leg .name { font-weight: 700; font-size: 15px; }
+.leg .meta { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.leg .go { color: var(--ink-3); font-size: 18px; flex: none; }
+
+/* ────────────────────────────── Cambio ────────────────────────────── */
+.seg { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 3px; }
+.seg button { flex: 1; padding: 8px 4px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.conv { display: grid; gap: 8px; margin-top: 12px; }
+.conv-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card-2); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px;
+}
+.conv-row .cur { font-size: 13px; font-weight: 700; color: var(--ink-3); width: 42px; flex: none; }
+.conv-row input {
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--ink);
+  font: 700 24px/1.2 var(--font); text-align: right; letter-spacing: -.02em;
+}
+.conv-row input:focus { outline: none; }
+.conv-row.out input { color: var(--accent); }
+.swap { display: grid; place-items: center; margin: -4px 0; }
+.swap button { width: 34px; height: 34px; border-radius: 50%; background: var(--card);
+  border: 1px solid var(--line); font-size: 14px; }
+.rate-state { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.dot.live { background: var(--ok); }
+.dot.cache { background: var(--warn); }
+.dot.offline { background: var(--ink-3); }
+table.ref { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.ref td { padding: 8px 4px; border-bottom: 1px solid var(--line-soft); }
+table.ref tr:last-child td { border-bottom: 0; }
+table.ref td:last-child { text-align: right; font-weight: 700; }
+
+/* ─────────────────────────────── Info ─────────────────────────────── */
+details.acc { background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
+details.acc > summary {
+  list-style: none; cursor: pointer; padding: 14px;
+  display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px;
+}
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::after { content: '▾'; margin-left: auto; color: var(--ink-3); font-size: 12px; }
+details.acc[open] > summary::after { content: '▴'; }
+details.acc > summary .em { font-size: 18px; }
+.acc-body { padding: 0 14px 14px; }
+.kv { padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+.kv:last-child { border-bottom: 0; }
+.kv .k { font-weight: 600; font-size: 14px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.kv .v { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+ul.plain { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+ul.plain li { margin: 5px 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft); }
+.check:last-child { border-bottom: 0; }
+.check input { width: 21px; height: 21px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.check .t { font-size: 14px; }
+.check .w { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.check.done .t { text-decoration: line-through; color: var(--ink-3); }
+.phrase { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.phrase:last-child { border-bottom: 0; }
+.phrase .es { font-size: 13px; color: var(--ink-3); }
+.phrase .loc { font-size: 16px; font-weight: 600; }
+.phrase .pron { font-size: 12.5px; color: var(--ink-2); font-style: italic; }
+.bars { display: grid; gap: 8px; }
+.bar-row { font-size: 13.5px; }
+.bar { height: 7px; border-radius: 99px; background: var(--bg-soft); margin-top: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+/* ─────────────────────────── navegación / modal ───────────────────── */
+nav.bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--line);
+}
+nav.bottom button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 10.5px; color: var(--ink-3); font-weight: 600;
+}
+nav.bottom button .em { font-size: 19px; line-height: 1; filter: grayscale(1) opacity(.65); }
+nav.bottom button[aria-current="true"] { color: var(--accent); }
+nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY(-1px); }
+
+#modal { position: fixed; inset: 0; z-index: 60; display: none; }
+#modal.open { display: block; }
+#modal .veil { position: absolute; inset: 0; background: rgba(10,10,12,.5); backdrop-filter: blur(2px); }
+#modal .sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: 86vh; overflow-y: auto;
+  background: var(--bg); border-radius: 20px 20px 0 0;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+  max-width: 720px; margin: 0 auto;
+}
+#modal .handle { width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 14px; }
+#modal h2 { font-size: 20px; margin-bottom: 12px; display: flex; gap: 9px; align-items: center; }
+.city-item { display: flex; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; color: var(--ink-2); }
+.city-item:last-child { border-bottom: 0; }
+.city-item .ic { font-size: 17px; flex: none; width: 22px; text-align: center; }
+.city-item b { color: var(--ink); }
+
+@media (min-width: 640px) { main { padding-left: 20px; padding-right: 20px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="grow">
+    <h1 id="app-title">Japón + Corea 2027</h1>
+    <div class="sub" id="app-sub"></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+</header>
+
+<main>
+  <section id="tab-hoy" class="tab"></section>
+  <section id="tab-dias" class="tab" hidden></section>
+  <section id="tab-ruta" class="tab" hidden></section>
+  <section id="tab-cambio" class="tab" hidden></section>
+  <section id="tab-info" class="tab" hidden></section>
+</main>
+
+<nav class="bottom" id="nav"></nav>
+
+<div id="modal" aria-hidden="true">
+  <div class="veil" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="handle"></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* @@TRIP_DATA_START@@ */
+const TRIP = {};
+/* @@TRIP_DATA_END@@ */
+
+(function () {
+  'use strict';
+
+  // ───────────────────────────────────────────────────────── utilidades
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // El texto de trip.json es nuestro y lleva <b> a propósito: se inyecta tal cual.
+  const rich = (s) => String(s == null ? '' : s);
+
+  // Almacenamiento tolerante: si localStorage falla (Safari privado, cuota,
+  // ajustes que bloquean datos de sitio), la app sigue funcionando en memoria.
+  const store = (function () {
+    const mem = new Map();
+    let ok = true;
+    try {
+      const k = '__vj_probe__';
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+    } catch (_) { ok = false; }
+    return {
+      available: ok,
+      get(key, fallback) {
+        try {
+          const raw = ok ? localStorage.getItem(key) : (mem.has(key) ? mem.get(key) : null);
+          return raw == null ? fallback : JSON.parse(raw);
+        } catch (_) { return fallback; }
+      },
+      set(key, value) {
+        const raw = JSON.stringify(value);
+        try { if (ok) { localStorage.setItem(key, raw); return true; } } catch (_) { ok = false; }
+        mem.set(key, raw);
+        return false;
+      },
+    };
+  })();
+
+  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', day: 'vj2027.day', prep: 'vj2027.prep', rates: 'vj2027.rates', cur: 'vj2027.cur' };
+
+  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const DOW3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+  // Fechas ISO tratadas como civiles (sin zona): evita el clásico salto de un día.
+  const parseISO = (iso) => {
+    const [y, m, d] = String(iso).split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const todayISO = () => {
+    const n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  };
+  const dayDiff = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
+  const fmtLong = (iso) => { const d = parseISO(iso); return DOW[d.getDay()] + ' ' + d.getDate() + ' de ' + MONTHS[d.getMonth()]; };
+  const fmtShort = (iso) => { const d = parseISO(iso); return DOW3[d.getDay()] + ' ' + d.getDate(); };
+  const plural = (n, one, many) => n === 1 ? one : many;
+
+  const nf = (n, dec) => {
+    try { return n.toLocaleString('es-ES', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec == null ? 0 : dec }); }
+    catch (_) { return String(Math.round(n)); }
+  };
+
+  const mapsUrl = (place) => place.url
+    ? place.url
+    : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.q || place.name);
+  const naverUrl = (place) => 'https://map.naver.com/p/search/' + encodeURIComponent(place.q || place.name);
+
+  const verifyBadge = (note) =>
+    '<span class="badge-verify" title="' + esc(note || 'Dato de referencia 2026: verificar antes del viaje') + '">⚠ verificar</span>';
+
+  const TYPE_LABEL = { fly: '✈️ vuelo', arrive: '🛬 llegada', train: '🚄 tren', ferry: '⛴️ ferri', drive: '🚗 coche' };
+  const COUNTRY_LABEL = { jp: '🇯🇵 Japón', kr: '🇰🇷 Corea', es: '🇪🇸 España' };
+
+  const days = TRIP.days || [];
+  const meta = TRIP.meta || {};
+
+  // ─────────────────────────────────────────────────────────── tema
+
+  const themeBtn = $('#theme-btn');
+  function applyTheme(mode) {
+    // mode: 'light' | 'dark' | 'auto' (auto = respetar el sistema)
+    const root = document.documentElement;
+    if (mode === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    themeBtn.textContent = mode === 'auto' ? '◐' : (mode === 'dark' ? '☾' : '☀');
+    themeBtn.title = mode === 'auto' ? 'Tema: el del sistema' : (mode === 'dark' ? 'Tema: oscuro' : 'Tema: claro');
+  }
+  let theme = store.get(K.theme, 'auto');
+  applyTheme(theme);
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'auto' ? 'light' : (theme === 'light' ? 'dark' : 'auto');
+    store.set(K.theme, theme);
+    applyTheme(theme);
+  });
+
+  // ─────────────────────────────────────────────────────── pestañas
+
+  const TABS = [
+    { id: 'hoy', em: '📍', label: 'Hoy' },
+    { id: 'dias', em: '📅', label: 'Días' },
+    { id: 'ruta', em: '🗺️', label: 'Ruta' },
+    { id: 'cambio', em: '💱', label: 'Cambio' },
+    { id: 'info', em: 'ℹ️', label: 'Info' },
+  ];
+  const nav = $('#nav');
+  let current = store.get(K.tab, 'hoy');
+  if (!TABS.some(t => t.id === current)) current = 'hoy';
+
+  TABS.forEach(t => {
+    const b = el('button', null, '<span class="em">' + t.em + '</span><span>' + t.label + '</span>');
+    b.dataset.tab = t.id;
+    b.addEventListener('click', () => show(t.id));
+    nav.appendChild(b);
+  });
+
+  function show(id) {
+    current = id;
+    store.set(K.tab, id);
+    TABS.forEach(t => {
+      $('#tab-' + t.id).hidden = t.id !== id;
+      nav.querySelector('[data-tab="' + t.id + '"]').setAttribute('aria-current', String(t.id === id));
+    });
+    toTop();
+    if (id === 'dias') scrollStripToSelected();
+  }
+
+  // ────────────────────────────────────────────────────────── modal
+
+  const modal = $('#modal');
+  const modalBody = $('#modal-body');
+  function openModal(html) {
+    modalBody.innerHTML = html;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ──────────────────────────────────────────── bloques reutilizables
+
+  function placesBlock(list, title, dayCountry) {
+    if (!list || !list.length) return '';
+    let h = '<div class="eyebrow">' + title + '</div>';
+    for (const pl of list) {
+      h += '<div class="place"><div class="body">' +
+        '<div class="name">' + esc(pl.name) +
+        // Lo que salió de los Markdown de Drive se distingue de lo que propuse yo.
+        (pl.wish ? ' <span class="chip mine" title="Sale de tus notas de Drive">✍️ de tus notas</span>' : '') +
+        '</div>' +
+        (pl.desc ? '<div class="desc">' + rich(pl.desc) + '</div>' : '') +
+        '</div>' +
+        '<a class="map-btn" target="_blank" rel="noopener" href="' + esc(mapsUrl(pl)) + '">🗺️ Mapa</a>' +
+        // En Corea, Google Maps tiene la navegación restringida: Naver es el que funciona.
+        (dayCountry === 'kr' ? '<a class="map-btn naver" target="_blank" rel="noopener" href="' + esc(naverUrl(pl)) + '">N</a>' : '') +
+        '</div>';
+    }
+    return h;
+  }
+
+  function dayCard(d) {
+    const chips = [
+      '<span class="chip ' + d.country + '">' + (COUNTRY_LABEL[d.country] || d.country) + '</span>',
+      ...(d.type || []).map(t => '<span class="chip">' + (TYPE_LABEL[t] || esc(t)) + '</span>'),
+    ].join('');
+
+    let h = '';
+    h += '<div class="card">';
+    h += '<div class="tiny">Día ' + d.id + ' de ' + days.length + ' · ' + fmtLong(d.date) + '</div>';
+    h += '<h2 style="font-size:21px;margin:6px 0 8px">' + d.emoji + ' ' + esc(d.title) + '</h2>';
+    h += '<div class="wrap">' + chips + '</div>';
+
+    if (d.activities && d.activities.length) {
+      h += '<div class="sep"></div><div class="eyebrow">El plan</div><ul class="acts">';
+      for (const a of d.activities) h += '<li class="' + (a.highlight ? 'hl' : '') + '">' + rich(a.text) + '</li>';
+      h += '</ul>';
+    }
+    if (d.places && d.places.length) h += '<div class="sep"></div>' + placesBlock(d.places, 'Lugares', d.country);
+    if (d.food && d.food.length) h += '<div class="sep"></div>' + placesBlock(d.food, 'Comer', d.country);
+
+    if (d.indoor) h += '<div class="sep"></div><div class="eyebrow">Si aprieta el calor (o llueve)</div><div class="small muted">🏛️ ' + rich(d.indoor) + '</div>';
+    if (d.sleep) {
+      h += '<div class="sep"></div><div class="eyebrow">Dónde dormís</div>' +
+        '<div class="small"><b>🛏️ ' + esc(d.sleep) + '</b></div>' +
+        (d.sleepDetail ? '<div class="tiny" style="margin-top:3px">' + rich(d.sleepDetail) + '</div>' : '');
+    }
+    h += '</div>';
+
+    if (d.note) h += '<div class="card flat"><div class="eyebrow">Cómo llevar el día</div><div class="small muted">' + rich(d.note) + '</div></div>';
+    if (d.tip) h += '<div class="card flat"><div class="eyebrow">Truco</div><div class="quote">💡 ' + rich(d.tip) + '</div></div>';
+    if (d.warn) h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">⚠️ ' + rich(d.warn) + '</div></div>';
+    return h;
+  }
+
+  // ──────────────────────────────────────────────────────── pestaña Hoy
+
+  function renderHoy() {
+    const t = todayISO();
+    const toStart = dayDiff(t, meta.start);
+    const idx = days.findIndex(d => d.date === t);
+    let h = '';
+
+    h += '<div class="hero">';
+    if (idx >= 0) {
+      h += '<div class="eyebrow" style="color:var(--accent)">Hoy es el día ' + days[idx].id + '</div>';
+      h += '<div style="font-size:26px;font-weight:800;letter-spacing:-.03em">' + days[idx].emoji + ' ' + esc(days[idx].title) + '</div>';
+      h += '<div class="count-unit">' + fmtLong(t) + ' · quedan ' + (days.length - days[idx].id) + ' ' + plural(days.length - days[idx].id, 'día', 'días') + '</div>';
+    } else if (toStart > 0) {
+      h += '<div class="eyebrow" style="color:var(--accent)">Cuenta atrás</div>';
+      h += '<div class="count">' + toStart + '</div>';
+      h += '<div class="count-unit">' + plural(toStart, 'día para el viaje', 'días para el viaje') + '</div>';
+      h += '<div class="tiny" style="margin-top:8px">Salida el ' + fmtLong(meta.start) + '</div>';
+    } else {
+      h += '<div class="eyebrow" style="color:var(--accent)">Viaje completado</div>';
+      h += '<div style="font-size:26px;font-weight:800">🎉 25 días de Japón y Corea</div>';
+      h += '<div class="count-unit">Del ' + fmtLong(meta.start) + ' al ' + fmtLong(meta.end) + '</div>';
+    }
+    if (meta.travelers && meta.travelers.length) {
+      h += '<div class="people">' + meta.travelers
+        .map(p => '<span class="person">' + p.emoji + ' <b>' + esc(p.name) + '</b> <span class="tiny">' + esc(p.role) + '</span></span>')
+        .join('') + '</div>';
+    }
+    h += '</div>';
+
+    if (!meta.datesConfirmed && meta.datesNote) {
+      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note"><b>Fechas sin confirmar.</b> ' + rich(meta.datesNote) + '</div></div>';
+    }
+
+    if (idx >= 0) {
+      h += dayCard(days[idx]);
+      if (days[idx + 1]) {
+        h += '<div class="card flat"><div class="eyebrow">Mañana</div><div class="small"><b>' + days[idx + 1].emoji + ' ' + esc(days[idx + 1].title) + '</b></div><div class="tiny">' + fmtLong(days[idx + 1].date) + '</div></div>';
+      }
+    } else if (toStart > 0) {
+      h += '<div class="card"><div class="eyebrow">Empieza así</div>' + dayStub(days[0]) + dayStub(days[1]) + dayStub(days[2]) + '</div>';
+      const pend = (TRIP.prep || []).filter(x => !prepState[x.id]);
+      h += '<div class="card"><div class="eyebrow">Lo siguiente que toca</div>';
+      if (!pend.length) h += '<div class="small muted">Todo hecho. 🎉</div>';
+      for (const x of pend.slice(0, 4)) {
+        h += '<div class="kv"><div class="k">' + rich(x.text) + '</div><div class="v">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</div></div>';
+      }
+      if (pend.length > 4) h += '<div class="tiny" style="margin-top:8px">y ' + (pend.length - 4) + ' cosa(s) más en la pestaña Info → Preparativos.</div>';
+      h += '</div>';
+    }
+
+    $('#tab-hoy').innerHTML = h;
+  }
+
+  const dayStub = (d) => d ? '<div class="kv"><div class="k">' + d.emoji + ' ' + esc(d.title) + '</div><div class="v">' + fmtLong(d.date) + '</div></div>' : '';
+
+  // ─────────────────────────────────────────────────────── pestaña Días
+
+  let selected = store.get(K.day, null);
+  if (!days.some(d => d.id === selected)) {
+    const idx = days.findIndex(d => d.date === todayISO());
+    selected = idx >= 0 ? days[idx].id : 1;
+  }
+
+  function renderDias() {
+    const t = todayISO();
+    let strip = '<div class="strip-wrap"><div class="strip" id="strip">';
+    for (const d of days) {
+      strip += '<button class="pill' + (d.date === t ? ' is-today' : '') + '" data-day="' + d.id + '"' +
+        ' aria-current="' + (d.id === selected ? 'true' : 'false') + '">' +
+        '<div class="e">' + d.emoji + '</div><div class="n">' + d.id + '</div><div class="d">' + fmtShort(d.date) + '</div></button>';
+    }
+    strip += '</div></div>';
+
+    const d = days.find(x => x.id === selected) || days[0];
+    const i = days.indexOf(d);
+    const navBtns = '<div class="day-nav">' +
+      '<button data-go="' + (d.id - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← ' + (days[i - 1] ? 'Día ' + days[i - 1].id : '') + '</button>' +
+      '<button data-go="' + (d.id + 1) + '"' + (i === days.length - 1 ? ' disabled' : '') + '>' + (days[i + 1] ? 'Día ' + days[i + 1].id : '') + ' →</button>' +
+      '</div>';
+
+    $('#tab-dias').innerHTML = strip + dayCard(d) + navBtns;
+
+    $('#tab-dias').querySelectorAll('[data-day]').forEach(b => {
+      b.addEventListener('click', () => selectDay(Number(b.dataset.day)));
+    });
+    $('#tab-dias').querySelectorAll('[data-go]').forEach(b => {
+      b.addEventListener('click', () => selectDay(Number(b.dataset.go)));
+    });
+    scrollStripToSelected();
+  }
+
+  function selectDay(id) {
+    if (!days.some(d => d.id === id)) return;
+    selected = id;
+    store.set(K.day, id);
+    renderDias();
+    toTop();
+  }
+
+  // Centrar la tira de días es un adorno: si el navegador no trae scrollTo en
+  // elementos (Safari viejo, WebView raro), no puede tumbar el resto de la app.
+  function scrollStripToSelected() {
+    try {
+      const strip = $('#strip');
+      if (!strip) return;
+      const active = strip.querySelector('[aria-current="true"]');
+      if (!active) return;
+      const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+      if (typeof strip.scrollTo === 'function') strip.scrollTo({ left: left, behavior: 'smooth' });
+      else strip.scrollLeft = left;
+    } catch (_) {}
+  }
+
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  // ─────────────────────────────────────────────────────── pestaña Ruta
+
+  function renderRuta() {
+    // Días consecutivos en la misma ciudad = un tramo.
+    const legs = [];
+    for (const d of days) {
+      const last = legs[legs.length - 1];
+      if (last && last.city === d.city) { last.days.push(d); continue; }
+      legs.push({ city: d.city, country: d.country, days: [d] });
+    }
+
+    let h = '<div class="card flat"><div class="eyebrow">La ruta</div>' +
+      '<div class="small muted">De este a oeste y luego al sur, sin volver atrás. ' +
+      legs.length + ' tramos en ' + days.length + ' días. Toca una parada para ver cómo llegar, cómo moverte y los avisos.</div></div>';
+
+    h += '<div class="tl">';
+    legs.forEach(leg => {
+      const info = (TRIP.cities || {})[leg.city] || {};
+      const first = leg.days[0], last = leg.days[leg.days.length - 1];
+      const range = leg.days.length === 1 ? fmtShort(first.date) : fmtShort(first.date) + ' – ' + fmtShort(last.date);
+      const nights = leg.days.length;
+      h += '<div class="leg ' + leg.country + '"><button data-city="' + esc(leg.city) + '">' +
+        '<span class="em">' + (info.emoji || first.emoji) + '</span>' +
+        '<span style="flex:1;min-width:0">' +
+        '<span class="name">' + esc(info.name || first.location) + '</span>' +
+        '<span class="meta">' + range + ' · ' + nights + ' ' + plural(nights, 'día', 'días') +
+        ' · días ' + first.id + (nights > 1 ? '–' + last.id : '') + '</span></span>' +
+        '<span class="go">›</span></button></div>';
+    });
+    h += '</div>';
+
+    // Fichas que no son una parada de la ruta (el festival, por ejemplo).
+    const extra = Object.keys(TRIP.cities || {}).filter(k => !legs.some(l => l.city === k));
+    if (extra.length) {
+      h += '<div class="card"><div class="eyebrow">Además</div>';
+      for (const k of extra) {
+        const c = TRIP.cities[k];
+        h += '<div class="kv"><button data-city="' + esc(k) + '" style="text-align:left;width:100%">' +
+          '<div class="k">' + (c.emoji || '📌') + ' ' + esc(c.name) + ' <span class="tiny">ver ficha ›</span></div></button></div>';
+      }
+      h += '</div>';
+    }
+
+    $('#tab-ruta').innerHTML = h;
+    $('#tab-ruta').querySelectorAll('[data-city]').forEach(b => {
+      b.addEventListener('click', () => openCity(b.dataset.city));
+    });
+  }
+
+  function openCity(key) {
+    const c = (TRIP.cities || {})[key];
+    if (!c) return;
+    const inCity = days.filter(d => d.city === key);
+    let h = '<h2>' + (c.emoji || '📌') + ' ' + esc(c.name) + '</h2>';
+    if (inCity.length) {
+      h += '<div class="wrap" style="margin-bottom:12px">' +
+        inCity.map(d => '<button class="chip" data-jump="' + d.id + '">Día ' + d.id + ' · ' + fmtShort(d.date) + '</button>').join('') +
+        '</div>';
+    }
+    for (const it of c.items || []) {
+      h += '<div class="city-item"><span class="ic">' + (it.ic || '·') + '</span><span>' + rich(it.text) + '</span></div>';
+    }
+    h += '<button class="icon-btn" data-close style="width:100%;margin-top:16px;height:44px">Cerrar</button>';
+    openModal(h);
+    modalBody.querySelectorAll('[data-jump]').forEach(b => {
+      b.addEventListener('click', () => { closeModal(); selectDay(Number(b.dataset.jump)); show('dias'); });
+    });
+  }
+
+  // ───────────────────────────────────────────────────── pestaña Cambio
+
+  const ECB = 'https://data-api.ecb.europa.eu/service/data/EXR/D.JPY+KRW.EUR.SP00.A?format=csvdata&lastNObservations=1';
+  const CUR = {
+    JPY: { sym: '¥', name: 'yen japonés', flag: '🇯🇵', dec: 0, quick: [100, 500, 1000, 3000, 5000, 10000] },
+    KRW: { sym: '₩', name: 'won coreano', flag: '🇰🇷', dec: 0, quick: [1000, 5000, 10000, 30000, 50000, 100000] },
+  };
+
+  // Tres niveles: red → localStorage → valor compilado en el build.
+  // Un tipo de cambio viejo en silencio es peor que uno etiquetado como viejo.
+  let rates = { JPY: (TRIP.rates || {}).JPY, KRW: (TRIP.rates || {}).KRW, date: (TRIP.rates || {}).date, src: 'offline' };
+  const cached = store.get(K.rates, null);
+  if (cached && cached.JPY && cached.KRW) rates = { JPY: cached.JPY, KRW: cached.KRW, date: cached.date, src: 'cache' };
+
+  let cur = store.get(K.cur, 'JPY');
+  if (!CUR[cur]) cur = 'JPY';
+  let dir = 'toLocal';   // 'toLocal' = de euros a moneda local
+  let amount = 10;
+
+  function renderCambio() {
+    const c = CUR[cur];
+    const rate = rates[cur];
+    const STATE = {
+      live: ['live', 'Al día', 'Tipo de referencia del BCE de hoy.'],
+      cache: ['cache', 'Guardado', 'Último tipo que pude descargar. Sin conexión ahora mismo.'],
+      offline: ['offline', 'Sin conexión', 'Valor compilado en la app. Puede estar desfasado.'],
+    }[rates.src];
+
+    let h = '';
+    h += '<div class="card">';
+    h += '<div class="seg" id="cur-seg">' + Object.keys(CUR).map(k =>
+      '<button data-cur="' + k + '" aria-pressed="' + (k === cur) + '">' + CUR[k].flag + ' ' + k + '</button>').join('') + '</div>';
+
+    const localVal = dir === 'toLocal' ? amount * rate : amount;
+    const eurVal = dir === 'toLocal' ? amount : amount / rate;
+
+    h += '<div class="conv">';
+    const rowEur = '<div class="conv-row' + (dir === 'toLocal' ? '' : ' out') + '">' +
+      '<span class="cur">🇪🇺 EUR</span>' +
+      (dir === 'toLocal'
+        ? '<input id="in-amount" type="text" inputmode="decimal" value="' + nf(amount, 2).replace(/,00$/, '') + '" aria-label="Euros">'
+        : '<input value="' + nf(eurVal, 2) + '" readonly tabindex="-1" aria-label="Euros">') +
+      '</div>';
+    const rowLoc = '<div class="conv-row' + (dir === 'toLocal' ? ' out' : '') + '">' +
+      '<span class="cur">' + c.flag + ' ' + cur + '</span>' +
+      (dir === 'toLocal'
+        ? '<input value="' + nf(localVal, 0) + '" readonly tabindex="-1" aria-label="' + c.name + '">'
+        : '<input id="in-amount" type="text" inputmode="numeric" value="' + nf(amount, 0) + '" aria-label="' + c.name + '">') +
+      '</div>';
+
+    h += dir === 'toLocal' ? rowEur : rowLoc;
+    h += '<div class="swap"><button id="swap" title="Invertir">⇅</button></div>';
+    h += dir === 'toLocal' ? rowLoc : rowEur;
+    h += '</div>';
+
+    h += '<div class="rate-state"><span class="dot ' + STATE[0] + '"></span>' +
+      '<b>' + STATE[1] + '</b> · 1 € = ' + nf(rate, 2) + ' ' + cur +
+      (rates.date ? ' · ' + rates.date : '') + '</div>';
+    h += '<div class="tiny" style="margin-top:6px">' + STATE[2] + '</div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="eyebrow">De un vistazo</div><table class="ref">';
+    for (const q of c.quick) {
+      h += '<tr><td>' + c.sym + ' ' + nf(q, 0) + '</td><td>' + nf(q / rate, 2) + ' €</td></tr>';
+    }
+    h += '</table><div class="tiny" style="margin-top:8px">Esto es lo que de verdad se usa en una tienda: mirar, no teclear.</div></div>';
+
+    h += '<div class="card flat"><div class="eyebrow">Letra pequeña</div><div class="small muted">' +
+      'El BCE publica <b>tipos de referencia diarios</b>, no el tipo que te aplicará tu tarjeta. ' +
+      'Cuenta con un 1–3 % de diferencia según el banco, y rechaza siempre el «cobro en euros» que ofrecen los cajeros y datáfonos.' +
+      '</div></div>';
+
+    if (!store.available) {
+      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">Tu navegador no me deja guardar datos, así que el tipo de cambio y las marcas de la lista de preparativos se olvidan al cerrar.</div></div>';
+    }
+
+    $('#tab-cambio').innerHTML = h;
+
+    $('#cur-seg').querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => {
+      cur = b.dataset.cur; store.set(K.cur, cur); renderCambio();
+    }));
+    $('#swap').addEventListener('click', () => {
+      // Al invertir, se conserva el valor que se estaba viendo, no el número escrito.
+      amount = dir === 'toLocal' ? Math.round(amount * rate) : Math.round((amount / rate) * 100) / 100;
+      dir = dir === 'toLocal' ? 'toEur' : 'toLocal';
+      renderCambio();
+    });
+    const input = $('#in-amount');
+    input.addEventListener('input', () => {
+      const v = parseFloat(input.value.replace(/\./g, '').replace(',', '.'));
+      amount = isFinite(v) && v >= 0 ? v : 0;
+      const pos = input.selectionStart;
+      const rows = $('#tab-cambio').querySelectorAll('.conv-row input[readonly]');
+      const localVal2 = dir === 'toLocal' ? amount * rate : amount;
+      const eurVal2 = dir === 'toLocal' ? amount : amount / rate;
+      if (rows[0]) rows[0].value = dir === 'toLocal' ? nf(localVal2, 0) : nf(eurVal2, 2);
+      try { input.setSelectionRange(pos, pos); } catch (_) {}
+    });
+  }
+
+  function fetchRates() {
+    if (!navigator.onLine) return;
+    fetch(ECB, { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(csv => {
+        const lines = csv.trim().split(/\r?\n/);
+        const head = lines[0].split(',');
+        const iCur = head.indexOf('CURRENCY');
+        const iVal = head.indexOf('OBS_VALUE');
+        const iDate = head.indexOf('TIME_PERIOD');
+        if (iCur < 0 || iVal < 0) throw new Error('CSV del BCE con otro formato');
+        const got = {};
+        let date = '';
+        for (const line of lines.slice(1)) {
+          const f = line.split(',');
+          const v = parseFloat(f[iVal]);
+          if (CUR[f[iCur]] && isFinite(v)) { got[f[iCur]] = v; if (iDate >= 0) date = f[iDate]; }
+        }
+        if (!got.JPY || !got.KRW) throw new Error('faltan divisas en la respuesta');
+        rates = { JPY: got.JPY, KRW: got.KRW, date: date || rates.date, src: 'live' };
+        store.set(K.rates, { JPY: rates.JPY, KRW: rates.KRW, date: rates.date });
+        // Repintar siempre, no solo si la pestaña está a la vista: el tipo llega
+        // después del arranque y si no, la pestaña se queda con el valor viejo
+        // hasta que toques algo.
+        renderCambio();
+      })
+      .catch(() => { /* silencio: ya hay caché o valor compilado, y el estado lo dice */ });
+  }
+
+  // ─────────────────────────────────────────────────────── pestaña Info
+
+  let prepState = store.get(K.prep, {});
+
+  const acc = (em, title, body, open) =>
+    '<details class="acc"' + (open ? ' open' : '') + '><summary><span class="em">' + em + '</span>' + title + '</summary>' +
+    '<div class="acc-body">' + body + '</div></details>';
+
+  function renderInfo() {
+    let h = '';
+
+    // ── Preparativos
+    const done = (TRIP.prep || []).filter(x => prepState[x.id]).length;
+    let prep = '<div class="tiny" style="margin-bottom:10px">' + done + ' de ' + (TRIP.prep || []).length + ' hechos</div>';
+    prep += '<div class="bar" style="margin-bottom:12px"><i style="width:' + ((TRIP.prep || []).length ? done / TRIP.prep.length * 100 : 0) + '%"></i></div>';
+    for (const x of TRIP.prep || []) {
+      const on = !!prepState[x.id];
+      prep += '<label class="check' + (on ? ' done' : '') + '">' +
+        '<input type="checkbox" data-prep="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span><span class="t">' + rich(x.text) + '</span>' +
+        '<span class="w">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</span></span></label>';
+    }
+    h += acc('✅', 'Preparativos', prep, true);
+
+    // ── Vuelos
+    const fl = TRIP.flights || {};
+    let flh = fl.note ? '<div class="note" style="margin-bottom:12px">' + rich(fl.note) + '</div>' : '';
+    for (const leg of fl.legs || []) {
+      flh += '<div class="kv"><div class="k">✈️ ' + esc(leg.leg) +
+        (leg.route ? ' <span class="chip">' + esc(leg.route) + '</span>' : '') +
+        (leg.verify ? ' ' + verifyBadge(leg.verifyNote) : '') +
+        (leg.booked ? ' <span class="chip" style="color:var(--ok)">reservado</span>' : ' <span class="chip">sin reservar</span>') +
+        '</div>' +
+        '<div class="v"><b>' + esc(leg.date) + '</b> — ' + rich(leg.detail) +
+        (leg.options ? '<br><span class="tiny">' + rich(leg.options) + '</span>' : '') +
+        (leg.verifyNote && leg.verify ? '<br><span class="tiny">⚠ ' + rich(leg.verifyNote) + '</span>' : '') +
+        '</div></div>';
+    }
+    if (fl.tips && fl.tips.length) flh += '<div class="sep"></div><ul class="plain">' + fl.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('✈️', 'Vuelos', flh);
+
+    // ── Alojamiento
+    const lo = TRIP.lodging || {};
+    let loh = lo.note ? '<div class="note" style="margin-bottom:12px">' + rich(lo.note) + '</div>' : '';
+    for (const n of lo.nights || []) {
+      loh += '<div class="kv"><div class="k">🛏️ ' + esc(n.city) +
+        ' <span class="chip">' + esc(n.nights) + '</span>' +
+        (n.count ? ' <span class="chip">' + n.count + ' ' + plural(n.count, 'noche', 'noches') + '</span>' : '') + '</div>' +
+        '<div class="v">' + (n.zone ? '<b>Zona:</b> ' + rich(n.zone) + '<br>' : '') +
+        (n.price ? '<b>Orientativo:</b> ' + rich(n.price) + ' ' + verifyBadge('Precios de referencia 2026') + '<br>' : '') +
+        (n.note ? rich(n.note) : '') + '</div></div>';
+    }
+    if (lo.tips && lo.tips.length) loh += '<div class="sep"></div><ul class="plain">' + lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('🛏️', 'Alojamiento', loh);
+
+    // ── Transporte
+    const tr = TRIP.transport || {};
+    let trh = tr.note ? '<div class="note" style="margin-bottom:12px">' + rich(tr.note) + '</div>' : '';
+    if (tr.verdict) trh += '<div class="quote" style="margin-bottom:12px">🎯 ' + rich(tr.verdict) + '</div>';
+    for (const it of tr.items || []) {
+      trh += '<div class="kv"><div class="k">🎫 ' + esc(it.name) +
+        (it.price ? ' <span class="chip">' + esc(it.price) + '</span> ' + verifyBadge('Tarifas de 2026') : '') + '</div>' +
+        '<div class="v">' + (it.where ? '<b>' + rich(it.where) + '</b> — ' : '') + rich(it.detail) +
+        (it.verdict ? '<br><span class="tiny">👉 ' + rich(it.verdict) + '</span>' : '') + '</div></div>';
+    }
+    if (tr.total) trh += '<div class="sep"></div><div class="small"><b>Total estimado:</b> ' + rich(tr.total) + ' ' + verifyBadge('Tarifas de 2026') + '</div>';
+    if (tr.tips && tr.tips.length) trh += '<div class="sep"></div><ul class="plain">' + tr.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('🚄', 'Transporte y pases', trh);
+
+    // ── Documentos
+    const doc = TRIP.documents || {};
+    let dh = doc.note ? '<div class="note" style="margin-bottom:12px">' + rich(doc.note) + '</div>' : '';
+    for (const it of doc.items || []) {
+      dh += '<div class="kv"><div class="k">📄 ' + esc(it.name) +
+        ' <span class="chip">' + esc(it.status) + '</span>' +
+        (it.verify ? ' ' + verifyBadge('Requisito de 2026: verificar 6 meses antes') : '') + '</div>' +
+        '<div class="v">' + rich(it.detail) + '</div></div>';
+    }
+    h += acc('📄', 'Documentos y visados', dh);
+
+    // ── Presupuesto
+    const bu = TRIP.budget || {};
+    let bh = bu.note ? '<div class="note" style="margin-bottom:12px">' + rich(bu.note) + '</div>' : '';
+    const max = Math.max(1, ...(bu.items || []).map(i => i.max || 0));
+    bh += '<div class="bars">';
+    for (const it of bu.items || []) {
+      bh += '<div class="bar-row"><div class="row"><span style="flex:1">' + esc(it.concept) + '</span>' +
+        '<b>' + nf(it.min) + '–' + nf(it.max) + ' €</b></div>' +
+        '<div class="bar"><i style="width:' + ((it.max || 0) / max * 100) + '%"></i></div>' +
+        (it.detail ? '<div class="tiny">' + rich(it.detail) + '</div>' : '') +
+        (it.note ? '<div class="tiny">' + rich(it.note) + '</div>' : '') + '</div>';
+    }
+    bh += '</div>';
+    bh += '<div class="sep"></div><div class="small"><b>Total los cuatro:</b> ' +
+      nf(bu.totalMin) + ' – ' + nf(bu.totalMax) + ' € ' + (bu.verify ? verifyBadge('Precios de 2026 para un viaje de 2027') : '') + '</div>';
+    if (bu.verdict) bh += '<div class="quote" style="margin-top:10px">' + rich(bu.verdict) + '</div>';
+    h += acc('💰', 'Presupuesto', bh);
+
+    // ── Cultura, equipaje
+    for (const [em, title, blocks] of [['🙇', 'Cultura y modales', TRIP.culture], ['🎒', 'Equipaje', TRIP.packing]]) {
+      let bb = '';
+      for (const b of blocks || []) {
+        bb += '<div class="eyebrow" style="margin-top:10px">' + (b.emoji || '') + ' ' + esc(b.title) + '</div>' +
+          '<ul class="plain">' + (b.items || []).map(i => '<li>' + rich(i) + '</li>').join('') + '</ul>';
+      }
+      h += acc(em, title, bb);
+    }
+
+    // ── Apps
+    let ah = '';
+    for (const a of TRIP.apps || []) {
+      ah += '<div class="kv"><div class="k">📱 ' + esc(a.name) + ' <span class="chip">' + esc(a.for) + '</span></div>' +
+        '<div class="v">' + rich(a.detail) + '</div></div>';
+    }
+    h += acc('📱', 'Apps que hay que llevar', ah);
+
+    // ── Frases
+    let ph = '';
+    for (const g of TRIP.phrases || []) {
+      ph += '<div class="eyebrow" style="margin-top:10px">' + (g.emoji || '') + ' ' + esc(g.lang) + '</div>';
+      for (const it of g.items || []) {
+        ph += '<div class="phrase"><div class="es">' + esc(it.es) + '</div>' +
+          '<div class="loc">' + esc(it.loc) + '</div>' +
+          '<div class="pron">' + esc(it.pron) + '</div></div>';
+      }
+    }
+    h += acc('🗣️', 'Cuatro frases', ph);
+
+    // ── Lista de reserva y sugerencias
+    const bl = TRIP.backlog || {};
+    let blh = bl.note ? '<div class="small muted" style="margin-bottom:12px">' + rich(bl.note) + '</div>' : '';
+    for (const it of bl.items || []) {
+      blh += '<div class="kv"><div class="k">💭 ' + esc(it.name) + (it.cost ? ' <span class="chip">' + esc(it.cost) + '</span>' : '') + '</div>' +
+        '<div class="v">' + (it.why ? '<b>Por qué molaría:</b> ' + rich(it.why) + '<br>' : '') +
+        (it.reason ? '<b>Por qué no entró:</b> ' + rich(it.reason) : '') + '</div></div>';
+    }
+    h += acc('💭', 'Lista de reserva', blh);
+
+    let sh = '';
+    for (const s of TRIP.suggestions || []) {
+      sh += '<div class="kv"><div class="k">' + (s.emoji || '💡') + ' ' + esc(s.title) +
+        ' <span class="chip">' + esc(s.impact) + '</span></div>' +
+        '<div class="v">' + rich(s.text) + '</div></div>';
+    }
+    h += acc('💡', 'Decisiones pendientes', sh);
+
+    // ── El viaje / historial
+    let mh = '<div class="kv"><div class="k">Fechas</div><div class="v">' + fmtLong(meta.start) + ' → ' + fmtLong(meta.end) +
+      ' · ' + days.length + ' días' + (meta.datesConfirmed ? '' : ' ' + verifyBadge('Fechas sin confirmar')) + '</div></div>';
+    if (meta.travelersNote) mh += '<div class="kv"><div class="k">Quiénes vais</div><div class="v">' + rich(meta.travelersNote) + '</div></div>';
+    for (const r of meta.revisions || []) {
+      mh += '<div class="kv"><div class="k">📌 ' + esc(r.date) + ' — ' + esc(r.summary) + '</div><div class="v">' + rich(r.detail) + '</div></div>';
+    }
+    mh += '<div class="sep"></div><div class="tiny">Esta app se genera a partir de <code>data/trip.json</code>. ' +
+      'Para cambiar el viaje, escribe en la carpeta de Drive y pide una re-planificación.</div>';
+    h += acc('📌', 'El viaje y sus revisiones', mh);
+
+    $('#tab-info').innerHTML = h;
+
+    $('#tab-info').querySelectorAll('[data-prep]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        prepState[cb.dataset.prep] = cb.checked;
+        store.set(K.prep, prepState);
+        cb.closest('.check').classList.toggle('done', cb.checked);
+        const total = (TRIP.prep || []).length;
+        const n = (TRIP.prep || []).filter(x => prepState[x.id]).length;
+        const box = cb.closest('.acc-body');
+        box.querySelector('.tiny').textContent = n + ' de ' + total + ' hechos';
+        box.querySelector('.bar i').style.width = (total ? n / total * 100 : 0) + '%';
+      });
+    });
+  }
+
+  // ────────────────────────────────────────────────────────── arranque
+
+  $('#app-title').textContent = meta.title || 'Viaje';
+  $('#app-sub').textContent = meta.subtitle || '';
+  document.title = meta.title || 'Viaje';
+
+  renderHoy();
+  renderDias();
+  renderRuta();
+  renderCambio();
+  renderInfo();
+  show(current);
+  fetchRates();
+
+  // Al volver a la app tras horas cerrada, el "hoy" puede haber cambiado.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { renderHoy(); renderDias(); }
+  });
+  window.addEventListener('online', fetchRates);
+
+  // El service worker es lo que hace de verdad que la app abra en un metro de
+  // Tokio o en el avión. Si el navegador no lo soporta o se abre desde file://,
+  // la app funciona igual: solo pierde la garantía offline.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

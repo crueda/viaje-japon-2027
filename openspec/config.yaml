@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  Proyecto: app web de viaje "Japón + Corea 2027" (1–25 julio 2027).
+  Viajeros: Carlos, Angelica, Bruno y Sara (los hijos cumplen 18 en 2027).
+
+  Stack: HTML/CSS/JS vanilla, sin frameworks ni dependencias en runtime.
+  El artefacto publicado (docs/index.html) es un ÚNICO fichero autocontenido
+  (CSS + JS + datos embebidos) porque debe funcionar OFFLINE y en roaming
+  durante el viaje. Se publica en GitHub Pages desde /docs.
+
+  Fuente de verdad:
+    - data/trip.json  → itinerario (lo edita Claude a peticion de Carlos)
+    - content/**/*.md → deseos crudos volcados desde una carpeta de Google Drive
+    - src/app.template.html → plantilla de la app con marcadores de inyeccion
+    - scripts/build.mjs → inyecta datos en la plantilla y genera docs/index.html
+
+  docs/index.html es un artefacto GENERADO: nunca se edita a mano.
+  Build: `node scripts/build.mjs` (Node >= 20, cero dependencias npm).
+
+  Idioma de todo el contenido de usuario: espanol de Espana.
+  Los datos operativos (precios, horarios, vuelos, visados) se marcan siempre
+  como "verificar" porque son referencias de 2026 para un viaje de 2027.

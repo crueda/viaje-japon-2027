@@ -1,0 +1,102 @@
+# Viaje a Japón y Corea del Sur · julio de 2027
+
+App web con el itinerario día a día, para llevar en el móvil durante el viaje.
+Abre sin conexión, se añade a la pantalla de inicio y no depende de ninguna app
+de terceros.
+
+**La app:** <https://crueda.github.io/viaje-japon-2027/>
+
+Carlos, Angelica, Bruno y Sara · 25 días · del 1 al 25 de julio de 2027
+(fechas por confirmar).
+
+---
+
+## Lo importante en una frase
+
+El HTML publicado es un **fichero generado**. No se edita a mano: se edita
+`data/trip.json` y se vuelve a lanzar el build.
+
+```
+data/trip.json ─────────┐
+data/wishlist.json ─────┼─> scripts/build.mjs ─> docs/index.html
+src/app.template.html ──┘                     └> data/cobertura.md
+```
+
+## Cómo se usa
+
+Hace falta **Node 20 o superior**. No hay dependencias: ni `npm install`, ni
+`node_modules`, ni nada que se rompa en once meses.
+
+```bash
+node scripts/sync-drive.mjs   # trae la carpeta de Drive a content/   (opcional)
+node scripts/ingest.mjs       # content/**/*.md  ->  data/wishlist.json
+node scripts/build.mjs        # genera docs/ y data/cobertura.md
+```
+
+Para cambiar el viaje, edita `data/trip.json` y lanza `node scripts/build.mjs`.
+El build **valida antes de escribir**: si los días tienen huecos, las fechas no
+encajan o un lugar no tiene enlace a mapa, falla diciendo qué día lo rompe y no
+toca el `docs/index.html` anterior.
+
+## Qué hay en cada carpeta
+
+| Carpeta | Qué es |
+|---|---|
+| `data/trip.json` | **La fuente de verdad.** El itinerario decidido: 25 días, ciudades, vuelos, alojamiento, presupuesto, cultura, equipaje |
+| `data/wishlist.json` | Generado. Inventario de deseos sacado de los Markdown de Drive |
+| `data/cobertura.md` | Generado. Qué deseos están programados, cuáles no encajan y en qué días hay hueco |
+| `content/` | Espejo de la carpeta de Drive. `content/README.md` explica cómo escribir ahí |
+| `src/app.template.html` | La app: CSS, JS y funciones de render. Sin itinerario dentro |
+| `scripts/` | `sync-drive.mjs`, `ingest.mjs`, `build.mjs` |
+| `docs/` | **Generado.** Lo que sirve GitHub Pages. No editar |
+| `sources/` | El material de partida: la app de Italia 2026 y el conversor EUR/JPY original |
+| `openspec/` | La propuesta, el diseño y las especificaciones del proyecto |
+
+## Cómo se re-planifica el viaje
+
+Carlos escribe en la [carpeta de Drive](https://drive.google.com/drive/folders/1QnZPeC6-mnhWcsD86cPyP0xhw3UJPMUl)
+lo que quiere ver en cada ciudad, y pide "rehazme el viaje con esos markdown".
+El ciclo está en [CLAUDE.md](CLAUDE.md).
+
+La idea de fondo: **los Markdown de Drive son deseos, `data/trip.json` es una
+decisión.** Un deseo puede no caber, puede irse a la lista de reserva o puede
+desplazar a otro; encajarlo requiere criterio (geografía, horarios de cierre, el
+calor de julio, la energía de la familia) y por eso ese paso no es automático.
+
+## La app
+
+Cinco pestañas: **Hoy** (cuenta atrás o el día que toca), **Días** (los 25, uno a
+uno), **Ruta** (la línea del viaje con la ficha de cada ciudad), **Cambio**
+(EUR ↔ JPY ↔ KRW) e **Info** (vuelos, alojamiento, transporte, documentos,
+presupuesto, cultura, equipaje, apps, frases, preparativos).
+
+Detalles que importan sobre el terreno:
+
+- **Abre sin cobertura.** Los datos van embebidos en el HTML y un service worker
+  cachea el armazón. Sin metro, sin avión, sin roaming: abre.
+- **El tipo de cambio degrada en tres niveles**: red (BCE) → último tipo guardado
+  → valor compilado en el build. El estado se ve siempre («Al día», «Guardado»,
+  «Sin conexión»), porque un tipo viejo en silencio es peor que uno etiquetado.
+- **En Corea, Naver.** Google Maps tiene la navegación restringida en Corea del
+  Sur, así que los lugares coreanos llevan también enlace a Naver Maps.
+- **Todo dato operativo lleva marca de «verificar»**: precios, horarios de vuelo,
+  importes de pases y requisitos de visado son referencias de 2026 para un viaje
+  de 2027.
+- **Sobrevive sin `localStorage`.** Si el navegador no deja guardar (Safari
+  privado, ajustes restrictivos), la app funciona y lo avisa.
+
+## Publicación
+
+GitHub Pages sirve `/docs` de la rama `main`. `docs/.nojekyll` está para que
+GitHub no procese nada. Como no hay compilación en el servidor, **el
+`docs/index.html` generado se versiona**: cada commit que cambie `data/trip.json`
+debe incluir el `docs/` regenerado.
+
+## Pendiente de Carlos
+
+- Confirmar las fechas exactas (se asume 1–25 de julio de 2027).
+- Volcar en Drive los Markdown por ciudad para la primera re-planificación.
+- Decidir sobre las sugerencias abiertas (Gion Matsuri, USJ, tercera noche en
+  Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.
+- Verificar precios, vuelos y requisitos de visado cuando se abran las ventas de
+  2027 (alrededor de agosto de 2026).

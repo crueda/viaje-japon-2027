@@ -1,0 +1,12 @@
+# Borradores y pruebas: nada de aquí entra en el repo.
+scratch/
+
+# Nunca hay dependencias en runtime; si alguien instala algo para probar, fuera.
+node_modules/
+package-lock.json
+package.json
+
+# Ruido del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

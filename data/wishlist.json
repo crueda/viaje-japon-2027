@@ -1,0 +1,73 @@
+{
+  "ingestedAt": "2026-09-01",
+  "source": "content/",
+  "fileCount": 2,
+  "wishCount": 0,
+  "cities": [
+    {
+      "file": "content/ciudades/tokio.md",
+      "city": "Tokio",
+      "citySlug": "tokio",
+      "country": "jp",
+      "priority": "alta",
+      "hasFrontMatter": true,
+      "wishCount": 0,
+      "notes": [
+        {
+          "section": "notas",
+          "text": "De momento el itinerario de Tokio (días 2–6) está propuesto por mí a partir de",
+          "line": 20
+        },
+        {
+          "section": "notas",
+          "text": "lo hablado, no de esta lista. Cuando volquéis aquí lo que os apetece de verdad,",
+          "line": 21
+        },
+        {
+          "section": "notas",
+          "text": "`data/cobertura.md` dirá qué encaja en esos 5 días y qué se queda fuera.",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "content/transversal/compras.md",
+      "city": "transversal",
+      "citySlug": "transversal",
+      "country": "jp",
+      "priority": "media",
+      "hasFrontMatter": true,
+      "wishCount": 0,
+      "notes": [
+        {
+          "section": "notas",
+          "text": "Aviso de logística: el vuelo de vuelta sale de **Seúl**, así que todo lo que se",
+          "line": 11
+        },
+        {
+          "section": "notas",
+          "text": "compre en Japón viaja encima 12 días más. Mejor comprar lo pesado al final",
+          "line": 12
+        },
+        {
+          "section": "notas",
+          "text": "(Corea) y en Japón dejarlo para los últimos días de Osaka.",
+          "line": 13
+        }
+      ]
+    }
+  ],
+  "wishes": [],
+  "warnings": [
+    {
+      "file": "content/ciudades/tokio.md",
+      "line": 1,
+      "message": "Fichero sin deseos todavía (vacío o solo plantilla): pendiente de contenido."
+    },
+    {
+      "file": "content/transversal/compras.md",
+      "line": 1,
+      "message": "Fichero sin deseos todavía (vacío o solo plantilla): pendiente de contenido."
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="Conversor rápido entre euros y yenes con el tipo de referencia del Banco Central Europeo.">
+  <title>Yen — Conversor EUR/JPY</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f2;
+      --surface: rgba(255, 255, 255, .86);
+      --surface-solid: #ffffff;
+      --text: #17201c;
+      --muted: #68736d;
+      --line: rgba(23, 32, 28, .10);
+      --accent: #0c7554;
+      --accent-soft: #dff3e9;
+      --shadow: 0 18px 50px rgba(31, 48, 39, .09);
+      --focus: rgba(12, 117, 84, .18);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101512;
+      --surface: rgba(27, 34, 30, .88);
+      --surface-solid: #1b221e;
+      --text: #f1f5f2;
+      --muted: #a5b0aa;
+      --line: rgba(241, 245, 242, .10);
+      --accent: #69d2aa;
+      --accent-soft: #183c2f;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      --focus: rgba(105, 210, 170, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(100, 201, 160, .16), transparent 34rem),
+        radial-gradient(circle at 95% 90%, rgba(234, 167, 91, .12), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: min(100%, 430px);
+      animation: enter .5s ease both;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 0 2px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 21px;
+      font-weight: 750;
+      box-shadow: var(--shadow);
+    }
+
+    h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(31, 48, 39, .05);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .sun { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    [data-theme="dark"] .moon { display: none; }
+
+    .converter {
+      position: relative;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .currency {
+      min-height: 156px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: var(--surface-solid);
+      transition: box-shadow .2s ease;
+    }
+
+    .currency:focus-within { box-shadow: 0 0 0 4px var(--focus); }
+    .currency + .currency { margin-top: 8px; }
+
+    .currency-head { display: flex; align-items: center; justify-content: space-between; }
+    .currency-name { color: var(--muted); font-size: 13px; font-weight: 650; }
+
+    .code {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .flag {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      font-size: 15px;
+    }
+
+    .amount-wrap { display: flex; align-items: baseline; gap: 7px; margin-top: 24px; }
+
+    .amount {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: clamp(38px, 12vw, 54px);
+      font-weight: 670;
+      letter-spacing: -.055em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      caret-color: var(--accent);
+    }
+
+    .amount::placeholder { color: var(--muted); opacity: .36; }
+    .symbol { color: var(--muted); font-size: 24px; font-weight: 600; }
+
+    .swap {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 6px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--surface-solid);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 8px 22px rgba(12, 117, 84, .22);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-theme="dark"] .swap { color: #102018; }
+    .swap svg { width: 19px; height: 19px; transition: transform .25s ease; }
+    .swap:active svg { transform: rotate(180deg); }
+
+    .rate-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .rate-main { color: var(--text); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .source { margin-top: 2px; }
+
+    .status {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .status.loading .dot { animation: pulse 1s infinite; }
+    .status.error .dot { background: #d37b4a; box-shadow: 0 0 0 3px rgba(211, 123, 74, .14); }
+
+    .refresh {
+      margin: 12px auto 0;
+      display: block;
+      padding: 8px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">¥</div>
+        <div>
+          <h1>Euro · Yen</h1>
+          <p class="subtitle">Conversión rápida</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </header>
+
+    <section class="converter" aria-label="Conversor de divisas">
+      <div class="currency" id="topCard">
+        <div class="currency-head">
+          <span class="currency-name" id="topName">Euro</span>
+          <span class="code"><span class="flag" id="topFlag" aria-hidden="true">🇪🇺</span><span id="topCode">EUR</span></span>
+        </div>
+        <div class="amount-wrap">
+          <input class="amount" id="topAmount" value="1" inputmode="decimal" autocomplete="off" aria-label="Cantidad en euros">
+          <span class="symbol" id="topSymbol">€</span>
+        </div>
+      </div>
+
+      <button class="swap" id="swap" type="button" aria-label="Intercambiar monedas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-4 4 4 4M4 11h16M16 17l4-4-4-4"/></svg>
+      </button>
+
+      <div class="currency" id="bottomCard">
+        <div class="currency-head">
+          <span class="currency-name" id="bottomName">Yen japonés</span>
+          <span class="code"><span class="flag" id="bottomFlag" aria-hidden="true">🇯🇵</span><span id="bottomCode">JPY</span></span>
+        </div>
+        <div class="amount-wrap">
+          <input class="amount" id="bottomAmount" inputmode="decimal" autocomplete="off" aria-label="Cantidad en yenes">
+          <span class="symbol" id="bottomSymbol">¥</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rate-card" aria-live="polite">
+      <div>
+        <div class="rate-main" id="rateText">1 EUR = — JPY</div>
+        <div class="source" id="rateDate">Tipo de referencia del BCE</div>
+      </div>
+      <div class="status loading" id="status"><span class="dot"></span><span id="statusText">Actualizando</span></div>
+    </aside>
+    <button class="refresh" id="refresh" type="button">Actualizar cotización</button>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const API_URL = 'https://data-api.ecb.europa.eu/service/data/EXR/D.JPY.EUR.SP00.A?format=csvdata&lastNObservations=1';
+      const FALLBACK_RATE = 184.59;
+      const $ = (id) => document.getElementById(id);
+      const topAmount = $('topAmount');
+      const bottomAmount = $('bottomAmount');
+      let rate = Number(localStorage.getItem('eurJpyRate')) || FALLBACK_RATE;
+      let rateDate = localStorage.getItem('eurJpyDate') || '2026-08-17';
+      let reversed = false;
+      let activeInput = 'top';
+
+      const currencies = {
+        EUR: { name: 'Euro', code: 'EUR', flag: '🇪🇺', symbol: '€' },
+        JPY: { name: 'Yen japonés', code: 'JPY', flag: '🇯🇵', symbol: '¥' }
+      };
+
+      function parseNumber(value) {
+        const clean = String(value).trim().replace(/\s/g, '').replace(',', '.').replace(/[^0-9.-]/g, '');
+        return Number.parseFloat(clean);
+      }
+
+      function formatAmount(value, currency) {
+        if (!Number.isFinite(value)) return '';
+        const maximumFractionDigits = currency === 'JPY' ? 0 : 2;
+        return new Intl.NumberFormat('es-ES', {
+          useGrouping: false,
+          maximumFractionDigits
+        }).format(value);
+      }
+
+      function convert(from) {
+        const source = from === 'top' ? topAmount : bottomAmount;
+        const target = from === 'top' ? bottomAmount : topAmount;
+        const value = parseNumber(source.value);
+        if (!Number.isFinite(value)) { target.value = ''; return; }
+        const sourceCurrency = reversed ? (from === 'top' ? 'JPY' : 'EUR') : (from === 'top' ? 'EUR' : 'JPY');
+        const result = sourceCurrency === 'EUR' ? value * rate : value / rate;
+        target.value = formatAmount(result, sourceCurrency === 'EUR' ? 'JPY' : 'EUR');
+      }
+
+      function setCurrency(position, currency) {
+        const data = currencies[currency];
+        $(position + 'Name').textContent = data.name;
+        $(position + 'Code').textContent = data.code;
+        $(position + 'Flag').textContent = data.flag;
+        $(position + 'Symbol').textContent = data.symbol;
+        $(position + 'Amount').setAttribute('aria-label', `Cantidad en ${data.name.toLowerCase()}`);
+      }
+
+      function updateRateDisplay() {
+        $('rateText').textContent = `1 EUR = ${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(rate)} JPY`;
+        $('rateDate').textContent = rateDate
+          ? `BCE · ${new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(rateDate + 'T12:00:00Z'))}`
+          : 'Tipo de referencia del BCE';
+      }
+
+      function setStatus(type, label) {
+        $('status').className = `status ${type}`;
+        $('statusText').textContent = label;
+      }
+
+      function parseCsvLatest(csv) {
+        const lines = csv.trim().split(/\r?\n/);
+        if (lines.length < 2) throw new Error('Respuesta del BCE vacía');
+        const headers = lines[0].split(',');
+        const valueIndex = headers.indexOf('OBS_VALUE');
+        const dateIndex = headers.indexOf('TIME_PERIOD');
+        const fields = lines.at(-1).split(',');
+        const nextRate = Number(fields[valueIndex]);
+        if (!Number.isFinite(nextRate) || !fields[dateIndex]) throw new Error('Cotización no válida');
+        return { value: nextRate, date: fields[dateIndex] };
+      }
+
+      async function fetchRate() {
+        setStatus('loading', 'Actualizando');
+        $('refresh').disabled = true;
+        try {
+          const response = await fetch(API_URL, { headers: { Accept: 'text/csv' } });
+          if (!response.ok) throw new Error(`BCE: ${response.status}`);
+          const latest = parseCsvLatest(await response.text());
+          rate = latest.value;
+          rateDate = latest.date;
+          localStorage.setItem('eurJpyRate', String(rate));
+          localStorage.setItem('eurJpyDate', rateDate);
+          updateRateDisplay();
+          convert(activeInput);
+          setStatus('', 'Al día');
+        } catch (error) {
+          updateRateDisplay();
+          convert(activeInput);
+          setStatus('error', rateDate ? 'Sin conexión' : 'Referencia guardada');
+          console.warn('No se pudo actualizar la cotización:', error);
+        } finally {
+          $('refresh').disabled = false;
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101512' : '#f4f6f2';
+        $('themeToggle').setAttribute('aria-label', theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro');
+      }
+
+      [topAmount, bottomAmount].forEach((input) => {
+        input.addEventListener('focus', () => { activeInput = input === topAmount ? 'top' : 'bottom'; input.select(); });
+        input.addEventListener('input', () => { activeInput = input === topAmount ? 'top' : 'bottom'; convert(activeInput); });
+      });
+
+      $('swap').addEventListener('click', () => {
+        reversed = !reversed;
+        setCurrency('top', reversed ? 'JPY' : 'EUR');
+        setCurrency('bottom', reversed ? 'EUR' : 'JPY');
+        const oldTop = topAmount.value;
+        topAmount.value = bottomAmount.value;
+        bottomAmount.value = oldTop;
+        activeInput = 'top';
+        convert('top');
+        topAmount.focus({ preventScroll: true });
+      });
+
+      $('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+
+      $('refresh').addEventListener('click', fetchRate);
+
+      const savedTheme = localStorage.getItem('theme');
+      applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      updateRateDisplay();
+      convert('top');
+      fetchRate();
+    })();
+  </script>
+</body>
+</html>

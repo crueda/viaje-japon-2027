@@ -1,0 +1,1123 @@
+<!doctype html>
+<!--
+  FICHERO GENERADO — NO EDITAR A MANO.
+
+  Lo genera `node scripts/build.mjs` a partir de:
+    data/trip.json          el itinerario (la fuente de verdad)
+    src/app.template.html   la plantilla de la app
+
+  Cualquier cambio hecho aquí se pierde en el siguiente build.
+  Viaje: Japón + Corea 2027 · 2027-07-01 a 2027-07-25
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Itinerario día a día de Japón y Corea del Sur, julio de 2027. Funciona sin conexión.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japón 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Japón + Corea 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23bc002d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23bc002d'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ─────────────────────────────── tokens ─────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #f7f5f2;
+  --bg-soft: #efece7;
+  --card: #ffffff;
+  --card-2: #faf8f5;
+  --line: #e3ded6;
+  --line-soft: #eee9e1;
+  --ink: #1d2024;
+  --ink-2: #4a5057;
+  --ink-3: #7c848d;
+  --accent: #bc002d;          /* rojo del sol naciente */
+  --accent-ink: #ffffff;
+  --jp: #bc002d;
+  --kr: #0f4c9e;
+  --es: #b8860b;
+  --ok: #15803d;
+  --warn: #b45309;
+  --warn-bg: #fdf6e7;
+  --shadow: 0 1px 2px rgba(24,20,14,.06), 0 6px 20px rgba(24,20,14,.05);
+  --radius: 16px;
+  --nav-h: 60px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161a;
+  --bg-soft: #1a1d22;
+  --card: #1e2228;
+  --card-2: #23272e;
+  --line: #2e343c;
+  --line-soft: #262b32;
+  --ink: #eef1f4;
+  --ink-2: #b6bec7;
+  --ink-3: #838d97;
+  --accent: #ff5a72;
+  --accent-ink: #1a0409;
+  --jp: #ff5a72;
+  --kr: #6fa8ff;
+  --es: #e0b64a;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --warn-bg: #2b2313;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--font);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+a { color: var(--accent); text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+
+/* ─────────────────────────────── cabecera ───────────────────────────── */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.6) blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.top h1 { font-size: 16px; }
+.top .sub { color: var(--ink-3); font-size: 11.5px; margin-top: 1px; }
+.top .grow { flex: 1; min-width: 0; }
+.icon-btn {
+  width: 38px; height: 38px; flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 11px;
+  background: var(--card); font-size: 17px;
+}
+
+/* ────────────────────────────── contenedores ────────────────────────── */
+main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 14px; margin-bottom: 12px;
+}
+.card.flat { box-shadow: none; background: var(--card-2); }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px;
+}
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; color: var(--ink-3); }
+.row { display: flex; gap: 10px; align-items: center; }
+.wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.sep { height: 1px; background: var(--line-soft); margin: 12px -14px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-2); white-space: nowrap;
+}
+.chip.jp { color: var(--jp); border-color: color-mix(in srgb, var(--jp) 35%, var(--line)); }
+.chip.kr { color: var(--kr); border-color: color-mix(in srgb, var(--kr) 35%, var(--line)); }
+.chip.es { color: var(--es); border-color: color-mix(in srgb, var(--es) 35%, var(--line)); }
+.chip.mine { font-size: 10.5px; color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+  background: color-mix(in srgb, var(--ok) 8%, var(--card)); }
+.badge-verify {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--warn-bg); color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.note {
+  background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+  border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-2);
+}
+.note b { color: var(--ink); }
+.quote {
+  border-left: 3px solid var(--accent); padding: 2px 0 2px 11px;
+  font-size: 13.5px; color: var(--ink-2);
+}
+
+/* ──────────────────────────────── Hoy ──────────────────────────────── */
+.hero {
+  background: linear-gradient(140deg,
+    color-mix(in srgb, var(--accent) 12%, var(--card)),
+    var(--card) 65%);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  border-radius: 20px; padding: 20px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.count { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--accent); }
+.count-unit { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 6px; }
+.people { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.person {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px; font-size: 12.5px;
+}
+
+/* ─────────────────────────────── Días ─────────────────────────────── */
+.strip-wrap { position: sticky; top: calc(env(safe-area-inset-top) + 59px); z-index: 30;
+  margin: -14px -14px 12px; padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
+.strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.strip::-webkit-scrollbar { display: none; }
+.pill {
+  flex: none; width: 58px; padding: 7px 0 8px; text-align: center;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--card);
+  transition: transform .12s ease;
+}
+.pill .n { font-size: 15px; font-weight: 700; }
+.pill .d { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+.pill .e { font-size: 14px; }
+.pill[aria-current="true"] {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+.pill[aria-current="true"] .d { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
+.pill.is-today::after {
+  content: ''; display: block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--ok); margin: 3px auto 0;
+}
+.day-nav { display: flex; gap: 8px; margin-bottom: 12px; }
+.day-nav button {
+  flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); font-size: 13px; color: var(--ink-2);
+}
+.day-nav button:disabled { opacity: .4; }
+
+.acts { list-style: none; margin: 0; padding: 0; }
+.acts li {
+  position: relative; padding: 6px 0 6px 20px; font-size: 14.5px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.acts li:last-child { border-bottom: 0; }
+.acts li::before {
+  content: ''; position: absolute; left: 4px; top: 14px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3);
+}
+.acts li.hl { font-weight: 600; }
+.acts li.hl::before { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.place {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--line-soft);
+}
+.place:last-child { border-bottom: 0; }
+.place .body { flex: 1; min-width: 0; }
+.place .name { font-weight: 600; font-size: 14px; }
+.place .desc { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+.map-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  color: var(--accent);
+}
+.map-btn.naver { color: var(--kr); background: color-mix(in srgb, var(--kr) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--kr) 28%, var(--line)); }
+
+/* ─────────────────────────────── Ruta ─────────────────────────────── */
+.tl { position: relative; padding-left: 26px; }
+.tl::before {
+  content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line);
+}
+.leg { position: relative; margin-bottom: 10px; }
+.leg::before {
+  content: ''; position: absolute; left: -22px; top: 16px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--accent);
+}
+.leg.kr::before { border-color: var(--kr); }
+.leg.es::before { border-color: var(--es); }
+.leg button {
+  width: 100%; text-align: left; display: flex; gap: 10px; align-items: center;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px; box-shadow: var(--shadow);
+}
+.leg .em { font-size: 22px; flex: none; }
+.leg .name { font-weight: 700; font-size: 15px; }
+.leg .meta { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.leg .go { color: var(--ink-3); font-size: 18px; flex: none; }
+
+/* ────────────────────────────── Cambio ────────────────────────────── */
+.seg { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 3px; }
+.seg button { flex: 1; padding: 8px 4px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.conv { display: grid; gap: 8px; margin-top: 12px; }
+.conv-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card-2); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px;
+}
+.conv-row .cur { font-size: 13px; font-weight: 700; color: var(--ink-3); width: 42px; flex: none; }
+.conv-row input {
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--ink);
+  font: 700 24px/1.2 var(--font); text-align: right; letter-spacing: -.02em;
+}
+.conv-row input:focus { outline: none; }
+.conv-row.out input { color: var(--accent); }
+.swap { display: grid; place-items: center; margin: -4px 0; }
+.swap button { width: 34px; height: 34px; border-radius: 50%; background: var(--card);
+  border: 1px solid var(--line); font-size: 14px; }
+.rate-state { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.dot.live { background: var(--ok); }
+.dot.cache { background: var(--warn); }
+.dot.offline { background: var(--ink-3); }
+table.ref { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.ref td { padding: 8px 4px; border-bottom: 1px solid var(--line-soft); }
+table.ref tr:last-child td { border-bottom: 0; }
+table.ref td:last-child { text-align: right; font-weight: 700; }
+
+/* ─────────────────────────────── Info ─────────────────────────────── */
+details.acc { background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
+details.acc > summary {
+  list-style: none; cursor: pointer; padding: 14px;
+  display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px;
+}
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::after { content: '▾'; margin-left: auto; color: var(--ink-3); font-size: 12px; }
+details.acc[open] > summary::after { content: '▴'; }
+details.acc > summary .em { font-size: 18px; }
+.acc-body { padding: 0 14px 14px; }
+.kv { padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+.kv:last-child { border-bottom: 0; }
+.kv .k { font-weight: 600; font-size: 14px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.kv .v { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+ul.plain { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+ul.plain li { margin: 5px 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft); }
+.check:last-child { border-bottom: 0; }
+.check input { width: 21px; height: 21px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.check .t { font-size: 14px; }
+.check .w { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.check.done .t { text-decoration: line-through; color: var(--ink-3); }
+.phrase { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.phrase:last-child { border-bottom: 0; }
+.phrase .es { font-size: 13px; color: var(--ink-3); }
+.phrase .loc { font-size: 16px; font-weight: 600; }
+.phrase .pron { font-size: 12.5px; color: var(--ink-2); font-style: italic; }
+.bars { display: grid; gap: 8px; }
+.bar-row { font-size: 13.5px; }
+.bar { height: 7px; border-radius: 99px; background: var(--bg-soft); margin-top: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+/* ─────────────────────────── navegación / modal ───────────────────── */
+nav.bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--line);
+}
+nav.bottom button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 10.5px; color: var(--ink-3); font-weight: 600;
+}
+nav.bottom button .em { font-size: 19px; line-height: 1; filter: grayscale(1) opacity(.65); }
+nav.bottom button[aria-current="true"] { color: var(--accent); }
+nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY(-1px); }
+
+#modal { position: fixed; inset: 0; z-index: 60; display: none; }
+#modal.open { display: block; }
+#modal .veil { position: absolute; inset: 0; background: rgba(10,10,12,.5); backdrop-filter: blur(2px); }
+#modal .sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: 86vh; overflow-y: auto;
+  background: var(--bg); border-radius: 20px 20px 0 0;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+  max-width: 720px; margin: 0 auto;
+}
+#modal .handle { width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 14px; }
+#modal h2 { font-size: 20px; margin-bottom: 12px; display: flex; gap: 9px; align-items: center; }
+.city-item { display: flex; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; color: var(--ink-2); }
+.city-item:last-child { border-bottom: 0; }
+.city-item .ic { font-size: 17px; flex: none; width: 22px; text-align: center; }
+.city-item b { color: var(--ink); }
+
+@media (min-width: 640px) { main { padding-left: 20px; padding-right: 20px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="grow">
+    <h1 id="app-title">Japón + Corea 2027</h1>
+    <div class="sub" id="app-sub"></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+</header>
+
+<main>
+  <section id="tab-hoy" class="tab"></section>
+  <section id="tab-dias" class="tab" hidden></section>
+  <section id="tab-ruta" class="tab" hidden></section>
+  <section id="tab-cambio" class="tab" hidden></section>
+  <section id="tab-info" class="tab" hidden></section>
+</main>
+
+<nav class="bottom" id="nav"></nav>
+
+<div id="modal" aria-hidden="true">
+  <div class="veil" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="handle"></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* @@TRIP_DATA_START@@ */
+const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"25 días · 1–25 de julio de 2027","start":"2027-07-01","end":"2027-07-25","datesConfirmed":false,"datesNote":"Fechas asumidas del 1 al 25 de julio. Pendiente de confirmar: si se mueven, se recalcula todo el itinerario. Ojo, el Gion Matsuri del 14–17 de julio es el ancla que conviene no perder.","travelers":[{"name":"Carlos","role":"papá","emoji":"🧑"},{"name":"Angelica","role":"mamá","emoji":"👩"},{"name":"Bruno","role":"hijo · 18 años en 2027","emoji":"🧑‍🎓"},{"name":"Sara","role":"hija · 18 años en 2027","emoji":"👩‍🎓"}],"travelersNote":"Bruno y Sara cumplen 18 antes del viaje o justo alrededor: cuentan como adultos en casi todas las tarifas. Comprobar la fecha exacta de cumpleaños antes de comprar entradas y vuelos.","revisions":[{"date":"2026-08-31","summary":"Primera versión del itinerario","detail":"Ruta base pedida por Carlos (Madrid → Tokio 4d, Nikko, Hakone, Osaka, Nara, Miyajima, Okinawa 2d, Seúl 4d → Madrid) más las adiciones propuestas: Kioto como eje de Kansai, Himeji de camino a Hiroshima, Hiroshima + Miyajima con 2 noches, y el bloque de Kansai estructurado alrededor del Gion Matsuri (14–17 jul) con base en Osaka."}]},"days":[{"id":1,"date":"2027-07-01","emoji":"✈️","title":"Madrid → Tokio","location":"En vuelo","country":"es","city":"vuelo","type":["fly"],"sleep":"En el avión","sleepDetail":"Vuelo nocturno de unas 14 h. Se sale de Madrid al mediodía y se llega a Tokio la mañana siguiente.","activities":[{"text":"Salir de casa con tiempo de sobra: es un vuelo intercontinental y el mostrador cierra pronto","highlight":true},{"text":"Barajas T4S · facturar y control de seguridad unas 3 h antes"},{"text":"Antes de embarcar: QR de Visit Japan Web generado y guardado como captura de pantalla","highlight":true},{"text":"Vuelo directo Madrid → Tokio Narita (~14 h)"},{"text":"Estrategia contra el jet lag: poner los relojes en hora de Tokio al despegar y dormir según esa hora. Japón va 7 h por delante en verano"}],"places":[{"name":"Madrid-Barajas T4S","desc":"Salidas internacionales de larga distancia","q":"Aeropuerto Adolfo Suárez Madrid Barajas Terminal 4S"}],"note":"Día de tránsito puro. Lo importante ya está hecho en casa: pasaportes, Visit Japan Web, eSIM instalada sin activar y seguro contratado.","tip":"En la mochila de mano: cargador y adaptador (Japón usa enchufe tipo A, 100 V), muda, medicación y una botella vacía para rellenar. Y abrid esta app antes de salir para que quede en caché.","indoor":"Todo el día"},{"id":2,"date":"2027-07-02","emoji":"🗼","title":"Llegada a Tokio · Shinjuku","location":"Tokio","country":"jp","city":"tokio","type":["arrive"],"sleep":"Tokio","sleepDetail":"5 noches en Tokio (2–6 jul). Zona recomendada: Shinjuku o Shinagawa (ver pestaña Info).","activities":[{"text":"Llegada a Narita por la mañana · inmigración con el QR de Visit Japan Web","highlight":true},{"text":"En el aeropuerto: activar la eSIM y añadir Suica o Pasmo al móvil (Apple o Google Wallet)","highlight":true},{"text":"Narita → Tokio: Narita Express (~1 h) o Keisei Skyliner · dejar maletas en el hotel"},{"text":"Primer contacto suave, sin ambición: Shinjuku a pie"},{"text":"Mirador gratuito del Edificio del Gobierno Metropolitano, 202 m y entrada libre","highlight":true},{"text":"Anochecer en Kabukicho y Omoide Yokocho · primer ramen del viaje 🍜","highlight":true},{"text":"A la cama pronto y sin siestas largas: es la mejor forma de romper el jet lag"}],"places":[{"name":"Mirador del Gobierno Metropolitano","desc":"Vistas de Tokio gratis, planta 45 · cierra sobre las 22:00","q":"Tokyo Metropolitan Government Building Observatory"},{"name":"Omoide Yokocho","desc":"Callejón de yakitori y humo junto a la estación de Shinjuku","q":"Omoide Yokocho Shinjuku"},{"name":"Kabukicho","desc":"El barrio de los neones y el gato 3D gigante","q":"Kabukicho Shinjuku"},{"name":"Jardín Shinjuku Gyoen","desc":"Plan B tranquilo si el cuerpo pide sombra","q":"Shinjuku Gyoen National Garden"}],"food":[{"name":"Ichiran Shinjuku","desc":"Ramen tonkotsu en cabina individual · la experiencia clásica","q":"Ichiran Shinjuku"},{"name":"Omoide Yokocho","desc":"Yakitori en barra, barato y con ambiente","q":"Omoide Yokocho Shinjuku"}],"note":"No queráis conquistar Tokio hoy. Vais a llevar 20 h de viaje encima y 7 h de desfase. Un paseo, una cena y a dormir: mañana empieza de verdad.","tip":"Suica en el móvil es la mejor decisión del viaje: paga metro, tren, autobús, taquillas y konbini con un toque. En iPhone se añade desde Wallet sin necesidad de tarjeta física.","indoor":"Mirador del Gobierno Metropolitano · grandes almacenes de Shinjuku"},{"id":3,"date":"2027-07-03","emoji":"⛩️","title":"Tokio · Asakusa, Skytree y Akihabara","location":"Tokio","country":"jp","city":"tokio","type":[],"sleep":"Tokio","sleepDetail":"Misma base en Tokio.","activities":[{"text":"Senso-ji a primera hora: antes de las 8:00 está casi vacío y se puede fotografiar","highlight":true},{"text":"Nakamise-dori · probar ningyo-yaki y senbei recién hechos"},{"text":"Paseo por el río Sumida hasta el Skytree · miradores a 350 m y 450 m","highlight":true},{"text":"Comida y aire acondicionado en Solamachi, a los pies del Skytree"},{"text":"Tarde: Ueno · parque, Ameyoko y el Museo Nacional de Tokio si apetece"},{"text":"Noche en Akihabara: salones recreativos de varias plantas, tiendas de anime y manga 🎮","highlight":true}],"places":[{"name":"Templo Senso-ji","desc":"El templo más antiguo de Tokio · ir antes de las 8:00","q":"Senso-ji Temple Asakusa"},{"name":"Nakamise-dori","desc":"Calle de puestos que lleva al templo","q":"Nakamise Dori Asakusa"},{"name":"Tokyo Skytree","desc":"634 m · la entrada online sale más barata","q":"Tokyo Skytree"},{"name":"Parque de Ueno","desc":"Parque enorme con museos y estanque de lotos","q":"Ueno Park Tokyo"},{"name":"Ameyoko","desc":"Mercado callejero bajo las vías del tren","q":"Ameyoko Ueno"},{"name":"Akihabara","desc":"Electrónica, anime y recreativos · para Bruno y Sara","q":"Akihabara Electric Town"}],"food":[{"name":"Asakusa Menchi","desc":"Croqueta de carne para comer de pie · un minuto de cola bien invertido","q":"Asakusa Menchi"},{"name":"Kyushu Jangara Ramen Akihabara","desc":"Ramen tonkotsu para la cena de Akihabara","q":"Kyushu Jangara Ramen Akihabara"}],"note":"Este día suma bastantes kilómetros a pie, pero se hace muy bien con el metro: Asakusa y Skytree están pegados, y Ueno queda a 5 minutos de tren.","tip":"Julio en Tokio son 30–34 °C con humedad muy alta. La regla que salva el viaje: exteriores antes de las 11:00 y después de las 17:00, y de 12:00 a 16:00 museo, centro comercial o mirador con aire acondicionado.","indoor":"Skytree · Solamachi · Museo Nacional de Tokio · recreativos de Akihabara"},{"id":4,"date":"2027-07-04","emoji":"🚦","title":"Tokio · Shibuya, Harajuku y Meiji","location":"Tokio","country":"jp","city":"tokio","type":[],"sleep":"Tokio","sleepDetail":"Misma base en Tokio.","activities":[{"text":"Santuario Meiji Jingu temprano: bosque en pleno centro, el mejor sitio de Tokio para escapar del calor","highlight":true},{"text":"Parque Yoyogi · los domingos hay músicos, bailarines de rockabilly y gente disfrazada"},{"text":"Takeshita-dori en Harajuku: moda adolescente, crepes gigantes y tiendas imposibles 🍓","highlight":true},{"text":"Omotesando: la avenida de arquitectura y marcas · comida a cubierto"},{"text":"El cruce de Shibuya desde arriba: Shibuya Sky al atardecer ⚠️ hay que reservar con antelación","highlight":true},{"text":"Bajar al cruce y hacerlo a pie varias veces · estatua de Hachiko · Center Gai"},{"text":"Cena en Shibuya y vuelta"}],"places":[{"name":"Santuario Meiji Jingu","desc":"Bosque y torii gigante de madera · abre al amanecer","q":"Meiji Jingu Shrine"},{"name":"Takeshita-dori","desc":"La calle de Harajuku · un domingo va a tope","q":"Takeshita Street Harajuku"},{"name":"Omotesando","desc":"Avenida arbolada de arquitectura contemporánea","q":"Omotesando Tokyo"},{"name":"Shibuya Sky","desc":"Azotea abierta a 230 m sobre el cruce · reservar online","q":"Shibuya Sky"},{"name":"Cruce de Shibuya","desc":"El paso de peatones más famoso del mundo","q":"Shibuya Crossing"},{"name":"Estatua de Hachiko","desc":"El perro más fiel de Japón","q":"Hachiko Statue Shibuya"}],"food":[{"name":"Marion Crepes Harajuku","desc":"El crepe de Takeshita-dori desde 1976","q":"Marion Crepes Harajuku"},{"name":"Uobei Shibuya","desc":"Sushi en cinta con pedido por tablet, barato y divertido","q":"Uobei Shibuya Dogenzaka"}],"note":"Es domingo: Harajuku y Shibuya estarán llenísimos, pero también es cuando el parque Yoyogi tiene más vida. Merece la pena aceptar el gentío.","tip":"Shibuya Sky se agota. Sacad la entrada de la franja del atardecer en cuanto se abra la venta, normalmente un mes antes: es la mejor vista de Tokio y la diferencia entre la franja de día y la del atardecer es enorme.","indoor":"Shibuya Scramble Square · Tokyu Plaza · centros comerciales de Omotesando"},{"id":5,"date":"2027-07-05","emoji":"🎨","title":"Tokio · teamLab, Tsukiji y Odaiba","location":"Tokio","country":"jp","city":"tokio","type":[],"sleep":"Tokio","sleepDetail":"Última noche en Tokio: mañana se sale con las maletas.","activities":[{"text":"Desayuno en el mercado exterior de Tsukiji: tamagoyaki, brochetas de atún, ostras 🐟","highlight":true},{"text":"teamLab, Planets o Borderless: arte digital inmersivo ⚠️ entrada con hora, reservar semanas antes","highlight":true},{"text":"Odaiba: el Gundam Unicorn a tamaño real, DiverCity y vistas al Rainbow Bridge"},{"text":"Tarde a elegir: Ginza (Itoya de papelería, Uniqlo insignia, Muji) o Ikebukuro (Pokémon Center, Sunshine City)"},{"text":"Alternativa para Bruno y Sara: karts por la calle en Tokio ⚠️ requiere permiso internacional de conducir y 18 años cumplidos","highlight":true},{"text":"Cena en el piso de restaurantes de unos grandes almacenes: buena relación y sin cola"}],"places":[{"name":"Mercado exterior de Tsukiji","desc":"Puestos de comida · va mejor antes de las 9:00","q":"Tsukiji Outer Market"},{"name":"teamLab Planets","desc":"Se entra descalzo y se camina por el agua · reservar","q":"teamLab Planets TOKYO"},{"name":"Estatua del Gundam Unicorn","desc":"19,7 m · se transforma varias veces al día","q":"Unicorn Gundam Statue Odaiba"},{"name":"Itoya Ginza","desc":"Papelería japonesa en 12 plantas","q":"Itoya Ginza"},{"name":"Pokémon Center Mega Tokyo","desc":"En Sunshine City, Ikebukuro","q":"Pokemon Center Mega Tokyo Ikebukuro"},{"name":"Jardín Hamarikyu","desc":"Jardín de la era Edo junto a Tsukiji · casa de té sobre el estanque","q":"Hamarikyu Gardens"}],"food":[{"name":"Tsukiji Sushisay","desc":"Sushi de mercado sin ser trampa para turistas","q":"Tsukiji Sushisay"},{"name":"Tsukiji Yamacho","desc":"Brochetas de atún a la parrilla en el mercado","q":"Tsukiji Yamacho"}],"note":"Último día completo en Tokio: es el momento de cerrar lo que falte. Si algo de vuestras notas de Drive no ha entrado todavía, aquí es donde se encaja.","tip":"teamLab es la entrada más difícil de conseguir de Tokio junto con Shibuya Sky. Se vende por franja horaria y se agota. En Planets (Toyosu) se entra descalzo y con el pantalón remangado: mejor ir con pantalón corto.","indoor":"teamLab · DiverCity · Ginza Six · Sunshine City"},{"id":6,"date":"2027-07-06","emoji":"🌲","title":"Excursión a Nikko","location":"Nikko (desde Tokio)","country":"jp","city":"nikko","type":["train"],"sleep":"Tokio","sleepDetail":"Se vuelve a dormir a Tokio: hoy no hay que mover las maletas.","activities":[{"text":"Madrugón: tren desde Asakusa sobre las 7:00–7:30 (Tobu Limited Express, ~2 h)","highlight":true},{"text":"Puente Shinkyo, laca roja sobre el río Daiya · la foto de entrada a Nikko"},{"text":"Santuario Toshogu: el conjunto más ornamentado de Japón, mausoleo de Tokugawa Ieyasu ⭐","highlight":true},{"text":"Los tres monos sabios y el gato durmiente · la puerta Yomeimon"},{"text":"Rinnoji y Futarasan · si vais bien de tiempo, Taiyuinbyo, mucho menos concurrido"},{"text":"Opción de tarde: autobús por las 48 curvas de Irohazaka al lago Chuzenji y la cascada Kegon, de 100 m 💧","highlight":true},{"text":"Vuelta a Tokio · llegada sobre las 20:00–21:00"}],"places":[{"name":"Santuario Toshogu","desc":"Patrimonio de la Humanidad · lo imprescindible de Nikko","q":"Nikko Toshogu Shrine"},{"name":"Puente Shinkyo","desc":"Puente rojo sagrado a la entrada del recinto","q":"Shinkyo Bridge Nikko"},{"name":"Templo Rinnoji","desc":"Sala de los tres budas dorados","q":"Rinnoji Temple Nikko"},{"name":"Cascada Kegon","desc":"100 m de caída · con ascensor al mirador","q":"Kegon Falls Nikko"},{"name":"Lago Chuzenji","desc":"A 1.200 m · varios grados más fresco que Tokio","q":"Lake Chuzenji"},{"name":"Estación de Tobu-Nikko","desc":"Llegada del tren y salida de los autobuses","q":"Tobu Nikko Station"}],"food":[{"name":"Hippari Dango","desc":"Yuba (piel de tofu), la especialidad de Nikko · casero y barato","q":"Hippari Dango Nikko"},{"name":"Meiji no Yakata","desc":"Casa occidental de la era Meiji entre los árboles","q":"Meiji no Yakata Nikko"}],"note":"Nikko está a 1.200 m en la zona de los lagos: es el sitio más fresco de todo el bloque japonés. Un regalo en julio.","tip":"Comprad el Nikko All Area Pass en la estación de Asakusa: cubre el tren de ida y vuelta y todos los autobuses, incluidos los de Chuzenji. Si solo vais a los santuarios, el World Heritage Area Pass es más barato. El suplemento del Limited Express se paga aparte y merece la pena por el asiento reservado.","indoor":"Museos del recinto de Toshogu · Museo de Nikko"},{"id":7,"date":"2027-07-07","emoji":"♨️","title":"Tokio → Hakone · onsen y lago Ashi","location":"Hakone","country":"jp","city":"hakone","type":["train"],"sleep":"Hakone","sleepDetail":"1 noche en ryokan con onsen. Es la experiencia clave del viaje: tatami, yukata, baño termal y cena kaiseki.","activities":[{"text":"Salida de Tokio con las maletas · Odakyu Romancecar desde Shinjuku a Hakone-Yumoto (~85 min)","highlight":true},{"text":"Dejar el equipaje en el ryokan, o usar el servicio de transporte de maletas de Hakone"},{"text":"Circuito clásico de Hakone: tren de montaña Tozan hasta Gora, con sus cambios de sentido en zigzag"},{"text":"Funicular a Sounzan y teleférico a Owakudani: valle volcánico humeante y huevos negros cocidos en aguas sulfurosas 🥚","highlight":true},{"text":"Teleférico hasta el lago Ashi y barco pirata hasta Moto-Hakone"},{"text":"Torii de Heiwa del santuario de Hakone, con los pies en el agua del lago ⛩️","highlight":true},{"text":"Vuelta al ryokan: onsen antes de cenar y cena kaiseki de varios platos","highlight":true}],"places":[{"name":"Owakudani","desc":"Valle volcánico activo · huevos negros","q":"Owakudani Hakone"},{"name":"Lago Ashi","desc":"Barcos pirata entre Togendai y Moto-Hakone","q":"Lake Ashi Hakone"},{"name":"Santuario de Hakone · torii de Heiwa","desc":"El torii rojo sobre el agua · suele haber cola para la foto","q":"Hakone Shrine Heiwa no Torii"},{"name":"Museo al aire libre de Hakone","desc":"Esculturas y un Picasso entre montañas · alternativa si el circuito se complica","q":"Hakone Open Air Museum"},{"name":"Hakone-Yumoto","desc":"Pueblo termal de entrada al valle","q":"Hakone Yumoto Station"}],"food":[{"name":"Cena en el ryokan","desc":"Kaiseki incluido en la mayoría de reservas · avisar de alergias al reservar","q":"Hakone ryokan"},{"name":"Bakery & Table Hakone","desc":"Pan y terraza con vistas al lago, en Moto-Hakone","q":"Bakery and Table Hakone"}],"note":"El monte Fuji está aquí al lado, pero en julio se esconde detrás de las nubes la mayoría de los días. Si aparece, es un regalo; si no, Hakone merece la pena igual. No construyáis el día alrededor de verlo.","tip":"El Hakone Free Pass de 2 días cubre el tren Tozan, el funicular, el teleférico, el barco y los autobuses de la zona: es la forma sensata de hacer el circuito. El Romancecar lleva suplemento de asiento reservado aparte, y merece la pena reservarlo con antelación por el equipaje.","indoor":"Museo al aire libre (en parte) · Museo Pola · el propio onsen","warn":"En muchos onsen los tatuajes siguen siendo un problema. Si alguien tiene uno, buscad un ryokan con baño privado (kashikiri) o habitación con onsen propio, y confirmadlo al reservar."},{"id":8,"date":"2027-07-08","emoji":"🚄","title":"Hakone → Kioto","location":"Kioto","country":"jp","city":"kioto","type":["train"],"sleep":"Kioto","sleepDetail":"4 noches en Kioto (8–11 jul). Zona recomendada: alrededor de la estación de Kioto, o Karasuma/Shijo.","activities":[{"text":"Onsen de buena mañana antes del desayuno: el mejor momento, con el baño vacío","highlight":true},{"text":"Bajada a Odawara y Shinkansen Odawara → Kioto (~2 h 15)","highlight":true},{"text":"Truco del shinkansen: asientos del lado E, a la derecha en dirección oeste, por si el Fuji se deja ver al salir de Odawara"},{"text":"Llegada a Kioto y check-in · comida por la zona de la estación"},{"text":"Tarde suave: mercado de Nishiki, la despensa de Kioto, que cierra sobre las 18:00 🥢"},{"text":"Atardecer en Pontocho y paseo por la ribera del Kamo, con la gente sentada en la orilla","highlight":true}],"places":[{"name":"Mercado de Nishiki","desc":"400 m de puestos cubiertos · comida para picar","q":"Nishiki Market Kyoto"},{"name":"Pontocho","desc":"Callejón estrecho de restaurantes junto al río","q":"Pontocho Kyoto"},{"name":"Ribera del río Kamo","desc":"El salón de Kioto al atardecer","q":"Kamo River Kyoto"},{"name":"Estación de Kioto","desc":"Edificio brutalista con escalera monumental y mirador gratuito","q":"Kyoto Station Building"},{"name":"Torre de Kioto","desc":"Vistas, y baño público en el sótano","q":"Kyoto Tower"}],"food":[{"name":"Nishiki Warai","desc":"Okonomiyaki en el mercado de Nishiki","q":"Nishiki Warai Kyoto"},{"name":"Kyoto Ramen Koji","desc":"Planta 10 de la estación: nueve ramen de nueve regiones de Japón","q":"Kyoto Ramen Koji Kyoto Station"}],"note":"Día de traslado con maletas: no conviene programar nada exigente. La tarde de Nishiki y el Kamo es exactamente la carga adecuada.","tip":"Aquí empieza el bloque de Kansai. Si vais a usar el JR West Kansai-Hiroshima Area Pass (ver Info → Transporte), lo lógico es activarlo el día 12, no hoy: el tramo de hoy es de JR Central y no está cubierto.","indoor":"Estación de Kioto · Nishiki (cubierto) · grandes almacenes de Shijo"},{"id":9,"date":"2027-07-09","emoji":"🦊","title":"Kioto · Fushimi Inari y Higashiyama","location":"Kioto","country":"jp","city":"kioto","type":[],"sleep":"Kioto","sleepDetail":"Misma base en Kioto.","activities":[{"text":"Fushimi Inari al amanecer, sobre las 6:30: abre 24 h y a esa hora los túneles de toriis están vacíos ⭐⭐","highlight":true},{"text":"Subir al menos al mirador de Yotsutsuji, unos 30 min: ahí se queda casi todo el mundo y más arriba se está solo"},{"text":"Bajar a Tofuku-ji, a una parada de tren · jardines zen y puente de madera"},{"text":"Comida y descanso en interior en las horas de más calor","highlight":true},{"text":"Tarde: Kiyomizu-dera y su terraza de madera sobre el valle"},{"text":"Bajar Sannenzaka y Ninenzaka, las calles de piedra más bonitas de Japón · pagoda Yasaka"},{"text":"Anochecer en Gion: Hanamikoji y Shirakawa · hay posibilidad real de cruzarse con una geiko de camino al trabajo","highlight":true},{"text":"Cena por Gion o Pontocho"}],"places":[{"name":"Fushimi Inari Taisha","desc":"Miles de toriis rojos · abierto 24 h, ir de madrugada","q":"Fushimi Inari Taisha"},{"name":"Tofuku-ji","desc":"Templo zen con jardines y el puente Tsutenkyo","q":"Tofukuji Temple Kyoto"},{"name":"Kiyomizu-dera","desc":"Terraza de madera construida sin un solo clavo","q":"Kiyomizu-dera Kyoto"},{"name":"Sannenzaka y Ninenzaka","desc":"Calles empedradas con casas de madera y tiendas","q":"Ninenzaka Kyoto"},{"name":"Pagoda Yasaka (Hokanji)","desc":"La foto icónica de Kioto, mejor de mañana","q":"Yasaka Pagoda Hokanji"},{"name":"Gion · Hanamikoji","desc":"El barrio de las geishas ⚠️ prohibido fotografiar en las callejuelas privadas","q":"Hanamikoji Street Gion"},{"name":"Santuario Yasaka","desc":"Entre Gion y Higashiyama · farolillos al anochecer","q":"Yasaka Shrine Kyoto"}],"food":[{"name":"Okutan Kiyomizu","desc":"Yudofu, tofu hervido, en un jardín · cocina de templo","q":"Okutan Kiyomizu Kyoto"},{"name":"Gion Tanto","desc":"Okonomiyaki y yakisoba en Gion, sin pretensiones","q":"Gion Tanto Kyoto"}],"note":"El día más exigente de Kioto y el que mejor sale si se madruga de verdad. Fushimi Inari a las 6:30 y Fushimi Inari a las 11:00 son dos sitios distintos.","tip":"En las callejuelas privadas de Gion hay multas de 10.000 ¥ por fotografiar. En las calles principales (Hanamikoji, Shirakawa) se puede, pero nunca a una geiko sin permiso. Y si veis una, no la persigáis: va a trabajar.","indoor":"Museo Nacional de Kioto · grandes almacenes · cafés de Higashiyama","warn":"Kiyomizu-dera y Sannenzaka a mediodía son un horno y un hervidero. Si no podéis madrugar, invertid el orden: Higashiyama al amanecer y Fushimi Inari al anochecer, iluminado y también vacío."},{"id":10,"date":"2027-07-10","emoji":"🎋","title":"Kioto · Arashiyama y el Pabellón Dorado","location":"Kioto","country":"jp","city":"kioto","type":[],"sleep":"Kioto","sleepDetail":"Misma base en Kioto.","activities":[{"text":"Arashiyama a primera hora: el bosque de bambú de Sagano sobre las 7:30, sin nadie ⭐","highlight":true},{"text":"Tenryu-ji y su jardín de estanque · el jardín es del siglo XIV y nunca se ha rediseñado"},{"text":"Puente Togetsukyo y el río Hozu"},{"text":"Parque de los monos de Iwatayama: 20 min de subida, macacos sueltos y vistas de Kioto 🐒","highlight":true},{"text":"Comida en Arashiyama · vuelta al centro en las horas de calor"},{"text":"Tarde: Kinkaku-ji, el Pabellón Dorado reflejado en el estanque","highlight":true},{"text":"Opcional al lado: Ryoan-ji, el jardín seco de las 15 piedras, o el castillo Nijo con sus suelos de ruiseñor que chirrían al pisarlos"},{"text":"Última hora: compras por Teramachi y Shinkyogoku, galerías cubiertas 🛍️"}],"places":[{"name":"Bosque de bambú de Sagano","desc":"Ir antes de las 8:00 · después es imposible","q":"Arashiyama Bamboo Grove"},{"name":"Tenryu-ji","desc":"Templo zen principal de Arashiyama","q":"Tenryuji Temple Kyoto"},{"name":"Puente Togetsukyo","desc":"El puente de la luna sobre el río","q":"Togetsukyo Bridge Arashiyama"},{"name":"Parque de monos de Iwatayama","desc":"Subida de 20 min · macacos y mirador","q":"Iwatayama Monkey Park"},{"name":"Kinkaku-ji","desc":"El Pabellón Dorado · recorrido de un solo sentido, unos 45 min","q":"Kinkakuji Kyoto"},{"name":"Ryoan-ji","desc":"El jardín seco más famoso del mundo","q":"Ryoanji Temple Kyoto"},{"name":"Castillo Nijo","desc":"Palacio shogunal con suelos de ruiseñor","q":"Nijo Castle Kyoto"},{"name":"Teramachi y Shinkyogoku","desc":"Galerías comerciales cubiertas · calor y lluvia resueltos","q":"Teramachi Shopping Street Kyoto"}],"food":[{"name":"Arashiyama Yoshimura","desc":"Soba con vistas al puente Togetsukyo","q":"Arashiyama Yoshimura Kyoto"},{"name":"%Arabica Arashiyama","desc":"Café junto al río · la cola va rápida","q":"% Arabica Kyoto Arashiyama"}],"note":"Arashiyama y Kinkaku-ji están en extremos opuestos del noroeste de Kioto. Se unen bien con el autobús 11, o con tren hasta Emmachi y autobús: contad unos 40 minutos entre los dos.","tip":"El tren panorámico Sagano Romantic Train (Torokko) recorre el desfiladero del Hozu con vagones abiertos. Es opcional y hay que reservar, pero con 18 años y una cámara es de lo que se recuerda.","indoor":"Teramachi y Shinkyogoku · interior del castillo Nijo · Museo del Manga de Kioto"},{"id":11,"date":"2027-07-11","emoji":"🦌","title":"Excursión a Nara","location":"Nara (desde Kioto)","country":"jp","city":"nara","type":["train"],"sleep":"Kioto","sleepDetail":"Última noche en Kioto: mañana se sale con las maletas.","activities":[{"text":"Tren de Kioto a Nara, unos 45 min en el Rapid de JR o en el expreso de Kintetsu","highlight":true},{"text":"Parque de Nara: más de mil ciervos sueltos que hacen una reverencia para pedir galleta 🦌","highlight":true},{"text":"Todai-ji: el Gran Buda de bronce de 15 m, dentro del edificio de madera más grande del mundo ⭐","highlight":true},{"text":"El agujero de la columna del Todai-ji: quien pasa por él tiene la iluminación asegurada. Bruno y Sara ya no caben, pero se intenta"},{"text":"Kasuga Taisha: camino de 3.000 farolillos de piedra entre el bosque"},{"text":"Comida en Naramachi, el barrio de casas de comerciantes"},{"text":"Jardín Isuien, o subida a Nigatsu-do para las vistas del atardecer sobre Nara"},{"text":"Opción de vuelta: parada en Uji, la ciudad del té matcha, con el Byodo-in del billete de 10 yenes 🍵","highlight":true}],"places":[{"name":"Parque de Nara","desc":"Ciervos sagrados · galletas shika senbei en los puestos","q":"Nara Park"},{"name":"Todai-ji","desc":"El Gran Buda · abre a las 7:30 en verano","q":"Todaiji Temple Nara"},{"name":"Kasuga Taisha","desc":"Farolillos de piedra y bosque primario","q":"Kasuga Taisha Nara"},{"name":"Naramachi","desc":"Casas de mercader restauradas y cafés","q":"Naramachi Nara"},{"name":"Jardín Isuien","desc":"Jardín con el Todai-ji integrado en el paisaje","q":"Isuien Garden Nara"},{"name":"Byodo-in (Uji)","desc":"El templo del billete de 10 yenes · parada opcional de vuelta","q":"Byodoin Temple Uji"}],"food":[{"name":"Nakatanidou","desc":"Mochi de artemisa golpeado a mano a toda velocidad · espectáculo y merienda","q":"Nakatanidou Nara"},{"name":"Kamameshi Shizuka","desc":"Arroz en cazuela de hierro, cocina tradicional de Nara","q":"Kamameshi Shizuka Nara"}],"note":"Nara se hace en medio día largo. Los ciervos son mansos pero insistentes: si lleváis la galleta a la vista os rodean. Guardadla y dádsela de una en una.","tip":"Todai-ji abre a las 7:30 en verano. Llegar a las 8:00 significa el Gran Buda casi para vosotros y los ciervos con hambre, antes de hartarse de galletas. A las 11:00 la escena es completamente distinta.","indoor":"Interior del Todai-ji · Museo Nacional de Nara · Museo del Todai-ji","warn":"Los ciervos muerden bolsas, mapas y cualquier papel. Guardad los folletos, y ojo con los pasaportes en bolsillos abiertos."},{"id":12,"date":"2027-07-12","emoji":"🏯","title":"Kioto → Himeji → Hiroshima","location":"Himeji · Hiroshima","country":"jp","city":"himeji","type":["train"],"sleep":"Hiroshima","sleepDetail":"2 noches en Hiroshima (12–13 jul). Zona recomendada: alrededor de Hondori o de la estación.","activities":[{"text":"Salida temprana de Kioto con las maletas · Shinkansen a Himeji, unos 50 min","highlight":true},{"text":"Dejar las maletas en las taquillas de la estación de Himeji, que las hay de tamaño grande"},{"text":"Andar los 15 min de avenida recta desde la estación: el castillo aparece al fondo, de frente. Una de las mejores llegadas de Japón","highlight":true},{"text":"Castillo de Himeji: el único gran castillo japonés original, nunca destruido ni reconstruido ⭐⭐","highlight":true},{"text":"Subir los seis pisos del torreón por escaleras de madera empinadas · se entra descalzo, llevad calcetines"},{"text":"Jardín Koko-en, al lado y con entrada combinada · nueve jardines amurallados"},{"text":"Comida en Himeji y vuelta a la estación · Shinkansen a Hiroshima, unos 60 min"},{"text":"Llegada a Hiroshima, check-in y cena: okonomiyaki al estilo Hiroshima, con su capa de fideos 🥘","highlight":true}],"places":[{"name":"Castillo de Himeji","desc":"Patrimonio de la Humanidad · el mejor castillo de Japón","q":"Himeji Castle"},{"name":"Jardín Koko-en","desc":"Nueve jardines junto al castillo · entrada combinada","q":"Kokoen Garden Himeji"},{"name":"Estación de Himeji","desc":"Taquillas de equipaje y terraza con vistas al castillo","q":"Himeji Station"},{"name":"Okonomi-mura","desc":"Tres plantas de puestos de okonomiyaki en Hiroshima","q":"Okonomimura Hiroshima"}],"food":[{"name":"Menme (Himeji)","desc":"Udon local, cerca del castillo","q":"Menme Himeji"},{"name":"Okonomi-mura","desc":"El sitio para el primer okonomiyaki de Hiroshima","q":"Okonomimura Hiroshima"}],"note":"Himeji no es un desvío: está justo en la línea del shinkansen entre Kioto e Hiroshima. Se para, se ve el mejor castillo del país en tres horas y se sigue. Fue buena idea proponerlo.","tip":"El castillo cierra la entrada una hora antes del cierre, y en verano el torreón es un horno: no tiene aire acondicionado y se sube en fila india. Mejor ir en cuanto lleguéis, antes de comer.","indoor":"Interior del torreón · Museo de Historia de Hyogo","warn":"Con maletas, la clave son las taquillas de la estación de Himeji. Llevad monedas de 100 ¥ o una Suica: casi todas funcionan con tarjeta IC, pero no todas."},{"id":13,"date":"2027-07-13","emoji":"⛩️","title":"Miyajima · el torii flotante","location":"Miyajima (desde Hiroshima)","country":"jp","city":"miyajima","type":["ferry"],"sleep":"Hiroshima","sleepDetail":"Segunda noche en Hiroshima.","activities":[{"text":"⚠️ Antes de salir: mirar la tabla de mareas del día. Con marea alta el torii flota; con marea baja se camina hasta él. Las dos cosas merecen la pena, pero son distintas","highlight":true},{"text":"Tren local a Miyajimaguchi y ferry de unos 10 min · el de JR pasa más cerca del torii"},{"text":"Santuario de Itsukushima, construido sobre el agua sobre pilotes ⭐","highlight":true},{"text":"Ciervos sueltos también aquí, más tranquilos que los de Nara"},{"text":"Daisho-in: templo de montaña con 500 estatuas de rakan, molinillos de oración y una cueva de faroles. Muy poca gente y es de lo mejor de la isla","highlight":true},{"text":"Teleférico o subida al monte Misen, 535 m: vistas del mar interior de Seto"},{"text":"Ostras a la parrilla y momiji manju recién hechos en la calle Omotesando 🦪","highlight":true},{"text":"Vuelta a Hiroshima al atardecer"}],"places":[{"name":"Santuario de Itsukushima","desc":"El torii flotante · Patrimonio de la Humanidad","q":"Itsukushima Shrine Miyajima"},{"name":"Templo Daisho-in","desc":"500 rakan y cueva de faroles · lo más infravalorado de la isla","q":"Daishoin Temple Miyajima"},{"name":"Monte Misen","desc":"Teleférico Miyajima Ropeway y 30 min de subida a la cima","q":"Mount Misen Miyajima"},{"name":"Calle Omotesando","desc":"Puestos de ostras, momiji manju y la pala de arroz gigante","q":"Miyajima Omotesando Shopping Street"},{"name":"Embarcadero de Miyajimaguchi","desc":"Ferry a la isla · el de JR pasa junto al torii","q":"Miyajimaguchi Ferry Terminal"}],"food":[{"name":"Yakigaki no Hayashi","desc":"Ostras a la parrilla, la especialidad de la isla","q":"Yakigaki no Hayashi Miyajima"},{"name":"Nagataya","desc":"Ostras y anago, anguila de mar, junto al embarcadero","q":"Nagataya Miyajima"}],"note":"Hay una tasa de visita a la isla que se paga aparte del ferry, en el embarcadero. Son unos cientos de yenes por persona.","tip":"El truco de Miyajima es quedarse hasta el atardecer: la mayoría se va a las 16:00 con las excursiones y la isla se vacía. El torii iluminado al anochecer, con el santuario cerrado y sin gente, es otra cosa.","indoor":"Interior de Daisho-in · acuario de Miyajima · las galerías de Omotesando"},{"id":14,"date":"2027-07-14","emoji":"🕊️","title":"Hiroshima · Parque de la Paz → Osaka","location":"Hiroshima · Osaka","country":"jp","city":"hiroshima","type":["train"],"sleep":"Osaka","sleepDetail":"4 noches en Osaka (14–17 jul). Zona recomendada: Namba o Umeda. Base deliberada para el Gion Matsuri: Kioto se agota y se dispara de precio esos días, y está a 30 min de tren.","activities":[{"text":"Mañana en el Parque Memorial de la Paz · Cúpula de la Bomba Atómica, el único edificio que quedó en pie","highlight":true},{"text":"Museo Memorial de la Paz: duro, honesto y necesario. Con 18 años es una de las visitas que más se recuerdan de un viaje ⭐⭐","highlight":true},{"text":"Monumento a la Paz de los Niños y las mil grullas de papel de Sadako"},{"text":"Llama de la Paz y cenotafio · la campana que se puede tocar"},{"text":"Comida en Hiroshima y Shinkansen a Shin-Osaka, unos 90 min","highlight":true},{"text":"Check-in en Osaka y salida a Dotonbori: el cartel de Glico, los neones sobre el canal y el cangrejo gigante 🦀","highlight":true},{"text":"Cena de calle en Osaka: takoyaki, okonomiyaki y kushikatsu"}],"places":[{"name":"Cúpula de la Bomba Atómica","desc":"Patrimonio de la Humanidad · el edificio conservado tal como quedó","q":"Atomic Bomb Dome Hiroshima"},{"name":"Museo Memorial de la Paz","desc":"Entrada muy barata · contad 2 h largas","q":"Hiroshima Peace Memorial Museum"},{"name":"Monumento a la Paz de los Niños","desc":"Las grullas de papel de Sadako Sasaki","q":"Children's Peace Monument Hiroshima"},{"name":"Dotonbori","desc":"El corazón de neón de Osaka · el cartel de Glico","q":"Dotonbori Osaka"},{"name":"Mercado de Kuromon","desc":"Marisco a la plancha y fruta cara y perfecta","q":"Kuromon Ichiba Market"},{"name":"Hozenji Yokocho","desc":"Callejón de piedra a dos pasos de Dotonbori, otro mundo","q":"Hozenji Yokocho Osaka"}],"food":[{"name":"Kissui (Hiroshima)","desc":"Okonomiyaki de Hiroshima sin cola de turistas","q":"Kissui Okonomiyaki Hiroshima"},{"name":"Takoyaki Wanaka Sennichimae","desc":"Takoyaki de referencia en Osaka","q":"Takoyaki Wanaka Sennichimae"},{"name":"Daruma Dotonbori","desc":"Kushikatsu · ⚠️ la salsa común no se moja dos veces, es la única regla","q":"Kushikatsu Daruma Dotonbori"}],"note":"El contraste del día es brutal: la mañana en el Parque de la Paz y la noche en los neones de Dotonbori. Es un buen contraste, pero avisad a los chicos de que la mañana pesa.","tip":"En el museo hay salas con testimonios y objetos personales que son muy duros. Se puede saltar la primera parte y quedarse con la histórica; no hay que aguantar por aguantar. Dad margen de silencio al salir antes de subir al tren.","indoor":"Museo Memorial de la Paz · galerías comerciales de Namba y Shinsaibashi"},{"id":15,"date":"2027-07-15","emoji":"🎢","title":"Osaka · Universal Studios Japan","location":"Osaka","country":"jp","city":"osaka","type":[],"sleep":"Osaka","sleepDetail":"Misma base en Osaka.","activities":[{"text":"Día completo en Universal Studios Japan ⚠️ además de la entrada hace falta el Area Timed Entry Ticket para Super Nintendo World","highlight":true},{"text":"Super Nintendo World: Mario Kart, Yoshi's Adventure, la pulsera Power-Up Band y Donkey Kong Country 🍄","highlight":true},{"text":"El Mundo Mágico de Harry Potter: Hogwarts, Hogsmeade y cerveza de mantequilla"},{"text":"Llegar a la apertura: la primera hora vale por tres del resto del día","highlight":true},{"text":"Alternativa si preferís saltaros el parque: Castillo de Osaka, Umeda Sky Building, Shinsekai con la torre Tsutenkaku y el acuario Kaiyukan"},{"text":"Cena de vuelta por Namba, o en el propio parque"}],"places":[{"name":"Universal Studios Japan","desc":"⚠️ Entrada + Area Timed Entry Ticket para Nintendo World","q":"Universal Studios Japan"},{"name":"Castillo de Osaka","desc":"Alternativa · reconstruido, con museo dentro y parque enorme","q":"Osaka Castle"},{"name":"Umeda Sky Building","desc":"Alternativa · el jardín flotante a 173 m, con escalera mecánica al vacío","q":"Umeda Sky Building"},{"name":"Shinsekai y Tsutenkaku","desc":"Alternativa · el barrio retro de Osaka, kushikatsu por todas partes","q":"Shinsekai Osaka"},{"name":"Acuario Kaiyukan","desc":"Alternativa · uno de los mayores del mundo, con tiburón ballena","q":"Osaka Aquarium Kaiyukan"}],"food":[{"name":"Restaurantes del parque","desc":"Caros pero temáticos · el de Nintendo World necesita reserva desde la app","q":"Universal Studios Japan restaurants"},{"name":"Ichiran Dotonbori","desc":"Ramen a la vuelta, abierto hasta muy tarde","q":"Ichiran Dotonbori"}],"note":"Este día es sobre todo para Bruno y Sara. Si a estas alturas del viaje el cuerpo pide otra cosa, la alternativa del castillo + Umeda + Shinsekai es un día de Osaka perfectamente redondo.","tip":"El Area Timed Entry Ticket de Super Nintendo World no viene con la entrada: se saca aparte desde la app oficial el día de la visita, o comprando un Express Pass. Sin él se puede entrar al parque pero no a Nintendo World. Es el error más habitual.","indoor":"Atracciones cubiertas del parque · Kaiyukan · centros comerciales de Umeda","warn":"Julio en un parque de atracciones en Osaka: 34 °C, sombra escasa y colas al sol. Gorra, crema, botella y toalla fría. Y aceptad que a las 15:00 hay que parar una hora a cubierto."},{"id":16,"date":"2027-07-16","emoji":"🏮","title":"Kioto · Yoiyama, la gran noche del Gion Matsuri","location":"Kioto (desde Osaka)","country":"jp","city":"gion-matsuri","type":["train"],"sleep":"Osaka","sleepDetail":"Misma base en Osaka. Se vuelve en tren de noche.","activities":[{"text":"Mañana tranquila en Osaka: Castillo de Osaka o Umeda Sky Building, sin apretar. Hoy lo importante es la noche","highlight":true},{"text":"Descanso a cubierto por la tarde: de verdad, hoy hace falta"},{"text":"Tren a Kioto sobre las 16:00–17:00 (30 min desde Osaka)","highlight":true},{"text":"Yoiyama: el centro de Kioto se cierra al tráfico y las 30+ carrozas yamaboko se iluminan en las calles ⭐⭐⭐","highlight":true},{"text":"Puestos de comida por todas partes: yakitori, takoyaki, kakigori de hielo raspado, cerveza fría 🍢"},{"text":"Mucha gente en yukata · se pueden alquilar por la mañana en Kioto si os apetece"},{"text":"Algunas casas históricas abren su zaguán y muestran sus tesoros familiares (byobu matsuri): eso es lo que casi nadie ve"},{"text":"Vuelta a Osaka antes de los últimos trenes, sobre las 23:00–23:30","highlight":true}],"places":[{"name":"Cruce de Shijo-Karasuma","desc":"El epicentro de Yoiyama · de aquí salen todas las calles peatonales","q":"Shijo Karasuma Kyoto"},{"name":"Naginataboko","desc":"La carroza que abre el desfile, siempre la primera","q":"Naginata Hoko Kyoto"},{"name":"Funeboko","desc":"La carroza con forma de barco, una de las más espectaculares","q":"Funehoko Kyoto"},{"name":"Santuario Yasaka","desc":"El santuario del que sale todo el festival","q":"Yasaka Shrine Kyoto"}],"food":[{"name":"Puestos de la calle (yatai)","desc":"Lo que toca hoy · llevad efectivo en monedas y billetes pequeños","q":"Gion Matsuri Kyoto"},{"name":"Nishiki Market","desc":"Cerrado de noche, pero buena parada si subís por la tarde","q":"Nishiki Market Kyoto"}],"note":"Esto no estaba en vuestro plan y es probablemente el mejor regalo de las fechas que habéis elegido: el Gion Matsuri es el festival más importante de Japón y cae exactamente en vuestro viaje. Yoiyama del 16 es la noche grande.","tip":"Van a haber entre 300.000 y 400.000 personas. Reglas de supervivencia: llegad con luz, elegid un punto de encuentro fijo y visible por si alguien se separa, llevad agua y batería, no os empeñéis en ver todas las carrozas, y salid hacia la estación antes del final. El móvil puede no tener cobertura por saturación: acordad el punto de encuentro por voz, no por WhatsApp.","indoor":"Grandes almacenes Daimaru y Takashimaya de Shijo (abiertos hasta la noche, y con baños)","warn":"Las fechas del Gion Matsuri son fijas todos los años (Yoiyama 14–16, desfile el 17), pero confirmad el programa oficial cuando se publique, sobre mayo de 2027."},{"id":17,"date":"2027-07-17","emoji":"🎎","title":"Kioto · Yamaboko Junko, el gran desfile","location":"Kioto (desde Osaka)","country":"jp","city":"gion-matsuri","type":["train"],"sleep":"Osaka","sleepDetail":"Última noche en Osaka: mañana se vuela a Okinawa.","activities":[{"text":"Tren temprano a Kioto: el desfile empieza a las 9:00 desde Shijo-Karasuma","highlight":true},{"text":"Yamaboko Junko: 23 carrozas de hasta 25 m y 12 toneladas, tiradas a mano por decenas de personas ⭐⭐⭐","highlight":true},{"text":"Lo mejor es el tsuji-mawashi: el giro de las carrozas en las esquinas, sobre tablillas de bambú mojadas, a base de fuerza bruta y gritos","highlight":true},{"text":"Las mejores esquinas para verlo: Shijo-Kawaramachi y Kawaramachi-Oike. Hay gradas de pago con asiento reservado, que en julio son una inversión sensata"},{"text":"El desfile termina sobre las 11:30 · comida en Kioto y vuelta a Osaka"},{"text":"Tarde: últimas compras en Shinsaibashi y Den Den Town, y hacer las maletas 🛍️","highlight":true},{"text":"Alternativa a todo el día si el festival no os llama: Kobe (carne y el mirador de Nunobiki) o Koya-san (monte de templos)"}],"places":[{"name":"Shijo-Kawaramachi","desc":"La mejor esquina para el giro de las carrozas","q":"Shijo Kawaramachi Kyoto"},{"name":"Kawaramachi-Oike","desc":"Segunda esquina de giro, algo menos concurrida","q":"Kawaramachi Oike Kyoto"},{"name":"Shinsaibashi-suji","desc":"600 m de galería comercial cubierta en Osaka","q":"Shinsaibashi Shopping Arcade"},{"name":"Den Den Town","desc":"El Akihabara de Osaka · electrónica, anime y figuras","q":"Nipponbashi Den Den Town"}],"food":[{"name":"Harukoma (Osaka)","desc":"Okonomiyaki de barrio, de los buenos y baratos","q":"Harukoma Okonomiyaki Osaka"},{"name":"Kyoto Ramen Koji","desc":"En la estación, práctico antes de coger el tren","q":"Kyoto Ramen Koji Kyoto Station"}],"note":"Con esto se cierra el bloque de Japón continental. Mañana cambia por completo el registro: playa, coche y subtrópico.","tip":"Las gradas de pago del desfile se venden online desde primavera y se agotan. Incluyen asiento numerado a la sombra y programa en inglés: con 34 °C y dos horas de pie, la diferencia es enorme. Sacadlas en cuanto se abra la venta.","indoor":"Shinsaibashi y Den Den Town (cubiertos) · grandes almacenes de Namba"},{"id":18,"date":"2027-07-18","emoji":"🏝️","title":"Osaka → Okinawa · llegada a Naha","location":"Okinawa","country":"jp","city":"okinawa","type":["fly"],"sleep":"Okinawa","sleepDetail":"2 noches en Okinawa (18–19 jul). Recomendación: zona de Onna o Chatan, en la costa oeste, por las playas. Naha solo si preferís logística sobre playa.","activities":[{"text":"Vuelo Osaka (KIX o Itami) → Naha, unas 2 h · mejor el primero de la mañana para no perder el día","highlight":true},{"text":"Recoger el coche de alquiler en Naha ⚠️ imprescindible: sin coche, Okinawa se queda en Naha y Naha es lo menos interesante de la isla","highlight":true},{"text":"Subir por la autopista hacia la costa oeste, sobre 1 h hasta la zona de Onna"},{"text":"Check-in y primera tarde de playa: agua a 28 °C, arena blanca y coral 🏖️","highlight":true},{"text":"Atardecer en el Cabo Manzamo, un acantilado con forma de trompa de elefante","highlight":true},{"text":"Cena okinawense: es cocina propia y distinta · goya champuru, rafute, taco rice y soba de Okinawa"}],"places":[{"name":"Aeropuerto de Naha","desc":"Oficinas de alquiler de coches con lanzadera","q":"Naha Airport Okinawa"},{"name":"Cabo Manzamo","desc":"Acantilado sobre el mar · gratis, y el mejor atardecer de la isla","q":"Cape Manzamo Okinawa"},{"name":"Playa de Manza","desc":"Playa tranquila de la zona de Onna","q":"Manza Beach Okinawa"},{"name":"American Village (Chatan)","desc":"Centro comercial de aire californiano · noria y atardecer","q":"American Village Chatan Okinawa"},{"name":"Kokusai-dori (Naha)","desc":"La calle comercial de Naha, si dormís allí","q":"Kokusai Dori Naha"}],"food":[{"name":"Yunangi (Naha)","desc":"Cocina tradicional de Okinawa · conviene reservar","q":"Yunangi Naha"},{"name":"Nakamurasoba (Onna)","desc":"Soba de Okinawa, plato local por excelencia","q":"Nakamura Soba Onna"}],"note":"Okinawa no es Japón continental: fue el reino independiente de Ryukyu, tiene su propia cocina, su música y su ritmo. Merecería 3 noches en lugar de 2 para el coste del vuelo, y esa es mi principal sugerencia de cambio en todo el viaje.","tip":"El coche se reserva con mucha antelación en julio, y con silla o alzador si hiciera falta. Se conduce por la izquierda, como en Japón continental. Necesitáis el permiso internacional de conducir además del español: mirad la sección de Documentos, que tiene matices importantes.","indoor":"American Village · centro comercial San-A · acuario (mañana)","warn":"Julio es temporada de tifones en Okinawa. Es poco probable que os toque, pero si pasa se cancelan vuelos y ferris. Contratad seguro con cobertura de cancelación y no dejéis el vuelo a Seúl para el último minuto del día."},{"id":19,"date":"2027-07-19","emoji":"🐠","title":"Okinawa · Churaumi y la costa oeste","location":"Okinawa","country":"jp","city":"okinawa","type":["drive"],"sleep":"Okinawa","sleepDetail":"Última noche en Okinawa: mañana se vuela a Corea.","activities":[{"text":"Salida temprana hacia el norte · Acuario Churaumi, unos 90 min desde Onna","highlight":true},{"text":"Churaumi: uno de los mejores acuarios del mundo. El tanque Kuroshio, de 7.500 m³, con tiburones ballena y mantas gigantes ⭐⭐","highlight":true},{"text":"El resto del Ocean Expo Park está incluido: delfines, manatíes y la playa Emerald, con entrada libre"},{"text":"Comida por la zona de Motobu"},{"text":"Vuelta parando en la Cueva Azul (Cape Maeda): snorkel o buceo en una cueva de agua azul eléctrico 🤿 ⚠️ hay que reservar el tour","highlight":true},{"text":"Opción alternativa: ruinas del castillo de Nakijin, patrimonio del reino de Ryukyu, con vistas al mar"},{"text":"Última cena en la isla y a preparar maletas"}],"places":[{"name":"Acuario Churaumi","desc":"El imprescindible de Okinawa · va mejor a la apertura o después de las 16:00","q":"Okinawa Churaumi Aquarium"},{"name":"Playa Emerald","desc":"Dentro del Ocean Expo Park, entrada libre","q":"Emerald Beach Ocean Expo Park"},{"name":"Cueva Azul (Cape Maeda)","desc":"Snorkel en cueva · tour con guía, se reserva antes","q":"Blue Cave Cape Maeda Okinawa"},{"name":"Castillo de Nakijin","desc":"Ruinas del reino de Ryukyu · Patrimonio de la Humanidad","q":"Nakijin Castle Ruins Okinawa"},{"name":"Playa de Kouri","desc":"Se llega por un puente sobre agua turquesa · la carretera es el atractivo","q":"Kouri Island Okinawa"}],"food":[{"name":"Kishimoto Shokudo (Motobu)","desc":"Soba de Okinawa desde 1905, cerca del acuario · suele haber cola","q":"Kishimoto Shokudo Motobu"},{"name":"Café Kurukuma","desc":"Curry tailandés con vista al mar, en el sur de la isla","q":"Cafe Kurukuma Okinawa"}],"note":"Día de coche: unos 200 km entre ida y vuelta, todo por autopista o carretera de costa fácil. Es cómodo, pero es el día que justifica el alquiler.","tip":"Churaumi tiene su mejor momento a la apertura (8:30) y después de las 16:00, cuando se van los grupos. Los pases de los delfines son cada pocas horas y son gratis: consultad el horario al entrar y organizad la visita alrededor.","indoor":"Acuario Churaumi (todo cubierto y con aire) · Museo del reino de Ryukyu"},{"id":20,"date":"2027-07-20","emoji":"🛫","title":"Okinawa → Seúl","location":"Okinawa · Seúl","country":"kr","city":"seul","type":["fly"],"sleep":"Seúl","sleepDetail":"5 noches en Seúl (20–24 jul). Zona recomendada: Myeongdong (céntrico), Insadong (tradicional) o Hongdae (ambiente joven).","activities":[{"text":"Mañana libre según la hora del vuelo: último baño, o el castillo de Shuri en Naha (en reconstrucción desde el incendio de 2019, se puede visitar la obra)"},{"text":"Barrio de Tsuboya: cerámica de Okinawa y los leones shisa de los tejados, buen recuerdo para llevar"},{"text":"Devolver el coche en el aeropuerto de Naha ⚠️ contad 45 min extra entre devolución y lanzadera","highlight":true},{"text":"Vuelo Naha → Seúl Incheon, unas 2 h 20 ⚠️ verificar que la ruta directa existe en 2027 (ver Info → Vuelos)","highlight":true},{"text":"Llegada a Corea: inmigración con K-ETA, tarjeta T-money y AREX o autobús limusina a la ciudad","highlight":true},{"text":"Check-in y primera cena coreana: pollo frito y cerveza, el chimaek 🍗","highlight":true}],"places":[{"name":"Castillo de Shuri","desc":"Palacio del reino de Ryukyu · en reconstrucción, visitable","q":"Shuri Castle Naha"},{"name":"Calle de la cerámica de Tsuboya","desc":"Talleres de cerámica y leones shisa","q":"Tsuboya Pottery Street Naha"},{"name":"Aeropuerto de Incheon","desc":"AREX express al centro en 43 min","q":"Incheon International Airport"},{"name":"Myeongdong","desc":"Zona céntrica de tiendas y comida de calle","q":"Myeongdong Seoul"}],"food":[{"name":"Blue Seal (Okinawa)","desc":"El helado de Okinawa · el de sal marina y el de taro morado","q":"Blue Seal Ice Cream Okinawa"},{"name":"Kyochon o BBQ Chicken","desc":"Pollo frito coreano para la primera noche · cadenas fiables por todas partes","q":"Kyochon Chicken Myeongdong"}],"note":"Cambio de país y de idioma. Corea es más barata que Japón en comida y transporte, y bastante más caótica y ruidosa. Va a sentar muy bien tras tres semanas de orden japonés.","tip":"⚠️ Google Maps no funciona bien en Corea: la ley restringe los datos cartográficos y no da indicaciones a pie ni en transporte. Descargad Naver Map o Kakao Map ANTES de llegar, y Kakao T para los taxis. Es el primer consejo práctico de Corea y el que más se agradece.","indoor":"Aeropuertos · centros comerciales de Myeongdong","warn":"Este es el punto más frágil de todo el itinerario. Verificad la ruta directa Naha → Incheon en cuanto se abran las ventas de 2027: es estacional. Si no existe, la alternativa es Naha → Fukuoka → Incheon (mismo día, cómodo) o vía Tokio."},{"id":21,"date":"2027-07-21","emoji":"👑","title":"Seúl · palacios, Bukchon e Insadong","location":"Seúl","country":"kr","city":"seul","type":[],"sleep":"Seúl","sleepDetail":"Misma base en Seúl.","activities":[{"text":"Alquilar hanbok por la mañana, unos 15.000 ₩ por 4 h ⭐ con hanbok la entrada a los palacios es GRATIS","highlight":true},{"text":"Palacio Gyeongbokgung: el principal de la dinastía Joseon · cambio de guardia a las 10:00 y a las 14:00","highlight":true},{"text":"Museo Nacional del Palacio y, dentro del recinto, el Museo Nacional del Folclore"},{"text":"Puerta Gwanghwamun y la avenida Sejong con las estatuas del rey Sejong y el almirante Yi Sun-sin"},{"text":"Bukchon Hanok Village: casas tradicionales en cuesta con vistas a la ciudad moderna ⚠️ es un barrio habitado, hay horarios de silencio","highlight":true},{"text":"Insadong: caligrafía, té, artesanía y el centro comercial en espiral Ssamziegil"},{"text":"Cena en el mercado de Gwangjang: bindaetteok (tortita de judía mungo), mayak gimbap y tteokbokki 🥘","highlight":true},{"text":"Paseo por el arroyo Cheonggyecheon, recuperado bajo una autopista demolida"}],"places":[{"name":"Palacio Gyeongbokgung","desc":"Gratis con hanbok · cierra los martes","q":"Gyeongbokgung Palace Seoul"},{"name":"Bukchon Hanok Village","desc":"Barrio de casas tradicionales · respetar el silencio","q":"Bukchon Hanok Village"},{"name":"Palacio Changdeokgung","desc":"El más bonito de los cinco · el Jardín Secreto se visita con guía","q":"Changdeokgung Palace"},{"name":"Insadong","desc":"Arte, té y artesanía tradicional","q":"Insadong Seoul"},{"name":"Mercado de Gwangjang","desc":"Comida callejera en un mercado cubierto de 1905","q":"Gwangjang Market Seoul"},{"name":"Arroyo Cheonggyecheon","desc":"11 km de paseo por el centro, varios grados más fresco","q":"Cheonggyecheon Stream"}],"food":[{"name":"Mercado de Gwangjang","desc":"Puestos de bindaetteok y gimbap · señalad y sentaos","q":"Gwangjang Market Seoul"},{"name":"Tosokchon Samgyetang","desc":"Sopa de pollo con ginseng, junto a Gyeongbokgung · un clásico","q":"Tosokchon Samgyetang Seoul"}],"note":"Gyeongbokgung cierra los martes y Changdeokgung los lunes: hoy es miércoles, así que están todos abiertos. Con lo del hanbok, la entrada sale gratis y de paso es el mejor recuerdo del viaje.","tip":"El cambio de guardia de Gyeongbokgung es a las 10:00 y a las 14:00, dura unos 20 minutos y no se hace los martes. Llegad 15 minutos antes y colocaos en el lateral, no de frente: se ve mejor y sin cabezas.","indoor":"Museo Nacional del Palacio · Museo del Folclore · Ssamziegil"},{"id":22,"date":"2027-07-22","emoji":"🪖","title":"Seúl · la DMZ y Hongdae","location":"Seúl · frontera","country":"kr","city":"seul","type":[],"sleep":"Seúl","sleepDetail":"Misma base en Seúl.","activities":[{"text":"Tour a la DMZ, medio día de unas 7 h ⚠️ hay que reservar con semanas de antelación y llevar el pasaporte físico","highlight":true},{"text":"Tercer Túnel de Infiltración: 73 m bajo tierra, excavado por el Norte y descubierto en 1978","highlight":true},{"text":"Observatorio de Dora: se ve Corea del Norte y la ciudad de propaganda de Kijong-dong con prismáticos ⭐","highlight":true},{"text":"Estación de Dorasan: la estación de tren a Pyongyang que nunca ha tenido servicio regular. Se puede comprar un billete simbólico de andén"},{"text":"Puente de la Libertad e Imjingak · cintas y mensajes de familias separadas"},{"text":"Vuelta a Seúl a media tarde · descanso"},{"text":"Noche en Hongdae: la zona universitaria. Músicos y bailarines en la calle, tiendas y ambiente hasta la madrugada 🎤","highlight":true}],"places":[{"name":"Tercer Túnel de Infiltración","desc":"Se baja con casco · no se permiten cámaras dentro","q":"Third Infiltration Tunnel DMZ"},{"name":"Observatorio de Dora","desc":"Mirador sobre Corea del Norte","q":"Dora Observatory"},{"name":"Estación de Dorasan","desc":"La última estación del sur, hacia Pyongyang","q":"Dorasan Station"},{"name":"Hongdae","desc":"Calle de músicos y tiendas · la zona más joven de Seúl","q":"Hongdae Seoul"},{"name":"Parque Gyeongui Line Forest","desc":"Vía de tren convertida en parque lineal, en Hongdae","q":"Gyeongui Line Forest Park"}],"food":[{"name":"Yoogane (Hongdae)","desc":"Dakgalbi, pollo picante a la plancha en la mesa · se come en grupo","q":"Yoogane Hongdae"},{"name":"Myeongryun Jinsa Galbi","desc":"Barbacoa coreana a buen precio, muy popular entre estudiantes","q":"Myeongryun Jinsa Galbi Hongdae"}],"note":"El contraste del día es potentísimo: por la mañana la frontera más militarizada del mundo y por la noche la zona más gamberra de Seúl. Con 18 años, la DMZ deja huella.","tip":"⚠️ Dos avisos serios sobre la DMZ: hay que reservar con semanas de antelación (los cupos son limitados y los gestiona el ejército), hace falta pasaporte físico (no vale foto ni copia), y hay código de vestimenta (nada militar, nada de chanclas ni pantalón roto). Además, los tours se cancelan sin aviso si hay tensión en la frontera: no lo pongáis el último día.","indoor":"Los edificios del recorrido · centros comerciales de Hongdae"},{"id":23,"date":"2027-07-23","emoji":"🗼","title":"Seúl · Namsan, Myeongdong y Gangnam","location":"Seúl","country":"kr","city":"seul","type":[],"sleep":"Seúl","sleepDetail":"Misma base en Seúl.","activities":[{"text":"Subida a Namsan en teleférico · N Seoul Tower y los candados del amor ⭐","highlight":true},{"text":"Bajada a pie por el parque de Namsan, entre sombra y muralla"},{"text":"Myeongdong: cosmética coreana a precios que no existen en España, y muestras gratis en todas las tiendas 💄","highlight":true},{"text":"Comida rápida en los puestos de Myeongdong: tteokbokki, gyeranppang, brochetas de queso"},{"text":"Mercado de Namdaemun, el más grande y antiguo de Corea"},{"text":"Tarde en Gangnam: la Starfield Library de COEX y su pared de libros de 13 m 📚","highlight":true},{"text":"Lotte World Tower: Seoul Sky, el mirador a 555 m, uno de los más altos del mundo","highlight":true},{"text":"Alternativa para Bruno y Sara: Lotte World, parque de atracciones con zona cubierta"}],"places":[{"name":"N Seoul Tower","desc":"En Namsan · teleférico desde el centro","q":"N Seoul Tower"},{"name":"Myeongdong","desc":"Cosmética y comida de calle · lo mejor a partir de las 17:00","q":"Myeongdong Shopping Street"},{"name":"Mercado de Namdaemun","desc":"Mercado tradicional enorme · abre de madrugada","q":"Namdaemun Market"},{"name":"Starfield Library COEX","desc":"Gratis · biblioteca abierta dentro del centro comercial","q":"Starfield Library COEX Seoul"},{"name":"Seoul Sky (Lotte World Tower)","desc":"555 m · con suelo de cristal","q":"Seoul Sky Lotte World Tower"},{"name":"Lotte World","desc":"Alternativa · parque de atracciones con zona interior climatizada","q":"Lotte World Seoul"}],"food":[{"name":"Myeongdong Kyoja","desc":"Kalguksu y mandu · una sola cosa desde 1966, y perfecta","q":"Myeongdong Kyoja"},{"name":"Gwangjang o Namdaemun","desc":"Comida de mercado si preferís picar","q":"Namdaemun Market food alley"}],"note":"Día de ciudad moderna, aire acondicionado y compras. Es un buen día para gastar los wones y para el capítulo de cosmética, que en Myeongdong es otro nivel.","tip":"La cosmética en Myeongdong se regatea sola: las tiendas compiten y regalan muestras a puñados. Comprad el último día o casi, para no cargar con ello. Y guardad los tickets: hay devolución de impuestos para compras superiores a 30.000 ₩ en tiendas con cartel de tax free.","indoor":"COEX · Lotte World Tower · Myeongdong (casi todo cubierto)"},{"id":24,"date":"2027-07-24","emoji":"🎡","title":"Seúl · último día a elegir","location":"Seúl","country":"kr","city":"seul","type":[],"sleep":"Seúl","sleepDetail":"Última noche del viaje.","activities":[{"text":"Opción A · Everland: el mejor parque de atracciones de Corea, a 1 h de Seúl. Día completo 🎢","highlight":true},{"text":"Opción B · Fortaleza de Hwaseong en Suwon: 5,7 km de muralla del siglo XVIII, Patrimonio de la Humanidad, más el Korean Folk Village","highlight":true},{"text":"Opción C · Isla Nami y Jardín del Amanecer Tranquilo: la excursión bonita, avenidas de árboles y lago","highlight":true},{"text":"Opción D · Seúl con calma: pueblo mural de Ihwa, muralla de Naksan, Dongdaemun con el DDP de Zaha Hadid y Common Ground","highlight":true},{"text":"En cualquier caso, por la tarde: jjimjilbang, el baño público coreano con saunas de temperaturas y suelo caliente ⭐ experiencia muy recomendable","highlight":true},{"text":"Cena final: barbacoa coreana en mesa, con soju o cerveza 🥩","highlight":true},{"text":"Picnic al atardecer en el río Han, con chimaek, si el cuerpo aún da: es lo que hacen los coreanos un sábado"},{"text":"Maletas y comprobar la hora de salida al aeropuerto","highlight":true}],"places":[{"name":"Everland","desc":"Opción A · el mayor parque de Corea, en Yongin","q":"Everland Yongin"},{"name":"Fortaleza de Hwaseong (Suwon)","desc":"Opción B · muralla recorrible, Patrimonio de la Humanidad","q":"Hwaseong Fortress Suwon"},{"name":"Isla Nami","desc":"Opción C · avenidas de árboles y lago, 1 h 30 de Seúl","q":"Nami Island"},{"name":"Pueblo mural de Ihwa","desc":"Opción D · murales en las cuestas de Naksan","q":"Ihwa Mural Village Seoul"},{"name":"Dongdaemun Design Plaza","desc":"Opción D · el edificio de Zaha Hadid · gratis por fuera y por dentro","q":"Dongdaemun Design Plaza"},{"name":"Parque del río Han (Yeouido)","desc":"Picnic y bicis al atardecer","q":"Yeouido Hangang Park"}],"food":[{"name":"Maple Tree House","desc":"Barbacoa coreana de calidad para la cena final · reservar","q":"Maple Tree House Samcheong Seoul"},{"name":"Gwangjang Market","desc":"Última ronda de comida de mercado si preferís informal","q":"Gwangjang Market Seoul"}],"note":"Este día está deliberadamente abierto: a estas alturas llevaréis 23 días de viaje y lo que apetezca no se puede decidir hoy. Mi apuesta si el cuerpo aguanta: opción B (Suwon) por la mañana y jjimjilbang por la tarde. Si los chicos mandan: Everland.","tip":"El jjimjilbang es una institución: se entra, se cambia uno por el pijama del sitio, y se va rotando por saunas y salas. Es mixto en las zonas comunes y separado por sexos en los baños desnudos. Barato, y después de tres semanas de andar es lo mejor que le podéis hacer a las piernas.","indoor":"DDP · Common Ground · jjimjilbang · zonas cubiertas de Everland"},{"id":25,"date":"2027-07-25","emoji":"🏠","title":"Seúl → Madrid","location":"Incheon → Madrid","country":"kr","city":"vuelo","type":["fly"],"sleep":"— en casa","sleepDetail":"","activities":[{"text":"Salir del hotel con 3 h 30 de margen sobre la hora del vuelo: Incheon está a 1 h del centro","highlight":true},{"text":"AREX express desde la estación de Seúl (43 min) o autobús limusina desde el hotel, que es más cómodo con maletas"},{"text":"En el aeropuerto: devolución de impuestos (tax refund) antes de facturar · llevad los tickets a mano","highlight":true},{"text":"Gastar los wones sueltos en el konbini del aeropuerto: los billetes se cambian, las monedas no"},{"text":"Vuelo directo Seúl Incheon → Madrid, unas 13 h · se llega el mismo día por la tarde ✈️","highlight":true},{"text":"¡Fin del viaje! 25 días, 2 países, 10 ciudades 🎉","highlight":true}],"places":[{"name":"Aeropuerto de Incheon T1/T2","desc":"⚠️ comprobad la terminal en el billete: están lejos entre sí","q":"Incheon International Airport Terminal 1"},{"name":"Estación de Seúl · AREX","desc":"Tren express al aeropuerto, 43 min","q":"Seoul Station AREX"}],"note":"El vuelo a Madrid es de unas 13 h y sale hacia el mediodía, así que se llega a Madrid la misma tarde. Con la diferencia horaria (Corea va 7 h por delante en verano), el día se hace larguísimo pero se duerme en casa.","tip":"Incheon tiene dos terminales muy separadas y una lanzadera entre ellas de 15–20 min: comprobad la vuestra en el billete antes de bajar del AREX. Y si os sobra tiempo, en el T2 hay un centro cultural coreano gratis con talleres de artesanía.","indoor":"Todo el día"}],"cities":{"vuelo":{"name":"En vuelo","emoji":"✈️","country":"es","items":[{"ic":"🕐","text":"\u003cb>Diferencia horaria\u003c/b> — Japón va 7 h por delante de la España peninsular en verano; Corea, también 7 h."},{"ic":"🔌","text":"\u003cb>Enchufes\u003c/b> — Japón: tipo A, 100 V (dos clavijas planas). Corea: tipo C y F, 220 V, igual que España. Con un adaptador para Japón vais servidos."}]},"tokio":{"name":"Tokio","emoji":"🗼","country":"jp","items":[{"ic":"🚉","text":"\u003cb>Cómo moverse\u003c/b> — Metro y JR con Suica o Pasmo en el móvil. Casi todo está a menos de 10 min a pie de una estación. Evitad las horas punta (7:30–9:00) con maletas."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — \u003cb>Shinjuku\u003c/b> es la mejor base: mucho transporte, vida nocturna y el Romancecar a Hakone sale de aquí. \u003cb>Shinagawa\u003c/b> si preferís algo más tranquilo y con el shinkansen a mano. \u003cb>Asakusa\u003c/b> es más barato y tradicional, pero está a desmano."},{"ic":"💰","text":"\u003cb>Presupuesto\u003c/b> — Familia de 4 en habitación cuádruple o dos dobles: 180–260 €/noche en zona céntrica. En julio hay que reservar con mucha antelación."},{"ic":"🎫","text":"\u003cb>Reservar antes de salir de España\u003c/b> — Shibuya Sky (franja del atardecer), teamLab, y el Skytree si queréis evitar cola. Son las tres que se agotan."},{"ic":"🌡️","text":"\u003cb>Julio\u003c/b> — 30–34 °C, humedad muy alta y sensación térmica peor. La estructura del día que funciona: fuera antes de las 11:00, interior de 12:00 a 16:00, fuera otra vez a partir de las 17:00."},{"ic":"🍜","text":"\u003cb>Comer\u003c/b> — Los pisos de restaurantes de los grandes almacenes (depachika y restaurant floors) son la mejor relación calidad-precio de la ciudad y siempre tienen aire acondicionado."},{"ic":"🏪","text":"\u003cb>Konbini\u003c/b> — 7-Eleven, Family Mart y Lawson están en cada esquina: desayunos, onigiri, café decente, cajeros que aceptan tarjetas extranjeras y baños limpios."}]},"nikko":{"name":"Nikko","emoji":"🌲","country":"jp","items":[{"ic":"🚆","text":"\u003cb>Cómo llegar\u003c/b> — Tobu Limited Express desde \u003cb>Asakusa\u003c/b> (~2 h). No es JR: el Japan Rail Pass no lo cubre."},{"ic":"🎫","text":"\u003cb>Pase\u003c/b> — \u003cb>Nikko All Area Pass\u003c/b> (4 días) si vais al lago Chuzenji: cubre tren y todos los autobuses. Si solo veis los santuarios, el \u003cb>World Heritage Area Pass\u003c/b> (2 días) es más barato. El suplemento de asiento del Limited Express se paga aparte."},{"ic":"⏰","text":"\u003cb>Horario\u003c/b> — Salir de Asakusa sobre las 7:00–7:30 y volver en el tren de las 17:00–18:00. Es un día largo pero se hace bien."},{"ic":"🌡️","text":"\u003cb>Temperatura\u003c/b> — A 600 m en los santuarios y 1.200 m en el lago: es el sitio más fresco del bloque japonés, entre 5 y 8 grados menos que Tokio."},{"ic":"🚌","text":"\u003cb>Irohazaka\u003c/b> — La carretera al lago Chuzenji sube por 48 curvas numeradas con las letras del silabario japonés. En autobús es un espectáculo; si alguien se marea, asiento delante."}]},"hakone":{"name":"Hakone","emoji":"♨️","country":"jp","items":[{"ic":"🚆","text":"\u003cb>Cómo llegar\u003c/b> — Odakyu Romancecar desde \u003cb>Shinjuku\u003c/b> a Hakone-Yumoto (~85 min). Asiento reservado con suplemento: merece la pena con maletas."},{"ic":"🎫","text":"\u003cb>Hakone Free Pass\u003c/b> — 2 días. Cubre el tren de montaña Tozan, el funicular, el teleférico, el barco pirata del lago Ashi y los autobuses. Es el pase que hace que el circuito tenga sentido."},{"ic":"🧳","text":"\u003cb>Maletas\u003c/b> — Hay servicio de transporte de equipaje entre Hakone-Yumoto y los hoteles de la zona (unas horas de entrega). Con 4 maletas, es dinero muy bien gastado."},{"ic":"🛏️","text":"\u003cb>Ryokan\u003c/b> — Reservad uno con cena kaiseki incluida y onsen. Precio para 4: 300–500 €/noche con media pensión. Es caro y vale cada euro: es la noche que se recuerda del viaje."},{"ic":"🖼️","text":"\u003cb>Tatuajes\u003c/b> — Muchos onsen no admiten tatuajes. Si es el caso, buscad ryokan con \u003cb>kashikiri\u003c/b> (baño privado reservable) o habitación con onsen propio, y confirmadlo por escrito al reservar."},{"ic":"🗻","text":"\u003cb>El Fuji\u003c/b> — En julio se ve pocos días: nubes y calima. No planifiquéis alrededor de verlo. Si aparece, mejor por la mañana temprano."}]},"kioto":{"name":"Kioto","emoji":"⛩️","country":"jp","items":[{"ic":"🚌","text":"\u003cb>Cómo moverse\u003c/b> — Kioto es de autobús más que de metro, y los autobuses van llenos. Alternativas mejores: bici de alquiler (la ciudad es plana), o taxi cuando seáis 4 (sale casi igual que 4 billetes de bus)."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — \u003cb>Estación de Kioto\u003c/b> para logística (shinkansen, autobuses, excursiones a Nara). \u003cb>Karasuma/Shijo\u003c/b> para estar en el centro andando. Higashiyama es precioso pero caro y aislado de noche."},{"ic":"⏰","text":"\u003cb>La regla de Kioto\u003c/b> — Todo lo famoso a primera hora. Fushimi Inari a las 6:30, el bambú de Arashiyama a las 7:30, Kiyomizu a las 6:00 (abre pronto). A las 10:00 los mismos sitios son irreconocibles."},{"ic":"📷","text":"\u003cb>Gion\u003c/b> — Prohibido fotografiar en las callejuelas privadas, con multa de 10.000 ¥. En las calles principales se puede. Nunca a una geiko sin permiso, y nunca persiguiéndola."},{"ic":"🎋","text":"\u003cb>Gion Matsuri\u003c/b> — Del 1 al 31 de julio, con el clímax el 14–17. Vuestro viaje cae justo dentro. Ver los días 16 y 17."},{"ic":"💰","text":"\u003cb>Entradas\u003c/b> — La mayoría de templos cuestan entre 400 y 600 ¥ por persona. Con 4 personas y 3 templos al día, contad 20–25 €/día solo de entradas."},{"ic":"🍵","text":"\u003cb>Comer\u003c/b> — Nishiki Market para picar, Pontocho para cenar con ambiente, y los sótanos de los grandes almacenes de Shijo para comida buena y barata."}]},"nara":{"name":"Nara","emoji":"🦌","country":"jp","items":[{"ic":"🚆","text":"\u003cb>Cómo llegar\u003c/b> — Desde Kioto: JR Nara Line Rapid (~45 min, cubierto por el pase de JR West) o Kintetsu Limited Express (~35 min, deja más cerca del parque)."},{"ic":"🚶","text":"\u003cb>Cómo moverse\u003c/b> — Todo a pie. De la estación de Kintetsu-Nara al Todai-ji hay 15 min andando; Kasuga Taisha queda 20 min más allá."},{"ic":"🦌","text":"\u003cb>Los ciervos\u003c/b> — Más de 1.000, sueltos y considerados mensajeros sagrados. Hacen una reverencia para pedir galleta. Comprad las \u003cb>shika senbei\u003c/b> en los puestos (200 ¥) y no las llevéis a la vista: os rodean."},{"ic":"⚠️","text":"\u003cb>Cuidado\u003c/b> — Muerden bolsas y papel. Guardad folletos, mapas y planos. Y ojo con los niños pequeños y con los bolsillos abiertos."},{"ic":"⏰","text":"\u003cb>Horario\u003c/b> — Todai-ji abre a las 7:30 en verano. A las 8:00 tenéis el Gran Buda casi para vosotros."},{"ic":"🍵","text":"\u003cb>De vuelta\u003c/b> — Uji está en la línea de JR a Kioto: el Byodo-in del billete de 10 ¥ y el mejor matcha de Japón. Parada de una hora que merece la pena."}]},"himeji":{"name":"Himeji","emoji":"🏯","country":"jp","items":[{"ic":"🚄","text":"\u003cb>Cómo llegar\u003c/b> — Está en la línea del shinkansen Tokaido-Sanyo: 50 min desde Kioto, 1 h hasta Hiroshima. No es un desvío, es una parada."},{"ic":"🧳","text":"\u003cb>Con maletas\u003c/b> — Taquillas en la estación, incluidas de tamaño grande. Llevad monedas de 100 ¥ o Suica."},{"ic":"🚶","text":"\u003cb>De la estación al castillo\u003c/b> — 15 min por una avenida recta con el castillo al fondo, o autobús de 5 min. Andando merece la pena solo por la vista."},{"ic":"🏯","text":"\u003cb>Por qué este castillo\u003c/b> — Es el único gran castillo japonés \u003cb>original\u003c/b>: sobrevivió a los bombardeos, a los terremotos y a la modernización. Los demás (Osaka, Nagoya) son reconstrucciones de hormigón."},{"ic":"🌡️","text":"\u003cb>Aviso\u003c/b> — El torreón no tiene aire acondicionado, se sube descalzo por escaleras de madera empinadas y en fila. En julio es duro. Id lo primero al llegar."},{"ic":"🎫","text":"\u003cb>Entrada\u003c/b> — Castillo unos 1.000 ¥, o combinada con el jardín Koko-en por unos 1.050 ¥. La combinada es de cajón."}]},"hiroshima":{"name":"Hiroshima","emoji":"🕊️","country":"jp","items":[{"ic":"🚋","text":"\u003cb>Cómo moverse\u003c/b> — Tranvías (hiroden) por toda la ciudad, tarifa plana barata. De la estación al Parque de la Paz, línea 2 o 6."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — Zona \u003cb>Hondori\u003c/b> o \u003cb>Kamiyacho\u003c/b>: céntrico, con la galería comercial cubierta y a 10 min andando del Parque de la Paz. La zona de la estación es más práctica pero menos agradable."},{"ic":"🕊️","text":"\u003cb>El museo\u003c/b> — Entrada muy barata (unos 200 ¥). Contad 2 h largas. La primera parte es muy dura: objetos personales y testimonios. Se puede pasar de largo y quedarse con la parte histórica; nadie tiene que aguantar por aguantar."},{"ic":"🥘","text":"\u003cb>Okonomiyaki\u003c/b> — El de Hiroshima lleva una capa de fideos y se monta en capas, a diferencia del de Osaka que va mezclado. Okonomi-mura tiene tres plantas de puestos para elegir."},{"ic":"🌊","text":"\u003cb>Miyajima\u003c/b> — A 45 min en tren + ferry. Es la razón de dormir dos noches aquí."}]},"miyajima":{"name":"Miyajima","emoji":"⛩️","country":"jp","items":[{"ic":"⛴️","text":"\u003cb>Cómo llegar\u003c/b> — Tren JR Sanyo a Miyajimaguchi (~25 min desde Hiroshima) y ferry (~10 min). Hay dos compañías: el \u003cb>ferry de JR\u003c/b> pasa más cerca del torii y está cubierto por el pase de JR West."},{"ic":"🌊","text":"\u003cb>Mareas\u003c/b> — Lo que define la visita. Con \u003cb>marea alta\u003c/b> el torii y el santuario parecen flotar; con \u003cb>marea baja\u003c/b> se camina hasta el pie del torii. Mirad la tabla de mareas del día antes de decidir la hora."},{"ic":"💰","text":"\u003cb>Tasa de visita\u003c/b> — Hay una tasa por persona (Miyajima Visitor Tax) además del ferry, que se paga en el embarcadero. Unos cientos de yenes."},{"ic":"🙏","text":"\u003cb>Daisho-in\u003c/b> — El templo de montaña que casi nadie visita y que es lo mejor de la isla: 500 estatuas de rakan con gorritos de lana, molinillos de oración en el pasamanos de la escalera y una cueva con 1.000 faroles."},{"ic":"🚡","text":"\u003cb>Monte Misen\u003c/b> — Teleférico hasta Shishiiwa y luego 30 min andando a la cima (535 m). Vistas del mar interior de Seto. En julio, mejor por la mañana."},{"ic":"🕕","text":"\u003cb>El truco\u003c/b> — Quedarse hasta el atardecer. A las 16:00 se van las excursiones y la isla se queda vacía. El torii iluminado de noche es otra visita."}]},"osaka":{"name":"Osaka","emoji":"🐙","country":"jp","items":[{"ic":"🚉","text":"\u003cb>Cómo moverse\u003c/b> — Metro extenso y barato. El \u003cb>Osaka Amazing Pass\u003c/b> (1 o 2 días) incluye transporte y entrada a unas 40 atracciones: sale a cuenta si vais a hacer castillo + Umeda Sky + Kaiyukan."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — \u003cb>Namba\u003c/b> para estar en el ambiente (Dotonbori a pie, metro a todo, tren a Kioto y Nara). \u003cb>Umeda\u003c/b> es más de negocios y mejor conectado con el shinkansen y el aeropuerto."},{"ic":"🎋","text":"\u003cb>Por qué Osaka y no Kioto en estas fechas\u003c/b> — Del 14 al 17 de julio, con el Gion Matsuri, el alojamiento en Kioto se agota y se multiplica de precio. Osaka está a 30 min de tren y cuesta la mitad. Es una decisión deliberada del itinerario."},{"ic":"🍢","text":"\u003cb>Comer\u003c/b> — Osaka es la cocina de calle de Japón: takoyaki, okonomiyaki, kushikatsu. La regla del kushikatsu: la salsa común \u003cb>no se moja dos veces\u003c/b>. Es la única norma y se toma en serio."},{"ic":"🛍️","text":"\u003cb>Compras\u003c/b> — Shinsaibashi-suji (600 m cubiertos) y Den Den Town para electrónica y anime. Y aquí, al final del bloque japonés, es donde tiene sentido comprar: el vuelo de vuelta sale de Seúl, y todo lo que compréis antes viaja 12 días más."},{"ic":"✈️","text":"\u003cb>Al aeropuerto\u003c/b> — A Kansai (KIX) desde Namba en Nankai Rapi:t (~40 min). Comprobad si el vuelo a Okinawa sale de KIX o de Itami (más cerca del centro)."}]},"gion-matsuri":{"name":"Gion Matsuri (Kioto)","emoji":"🏮","country":"jp","items":[{"ic":"🎋","text":"\u003cb>Qué es\u003c/b> — El festival más importante de Japón, desde el año 869. Dura todo julio, con el clímax del 14 al 17. Lo organizan los barrios del centro de Kioto, cada uno con su carroza."},{"ic":"🏮","text":"\u003cb>Yoiyama · 14, 15 y 16 de julio\u003c/b> — Las tardes-noches previas al desfile. Se cierran las calles del centro al tráfico, se iluminan las 30+ carrozas y se llena todo de puestos de comida y gente en yukata. La del \u003cb>16\u003c/b> es la noche grande."},{"ic":"🎎","text":"\u003cb>Yamaboko Junko · 17 de julio, 9:00\u003c/b> — El gran desfile. 23 carrozas de hasta 25 m y 12 toneladas, tiradas a mano. Lo mejor es el \u003cb>tsuji-mawashi\u003c/b>: el giro en las esquinas, sobre tablillas de bambú mojadas, a base de fuerza y gritos."},{"ic":"👥","text":"\u003cb>Multitudes\u003c/b> — 300.000–400.000 personas en Yoiyama. Punto de encuentro fijo y visible acordado \u003cb>por voz\u003c/b> (el móvil puede quedarse sin cobertura por saturación), agua, batería, y salir hacia la estación antes del final."},{"ic":"🎫","text":"\u003cb>Gradas de pago\u003c/b> — Para el desfile del 17 hay asiento numerado a la sombra con programa. Se venden online desde primavera y se agotan. Con 34 °C y 2 h de pie, es una inversión sensata."},{"ic":"🏠","text":"\u003cb>El secreto\u003c/b> — Durante Yoiyama, algunas casas históricas del centro abren su zaguán y exponen sus biombos y tesoros familiares (\u003cb>byobu matsuri\u003c/b>). Es gratis, casi nadie lo sabe y es lo más bonito del festival."},{"ic":"📅","text":"\u003cb>Verificar\u003c/b> — Las fechas son fijas todos los años, pero confirmad el programa oficial cuando se publique, sobre mayo de 2027."}]},"okinawa":{"name":"Okinawa","emoji":"🏝️","country":"jp","items":[{"ic":"🚗","text":"\u003cb>Coche obligatorio\u003c/b> — Sin coche, Okinawa se reduce a Naha, que es lo menos interesante de la isla. Reservad con mucha antelación (julio es temporada alta) y contad 60–90 €/día más autopista."},{"ic":"🪪","text":"\u003cb>Permiso de conducir\u003c/b> — Hace falta el \u003cb>permiso internacional de conducir\u003c/b> además del español, y el pasaporte. Ver la sección de Documentos: tiene un matiz importante sobre el tipo de permiso."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — \u003cb>Onna\u003c/b> o \u003cb>Chatan\u003c/b> en la costa oeste, por las playas y por estar a medio camino del acuario. Naha solo si priorizáis la logística del vuelo sobre la playa."},{"ic":"🍍","text":"\u003cb>Cocina propia\u003c/b> — Okinawa fue el reino de Ryukyu y su comida no es japonesa al uso: goya champuru (calabaza amarga), rafute (panceta guisada), taco rice, soba de Okinawa y el helado Blue Seal."},{"ic":"🌀","text":"\u003cb>Tifones\u003c/b> — Julio está en temporada. Es poco probable que os toque, pero si pasa se cancelan vuelos y ferris. Seguro con cobertura de cancelación, y margen en el vuelo a Seúl."},{"ic":"⏳","text":"\u003cb>Mi sugerencia\u003c/b> — 2 noches es poco para lo que cuesta el vuelo. Con 3 noches entra el sur de la isla (los acantilados de Cape Kyan, las cuevas de Gyokusendo) sin correr. Es el cambio que más recomiendo de todo el itinerario."},{"ic":"🐠","text":"\u003cb>Churaumi\u003c/b> — A la apertura (8:30) o después de las 16:00, cuando se van los grupos. Los pases de delfines son gratis y cada pocas horas: mirad el horario al entrar."}]},"seul":{"name":"Seúl","emoji":"🇰🇷","country":"kr","items":[{"ic":"🗺️","text":"\u003cb>Lo primero de todo\u003c/b> — \u003cb>Google Maps no funciona bien en Corea\u003c/b>: la ley restringe los datos cartográficos y no da indicaciones a pie ni en transporte público. Descargad \u003cb>Naver Map\u003c/b> o \u003cb>Kakao Map\u003c/b> antes de llegar, y \u003cb>Kakao T\u003c/b> para taxis."},{"ic":"💳","text":"\u003cb>T-money\u003c/b> — La tarjeta de transporte. Se compra en cualquier konbini (unos 4.000 ₩) y se recarga en efectivo. El metro de Seúl es enorme, limpio, con wifi y baratísimo (~1.400 ₩ el viaje)."},{"ic":"🏨","text":"\u003cb>Dónde dormir\u003c/b> — \u003cb>Myeongdong\u003c/b>: céntrico, comercial, bien conectado. \u003cb>Insadong/Jongno\u003c/b>: junto a los palacios, más tradicional. \u003cb>Hongdae\u003c/b>: joven y con vida nocturna, buena opción con dos hijos de 18. Corea es más barata que Japón: 100–160 €/noche para 4."},{"ic":"✈️","text":"\u003cb>Del aeropuerto\u003c/b> — \u003cb>AREX express\u003c/b> desde Incheon a la estación de Seúl en 43 min. O \u003cb>autobús limusina\u003c/b>, que para en los hoteles y es más cómodo con maletas, aunque tarde más."},{"ic":"🍗","text":"\u003cb>Comer\u003c/b> — Barato y abundante. Barbacoa en la mesa, pollo frito con cerveza (chimaek), bibimbap, tteokbokki, y los mercados de Gwangjang y Namdaemun. Los banchan (los platillos de acompañamiento) son gratis y se rellenan."},{"ic":"🙏","text":"\u003cb>Etiqueta\u003c/b> — No se da propina. Se recibe y se entrega con las dos manos a personas mayores. Los zapatos fuera en casas y en algunos restaurantes tradicionales. Al brindar, se baja el vaso respecto al del mayor."},{"ic":"💄","text":"\u003cb>Compras\u003c/b> — Myeongdong para cosmética (otro nivel de precios y de muestras gratis), Dongdaemun para moda, Hongdae para tiendas jóvenes. Tax refund a partir de 30.000 ₩ en tiendas con cartel."},{"ic":"🌡️","text":"\u003cb>Julio en Seúl\u003c/b> — 29–33 °C, húmedo, y es temporada de lluvias (\u003cb>jangma\u003c/b>): puede caer un chaparrón fuerte y corto. Paraguas plegable en la mochila, siempre."}]}},"flights":{"note":"Nada reservado todavía. Horarios y compañías son de referencia 2026: hay que verificarlos cuando se abran las ventas de 2027 (normalmente 11–12 meses antes, es decir, alrededor de agosto de 2026 para julio de 2027).","legs":[{"leg":"Madrid → Tokio","route":"MAD → NRT","date":"Jue 1 jul","detail":"Iberia opera el directo Madrid–Tokio Narita, unas 14 h, con salida al mediodía y llegada la mañana siguiente.","options":"Alternativas con escala y a menudo más baratas: Turkish (Estambul), Qatar (Doha), Emirates (Dubái), Lufthansa (Múnich/Fráncfort), KLM (Ámsterdam).","verify":true,"verifyNote":"El directo de Iberia es lo más cómodo con dos adolescentes, pero es el más caro. Comparad con escala: la diferencia puede ser de 200–300 € por persona.","booked":false},{"leg":"Osaka → Okinawa","route":"KIX o ITM → OKA","date":"Dom 18 jul","detail":"Vuelo doméstico de unas 2 h. Operan ANA, JAL, Peach y Jetstar Japan.","options":"Peach y Jetstar son low cost y muy baratos (30–60 €), pero facturan equipaje aparte y salen de KIX. ANA y JAL salen también de Itami (ITM), más cerca del centro de Osaka.","verify":true,"verifyNote":"Coged el primero de la mañana para no perder el día en Okinawa. Con 4 maletas grandes, echad la cuenta del equipaje en las low cost: a veces sale igual el vuelo de ANA.","booked":false},{"leg":"Okinawa → Seúl","route":"OKA → ICN","date":"Mar 20 jul","detail":"Unas 2 h 20 en directo. Han operado esta ruta Jeju Air, Peach y T'way, pero de forma estacional.","options":"⚠️ Si no hay directo en julio de 2027: Naha → Fukuoka (1 h 30) + Fukuoka → Incheon (1 h 20) el mismo día, que es cómodo y hay muchas frecuencias. O vía Tokio, que es un rodeo.","verify":true,"verifyNote":"ESTE ES EL PUNTO MÁS FRÁGIL DEL ITINERARIO. Verificadlo antes que ningún otro vuelo: si no hay directo, el día 20 cambia de forma.","booked":false,"risk":true},{"leg":"Seúl → Madrid","route":"ICN → MAD","date":"Dom 25 jul","detail":"Korean Air opera el directo Incheon–Madrid, unas 13 h, con salida hacia el mediodía y llegada a Madrid la misma tarde.","options":"Alternativas con escala: Turkish, Qatar, Air France (París), Finnair (Helsinki), Lufthansa.","verify":true,"verifyNote":"El directo de Korean Air es la mejor forma de cerrar el viaje: se duerme en casa el mismo día. Comprobad si sale de la T1 o T2 de Incheon, que están lejos entre sí.","booked":false}],"tips":["\u003cb>Billete multidestino\u003c/b> — Preguntad a una agencia o buscad en modo multidestino: MAD→Tokio y Seúl→MAD en el mismo billete suele salir más barato que dos billetes de ida y vuelta partidos, y protege ante retrasos.","\u003cb>Los internos, aparte\u003c/b> — Los vuelos Osaka→Okinawa y Okinawa→Seúl conviene comprarlos por separado, en cuanto se confirmen las fechas. No los metáis en el billete internacional o perderéis flexibilidad.","\u003cb>Cuándo comprar\u003c/b> — Julio es temporada alta en Japón. Lo razonable es comprar entre 8 y 11 meses antes, es decir, entre agosto y noviembre de 2026.","\u003cb>Equipaje\u003c/b> — Cuidado con el salto entre el vuelo internacional (23 kg suele ir incluido) y los internos japoneses low cost (nada incluido). Y recordad que la vuelta sale de Seúl: lo que compréis en Japón viaja 12 días más."]},"lodging":{"note":"Nada reservado todavía. Estas son las zonas recomendadas y los precios de referencia para una familia de 4 en julio (temporada alta). En Japón, una habitación cuádruple es rara: normalmente son dos dobles o una \"family room\" que hay que buscar expresamente.","nights":[{"city":"En el avión","nights":"1 jul","count":1,"zone":"—","price":"—","note":"Vuelo nocturno."},{"city":"Tokio","nights":"2–6 jul","count":5,"zone":"Shinjuku o Shinagawa","price":"180–260 €/noche","note":"La base más larga del viaje. Shinjuku por transporte y por el Romancecar a Hakone."},{"city":"Hakone","nights":"7 jul","count":1,"zone":"Hakone-Yumoto o Gora","price":"300–500 €/noche","note":"⭐ Ryokan con onsen y cena kaiseki. Es la noche especial del viaje: reservad con meses de antelación y confirmad la política de tatuajes."},{"city":"Kioto","nights":"8–11 jul","count":4,"zone":"Estación de Kioto o Karasuma/Shijo","price":"200–300 €/noche","note":"Reservar muy pronto: julio en Kioto va lleno incluso antes del festival."},{"city":"Hiroshima","nights":"12–13 jul","count":2,"zone":"Hondori o Kamiyacho","price":"130–200 €/noche","note":"Más barato que Kioto y Osaka. Céntrico y a 10 min andando del Parque de la Paz."},{"city":"Osaka","nights":"14–17 jul","count":4,"zone":"Namba o Umeda","price":"170–250 €/noche","note":"Base deliberada para el Gion Matsuri: Kioto esos días se agota y se dispara."},{"city":"Okinawa","nights":"18–19 jul","count":2,"zone":"Onna o Chatan (costa oeste)","price":"150–280 €/noche","note":"Con coche, merece la pena estar en la costa y no en Naha. Resorts con piscina a precios razonables fuera de los grandes."},{"city":"Seúl","nights":"20–24 jul","count":5,"zone":"Myeongdong, Insadong o Hongdae","price":"100–160 €/noche","note":"Notablemente más barato que Japón. Buenos apartamentos familiares en Airbnb."}],"tips":["\u003cb>24 noches en total\u003c/b> — 23 en alojamiento y 1 en el avión. Todas cubiertas en el plan, ninguna reservada.","\u003cb>Habitación para 4 en Japón\u003c/b> — Filtrad por \"family room\", \"triple\" o \"quadruple\" y comprobad la \u003cb>ocupación máxima\u003c/b>: los hoteles japoneses son estrictos y no dejan meter una cuarta persona en una triple. Los apartamentos (Airbnb legal, o los aparthoteles tipo MIMARU) suelen ser la mejor opción para 4.","\u003cb>Impuesto de alojamiento\u003c/b> — Tokio, Kioto y Osaka cobran una tasa por persona y noche, que se paga en el hotel y no viene en el precio online. Son unos pocos euros, pero con 4 personas y 23 noches suma.","\u003cb>Cuándo reservar\u003c/b> — El ryokan de Hakone y los hoteles de Kioto y Osaka, en cuanto se confirmen las fechas. Julio de 2027 con Gion Matsuri se llena con muchísima antelación.","\u003cb>Cancelación gratuita\u003c/b> — Mientras el itinerario esté sin cerrar, reservad siempre con cancelación gratuita. Cuesta un poco más y os deja rehacer el viaje sin perder dinero."]},"transport":{"note":"Análisis hecho con tarifas de referencia de 2026. Verificad los precios en 2027: el Japan Rail Pass ya subió mucho en octubre de 2023 y puede volver a moverse.","verdict":"El \u003cb>Japan Rail Pass nacional NO merece la pena\u003c/b> en este itinerario. El pase de 7 días cuesta unos 50.000 ¥ por persona, y vuestros tramos largos de shinkansen suman bastante menos. La combinación buena es: billetes sueltos para los tramos largos + pases regionales donde sí encajan.","items":[{"name":"Suica o Pasmo en el móvil","where":"Todo Japón","price":"Recarga libre","detail":"La tarjeta IC en Apple Wallet o Google Wallet. Paga metro, tren, autobús, taquillas de equipaje, konbini y máquinas expendedoras. \u003cb>Lo primero que hay que hacer al llegar.\u003c/b> En iPhone se añade desde Wallet sin tarjeta física.","verdict":"imprescindible"},{"name":"Nikko All Area Pass (Tobu)","where":"Día 6 · Nikko","price":"~4.800 ¥ / 4 días","detail":"Tren Asakusa–Nikko ida y vuelta más todos los autobuses de la zona, incluidos los del lago Chuzenji y la cascada Kegon. El suplemento de asiento del Limited Express se paga aparte (~1.500 ¥).","verdict":"sí, si vais al lago","alt":"Si solo veis los santuarios: \u003cb>World Heritage Area Pass\u003c/b>, ~2.200 ¥ / 2 días."},{"name":"Hakone Free Pass (Odakyu)","where":"Días 7–8 · Hakone","price":"~6.100 ¥ / 2 días desde Shinjuku","detail":"Tren de Shinjuku a Hakone, tren de montaña Tozan, funicular, teleférico, barco pirata del lago Ashi y autobuses. Es lo que hace que el circuito de Hakone tenga sentido económico.","verdict":"imprescindible","alt":"El \u003cb>Romancecar\u003c/b> lleva suplemento de asiento reservado (~1.200 ¥). Con maletas, merece la pena."},{"name":"Shinkansen Odawara → Kioto","where":"Día 8","price":"~11.500 ¥ / persona","detail":"Billete suelto. Es JR Central y no lo cubre ningún pase regional de JR West. Reservad asiento: en julio los trenes van llenos y con 4 maletas conviene el vagón con espacio para equipaje grande.","verdict":"billete suelto"},{"name":"JR West Kansai-Hiroshima Area Pass","where":"Días 12–16 · Kioto, Himeji, Hiroshima, Miyajima, Osaka","price":"~17.000 ¥ / 5 días","detail":"⭐ El pase que encaja perfecto. Cubre el shinkansen Kioto–Himeji–Hiroshima, el tren a Miyajimaguchi, \u003cb>el ferry de JR a Miyajima\u003c/b>, y Hiroshima–Shin-Osaka. Activadlo el \u003cb>día 12\u003c/b>, no antes.","verdict":"sí, encaja exacto","alt":"Sin pase, esos tramos sueltos suman más. Con el pase, además, no hay que sacar billetes cada día."},{"name":"Osaka Amazing Pass","where":"Día 15 o 16 · Osaka","price":"~3.300 ¥ / 1 día","detail":"Metro y autobús ilimitados más entrada gratis a unas 40 atracciones, entre ellas el castillo de Osaka, el Umeda Sky Building y la torre Tsutenkaku.","verdict":"sí, si hacéis el día de Osaka","alt":"Si el día 15 vais a Universal Studios, este pase solo tiene sentido para el día 16."},{"name":"Coche de alquiler en Okinawa","where":"Días 18–20 · Okinawa","price":"60–90 €/día + autopista","detail":"⚠️ Imprescindible: sin coche no se sale de Naha. Se conduce por la izquierda. Hace falta el permiso internacional de conducir además del español (ver Documentos). Reservad con mucha antelación: julio es temporada alta y se agota.","verdict":"imprescindible"},{"name":"T-money","where":"Días 20–25 · Corea","price":"~4.000 ₩ la tarjeta","detail":"La tarjeta de transporte de Corea, se compra y se recarga en cualquier konbini. Metro de Seúl a ~1.400 ₩ el viaje, con transbordos incluidos. También sirve para taxis y tiendas.","verdict":"imprescindible"},{"name":"AREX express (Incheon → Seúl)","where":"Días 20 y 25","price":"~11.000 ₩ / persona","detail":"Tren directo del aeropuerto a la estación de Seúl en 43 min, con asiento reservado. La alternativa es el \u003cb>autobús limusina\u003c/b>, que tarda más pero para en los hoteles: con 4 maletas suele ser mejor idea.","verdict":"según el equipaje"}],"total":"Suma orientativa de transporte interno para los 4: \u003cb>1.200–1.600 €\u003c/b>, incluidos pases, shinkansen, coche de Okinawa y transporte urbano. Los vuelos van aparte.","tips":["\u003cb>Reserva de asiento en shinkansen\u003c/b> — Gratis con pase, pero hay que hacerla. Con 4 maletas grandes, pedid el vagón con \u003cb>zona de equipaje grande\u003c/b> (obligatorio reservarla en los Nozomi y Hikari para maletas de más de 160 cm de suma de dimensiones).","\u003cb>Nozomi y Mizuho\u003c/b> — Son los trenes más rápidos y \u003cb>no están incluidos\u003c/b> en el Japan Rail Pass básico (sí en los pases regionales de JR West en su zona). Con el Hikari se tarda 20 min más y ya está.","\u003cb>Envío de maletas (takkyubin)\u003c/b> — En Japón se puede enviar la maleta de un hotel a otro por unos 2.000 ¥ y llega al día siguiente. Para el tramo Kioto → Hiroshima → Osaka con parada en Himeji, es una idea excelente: viajáis ligeros y el castillo se disfruta.","\u003cb>Google Maps en Japón sí\u003c/b> — Funciona perfectamente para transporte público japonés, con horarios reales y andenes. En Corea, no: allí Naver o Kakao."]},"documents":{"note":"Requisitos según la normativa vigente en 2026. TODO esto hay que verificarlo unos 6 meses antes del viaje: los requisitos de entrada cambian, y los de Corea en particular se han movido varias veces en los últimos años.","items":[{"name":"Pasaporte","status":"obligatorio","detail":"Los cuatro pasaportes con validez de al menos 6 meses más allá de la fecha de vuelta (es decir, válidos como mínimo hasta enero de 2028). Revisadlo YA: renovar cuatro pasaportes lleva su tiempo.","verify":false},{"name":"Visado para Japón","status":"no necesario","detail":"Los españoles no necesitan visado para estancias turísticas de hasta 90 días. Se entra con el pasaporte.","verify":true,"verifyNote":"Japón ha anunciado la intención de implantar un sistema de autorización electrónica previa (JESTA) en los próximos años. Verificad si está en vigor en 2027."},{"name":"Visit Japan Web","status":"obligatorio en práctica","detail":"Registro online previo de inmigración y aduanas. Genera un QR por persona que se enseña al llegar. Se puede hacer sin él rellenando papeles a mano, pero con el QR la cola es mucho más rápida. Hacedlo unos días antes y guardad captura de pantalla de los cuatro QR.","verify":true},{"name":"K-ETA (Corea)","status":"⚠️ verificar","detail":"Autorización electrónica previa para entrar en Corea. España ha estado en una lista de \u003cb>exención temporal\u003c/b> que se ha ido renovando por periodos. Si la exención sigue vigente en 2027, no hace falta; si no, hay que solicitarla online con antelación (unos días, y no es inmediata).","verify":true,"verifyNote":"PUNTO IMPORTANTE. Consultad la web oficial de K-ETA y el consulado coreano 6 meses antes. No lo dejéis para la semana anterior: si hace falta, se tramita online y puede tardar."},{"name":"Permiso internacional de conducir","status":"⚠️ verificar · necesario para Okinawa","detail":"Para alquilar coche en Okinawa hace falta el permiso internacional de conducir además del español y del pasaporte. Japón acepta los permisos internacionales expedidos según el \u003cb>Convenio de Ginebra de 1949\u003c/b>, y España es parte de ese convenio, así que el permiso que expide la DGT debería servir.","verify":true,"verifyNote":"CONFIRMADLO EXPRESAMENTE con la DGT y con la empresa de alquiler antes de reservar el coche. Japón rechaza los permisos de algunos países europeos que solo son del Convenio de Viena de 1968 (Alemania, Francia, Bélgica, Suiza), y esos necesitan una traducción oficial al japonés. España no está en ese grupo, pero es un asunto en el que no conviene ir con suposiciones: si el permiso no vale, no hay coche, y sin coche Okinawa no funciona."},{"name":"Seguro de viaje","status":"muy recomendable","detail":"Con cobertura médica amplia y de cancelación. La sanidad en Japón es carísima para extranjeros y no hay convenio con España. Añadid cobertura de cancelación por la temporada de tifones en Okinawa, y comprobad que cubre a Bruno y Sara como adultos.","verify":false},{"name":"Tarjetas y efectivo","status":"planificar","detail":"Japón acepta tarjeta en casi todo, pero hay templos, mercados, taquillas y puestos de festival que son solo efectivo: llevad yenes. Corea es muy cashless y con tarjeta se va a todas partes. Avisad al banco de las fechas y llevad al menos dos tarjetas de distintas redes por si una falla.","verify":false},{"name":"eSIM o datos","status":"recomendable","detail":"Una eSIM para Japón y otra para Corea, o una regional que cubra ambos. Se instalan antes de salir y se activan al llegar. Ubigi, Airalo y Holafly son las habituales. Alternativa: pocket wifi de alquiler, que sale mejor para 4 personas pero hay que devolverlo.","verify":false},{"name":"Copias de seguridad","status":"recomendable","detail":"Fotos de los cuatro pasaportes, seguros, reservas y billetes en el móvil y en la nube. Y una copia en papel de lo esencial en una maleta distinta de la que lleva los originales.","verify":false}]},"budget":{"note":"Estimación orientativa para los 4, 25 días, con precios de referencia de 2026 y julio como temporada alta. Sirve para dimensionar, no para presupuestar: cuando haya vuelos y hoteles reales, se sustituye.","items":[{"concept":"Vuelos","detail":"MAD→Tokio, Osaka→Okinawa, Okinawa→Seúl, Seúl→MAD, los 4","min":4400,"max":6000,"note":"El tramo internacional es el 70 %. Con escala en vez de directo se puede bajar bastante."},{"concept":"Alojamiento","detail":"23 noches para 4, incluido el ryokan de Hakone","min":3600,"max":5000,"note":"El ryokan de Hakone se lleva una noche a precio de tres."},{"concept":"Transporte interno","detail":"Pases, shinkansen, coche de Okinawa, metro y buses","min":1200,"max":1600,"note":"Ver el desglose en la sección de Transporte."},{"concept":"Comida","detail":"25 días, unos 100–130 €/día para 4","min":2500,"max":3300,"note":"Se puede comer muy bien y muy barato en konbini, mercados y cadenas. Corea es más barata que Japón."},{"concept":"Entradas y actividades","detail":"Templos, USJ, teamLab, Shibuya Sky, DMZ, Churaumi, gradas del festival","min":1000,"max":1500,"note":"USJ para 4 se lleva 300–400 € de golpe."},{"concept":"Compras y extras","detail":"Recuerdos, cosmética, ropa, imprevistos","min":800,"max":2000,"note":"Aquí manda cada uno. Corea es donde más rinde el dinero."}],"totalMin":13500,"totalMax":19400,"verdict":"Horquilla razonable: \u003cb>13.500 – 19.400 €\u003c/b> para los cuatro, es decir, unos \u003cb>3.400 – 4.900 € por persona\u003c/b> para 25 días en Japón y Corea en temporada alta. La palanca más grande con diferencia es el vuelo internacional; la segunda, aceptar hoteles algo más modestos en las estancias largas de Tokio y Kioto.","verify":true},"culture":[{"title":"Japón · lo que hay que saber","emoji":"🇯🇵","items":["\u003cb>No se da propina.\u003c/b> Nunca, en ningún sitio. Puede resultar ofensivo o generar confusión.","\u003cb>No se come ni se bebe andando\u003c/b> por la calle, ni en el transporte público. Se compra, se aparta y se come de pie junto a la tienda.","\u003cb>Silencio en el transporte.\u003c/b> Nadie habla por teléfono en el tren. Móvil en silencio, y auriculares que no se oigan.","\u003cb>Zapatos fuera\u003c/b> en ryokan, casas, algunos restaurantes tradicionales y en el interior de bastantes templos. Llevad calcetines presentables: se ven mucho.","\u003cb>Colas y orden.\u003c/b> Se hace cola para todo y se respeta escrupulosamente. En las escaleras mecánicas se deja un lado libre (en Tokio, la izquierda; en Osaka, la derecha).","\u003cb>Las papeleras no existen.\u003c/b> Hay que llevarse la basura encima hasta el hotel o hasta un konbini. Llevad una bolsa pequeña en la mochila.","\u003cb>Onsen\u003c/b> — Se entra desnudo, no hay excepción. Se ducha uno sentado y a fondo antes de entrar al agua. La toalla pequeña no entra en el agua. Y los tatuajes siguen siendo un problema en muchos sitios.","\u003cb>Palillos\u003c/b> — No se clavan de pie en el arroz, ni se pasa comida de palillo a palillo: las dos cosas son gestos funerarios.","\u003cb>Sorber el ramen\u003c/b> está bien visto: es lo normal, y además enfría el fideo.","\u003cb>Fotos\u003c/b> — Preguntad antes de fotografiar a personas. En Gion hay multa. En muchos templos se puede fotografiar el recinto pero no el interior: mirad los carteles."]},{"title":"Corea · lo que hay que saber","emoji":"🇰🇷","items":["\u003cb>Tampoco se da propina.\u003c/b> Y en los restaurantes se paga en la caja al salir, no en la mesa.","\u003cb>Las dos manos.\u003c/b> Se da y se recibe con las dos manos (o con la derecha sujetando el antebrazo izquierdo) a personas mayores. Aplica a tarjetas, dinero, regalos y bebidas.","\u003cb>Al brindar\u003c/b>, si estáis con alguien mayor, se sujeta el vaso con las dos manos y se baja un poco respecto al suyo. Y no se sirve uno mismo: se sirve a los demás.","\u003cb>Banchan gratis.\u003c/b> Los platillos de acompañamiento (kimchi, brotes, encurtidos) son gratis y se rellenan si los pedís. No se pagan.","\u003cb>Metro impecable\u003c/b> y con wifi. Hay asientos reservados para mayores, embarazadas y discapacitados que \u003cb>nadie ocupa\u003c/b>, aunque el vagón vaya lleno. Respetadlo.","\u003cb>Google Maps no sirve\u003c/b> para moverse. Naver Map o Kakao Map. Es lo más práctico de esta lista.","\u003cb>Es más ruidoso y más directo\u003c/b> que Japón: la gente empuja en el metro, los camareros llaman a voces. No es mala educación, es otro registro.","\u003cb>Jjimjilbang\u003c/b> — El baño público. Zonas comunes mixtas con pijama del sitio, y baños desnudos separados por sexos. Barato y una experiencia en sí misma.","\u003cb>Zapatos fuera\u003c/b> en restaurantes tradicionales con tarima y en las casas.","\u003cb>Tax refund\u003c/b> a partir de 30.000 ₩ en tiendas con cartel. Se tramita en el aeropuerto antes de facturar: guardad los tickets."]},{"title":"El calor de julio · esto no es un detalle","emoji":"🌡️","items":["\u003cb>Japón en julio\u003c/b>: 30–35 °C con humedad del 70–80 %. La sensación térmica es peor que el número. Es, con diferencia, el mayor riesgo para el plan del viaje.","\u003cb>La estructura que funciona\u003c/b>: fuera de 7:00 a 11:00, a cubierto de 12:00 a 16:00, fuera otra vez de 17:00 a 22:00. Todos los días del itinerario están pensados así.","\u003cb>Tsuyu\u003c/b> — La temporada de lluvias del sur de Japón termina normalmente a mediados de julio. Puede caer alguna tromba los primeros días. Paraguas plegable siempre en la mochila (en Japón se usa paraguas, no chubasquero).","\u003cb>Hidratación\u003c/b> — Máquinas expendedoras cada 50 metros, y son baratas. Bebed antes de tener sed. El \u003cb>Pocari Sweat\u003c/b> y el \u003cb>Aquarius\u003c/b> son bebidas isotónicas locales y funcionan mejor que el agua sola con esa humedad.","\u003cb>Trucos japoneses\u003c/b> — Toallita fría (se compra en konbini y se moja), abanico o ventilador de mano USB, sombrilla (la usan hombres y mujeres), y las toallitas refrescantes de mentol. En las farmacias hay parches fríos para la nuca.","\u003cb>Ropa\u003c/b> — Algodón y lino, holgada, colores claros. Nada de vaqueros, que con esa humedad son un castigo. Y dos pares de calzado cómodo para poder alternar.","\u003cb>Okinawa\u003c/b> — Más calor pero brisa de mar y agua a 28 °C: se lleva mejor. El riesgo allí es el sol, no el bochorno. Crema de factor alto y camiseta de licra para el snorkel.","\u003cb>Seúl\u003c/b> — Algo menos húmedo, 29–33 °C, y es temporada de \u003cb>jangma\u003c/b> (lluvias): chaparrones fuertes y cortos."]}],"packing":[{"title":"Imprescindible","emoji":"🎒","items":["Pasaportes (validez hasta enero de 2028 mínimo)","Adaptador de enchufe para Japón (tipo A, 100 V) · en Corea no hace falta, es como España","Batería externa (cargada, y en el equipaje de mano por normativa)","Paraguas plegable, uno por persona","Calzado cómodo muy probado, y un segundo par para alternar","Calcetines presentables y de sobra: se descalza uno mucho más de lo que parece","Crema solar de factor alto y gafas de sol","Botella reutilizable","Bolsa pequeña para la basura (en Japón no hay papeleras)","Neceser con medicación habitual y recetas si hace falta"]},{"title":"Que se agradece mucho","emoji":"✨","items":["Toallita de microfibra o pañuelo (los baños públicos japoneses a menudo no tienen secamanos)","Ventilador de mano USB · lo lleva todo el mundo en Japón en julio","Toallitas refrescantes de mentol","Mochila ligera plegable para el día","Bolsas de plástico con cierre para el bañador mojado y para la ropa sucia","Antimosquitos (Nikko, Miyajima y Okinawa tienen)","Zapatillas o chanclas para el ryokan y el jjimjilbang","Camiseta de licra para el snorkel de Okinawa (protege del sol y del coral)","Un bolígrafo (para los formularios de inmigración si falla el QR)","Espacio libre en la maleta: se compra más de lo previsto"]},{"title":"Estrategia de equipaje","emoji":"🧳","items":["\u003cb>El vuelo de vuelta sale de Seúl\u003c/b>, así que todo lo que se compre en Japón viaja hasta 12 días más. Comprad lo pesado y lo frágil al final: Osaka para Japón, Seúl para el resto.","\u003cb>Lavandería\u003c/b> — Casi todos los hoteles japoneses tienen lavadora-secadora de monedas, y hay coin laundry por la calle. Con 25 días, id con ropa para 8–10 días y lavad dos o tres veces. Cambia el viaje.","\u003cb>Takkyubin\u003c/b> — El servicio japonés de envío de maletas entre hoteles (unos 2.000 ¥, llega al día siguiente). Especialmente útil el día 12: enviad las maletas de Kioto a Hiroshima y visitad Himeji con las manos libres.","\u003cb>Vuelos internos low cost\u003c/b> — Si volaéis con Peach o Jetstar a Okinawa, el equipaje va aparte y las medidas se miden. Pesad las maletas antes.","\u003cb>Ropa para el ryokan\u003c/b> — No hace falta: en Hakone os dan yukata, y se cena y se pasea con ella."]}],"apps":[{"name":"Naver Map o Kakao Map","for":"Corea","detail":"⚠️ Obligatorias: Google Maps no da indicaciones a pie ni en transporte en Corea. Descargadlas antes de salir."},{"name":"Google Maps","for":"Japón","detail":"En Japón funciona perfectamente, con horarios de tren reales, andén y transbordos."},{"name":"Japan Transit Planner (Jorudan) o Navitime","for":"Japón","detail":"Alternativa muy fina para trenes, con precios y tipo de tren (útil para saber si un Nozomi entra en el pase)."},{"name":"Kakao T","for":"Corea","detail":"Los taxis de Seúl. Funciona con tarjeta y sin hablar coreano."},{"name":"Google Translate","for":"Ambos","detail":"Descargad japonés y coreano \u003cb>offline\u003c/b>, y usad la cámara: traduce cartas de restaurante y carteles al instante. Es la función más útil del viaje."},{"name":"Papago","for":"Ambos","detail":"Traductor de Naver. Bastante mejor que Google para coreano y japonés."},{"name":"Apple Wallet o Google Wallet","for":"Japón","detail":"Para llevar la Suica. Es la mejor comodidad del viaje."},{"name":"Tabelog","for":"Japón","detail":"El TripAdvisor japonés, pero de verdad: las notas son duras y fiables. Un 3,5 ya es un restaurante muy bueno."},{"name":"Esta app","for":"Ambos","detail":"Añadidla a la pantalla de inicio: funciona sin conexión y lleva el itinerario, los mapas y el conversor."}],"phrases":[{"lang":"Japonés","emoji":"🇯🇵","items":[{"es":"Hola / buenos días","loc":"こんにちは / おはようございます","pron":"konnichiwa / ohayō gozaimasu"},{"es":"Gracias","loc":"ありがとうございます","pron":"arigatō gozaimasu"},{"es":"Perdón / disculpe","loc":"すみません","pron":"sumimasen"},{"es":"Sí / no","loc":"はい / いいえ","pron":"hai / iie"},{"es":"¿Cuánto cuesta?","loc":"いくらですか","pron":"ikura desu ka"},{"es":"La cuenta, por favor","loc":"お会計お願いします","pron":"o-kaikei onegai shimasu"},{"es":"¿Dónde está el baño?","loc":"トイレはどこですか","pron":"toire wa doko desu ka"},{"es":"Estaba buenísimo","loc":"ごちそうさまでした","pron":"gochisōsama deshita"},{"es":"No como carne / pescado","loc":"肉 / 魚 を食べません","pron":"niku / sakana o tabemasen"},{"es":"¿Habla inglés?","loc":"英語を話せますか","pron":"eigo o hanasemasu ka"}]},{"lang":"Coreano","emoji":"🇰🇷","items":[{"es":"Hola","loc":"안녕하세요","pron":"annyeonghaseyo"},{"es":"Gracias","loc":"감사합니다","pron":"kamsahamnida"},{"es":"Perdón / disculpe","loc":"죄송합니다 / 저기요","pron":"joesonghamnida / jeogiyo"},{"es":"Sí / no","loc":"네 / 아니요","pron":"ne / aniyo"},{"es":"¿Cuánto cuesta?","loc":"얼마예요","pron":"eolmayeyo"},{"es":"La cuenta, por favor","loc":"계산해 주세요","pron":"gyesanhae juseyo"},{"es":"¿Dónde está el baño?","loc":"화장실 어디예요","pron":"hwajangsil eodiyeyo"},{"es":"Estaba delicioso","loc":"맛있었어요","pron":"masisseosseoyo"},{"es":"No muy picante, por favor","loc":"안 맵게 해 주세요","pron":"an maepge hae juseyo"},{"es":"¡Salud!","loc":"건배","pron":"geonbae"}]}],"prep":[{"id":"fechas","text":"Confirmar las fechas exactas del viaje","when":"cuanto antes","why":"Todo lo demás depende de esto. El itinerario asume 1–25 de julio."},{"id":"pasaportes","text":"Revisar los 4 pasaportes (validez hasta enero de 2028)","when":"cuanto antes","why":"Renovar cuatro pasaportes lleva semanas."},{"id":"vuelo-oka-icn","text":"⚠️ Verificar que existe el vuelo directo Okinawa → Seúl en julio de 2027","when":"cuanto antes","why":"Es el punto más frágil del itinerario. Si no existe, el día 20 cambia de forma."},{"id":"vuelos-int","text":"Comprar los vuelos Madrid → Tokio y Seúl → Madrid","when":"8–11 meses antes","why":"Julio es temporada alta y el multidestino sale mejor que dos idas y vueltas."},{"id":"ryokan","text":"Reservar el ryokan de Hakone (con onsen y cena kaiseki)","when":"en cuanto haya fechas","why":"Los buenos se agotan con muchísima antelación, y es la noche especial del viaje."},{"id":"hoteles-kansai","text":"Reservar Kioto y Osaka","when":"en cuanto haya fechas","why":"Con el Gion Matsuri del 14 al 17, Kansai se llena muy pronto."},{"id":"drive","text":"Volcar en la carpeta de Drive los markdown de cada ciudad","when":"cuando quieras","why":"Con eso re-planifico el viaje a vuestra medida. Ver content/README.md para el formato."},{"id":"coche-okinawa","text":"Reservar el coche de alquiler en Okinawa","when":"6 meses antes","why":"Julio es temporada alta en la isla y se agota."},{"id":"permiso-int","text":"⚠️ Confirmar con la DGT que el permiso internacional español sirve en Japón, y sacarlo","when":"6 meses antes","why":"Sin él no hay coche, y sin coche Okinawa no funciona. Ver la sección de Documentos."},{"id":"keta","text":"⚠️ Verificar si hace falta K-ETA para Corea en 2027","when":"6 meses antes","why":"La exención para España es temporal y se renueva por periodos."},{"id":"seguro","text":"Contratar seguro de viaje con cobertura médica y de cancelación","when":"al comprar los vuelos","why":"La sanidad en Japón es carísima, y en Okinawa hay riesgo de tifón."},{"id":"entradas","text":"Sacar entradas de Shibuya Sky, teamLab y Universal Studios (con Area Timed Entry Ticket)","when":"1–2 meses antes","why":"Son las tres que se agotan. El Area Timed Entry de Nintendo World es el error más común."},{"id":"dmz","text":"Reservar el tour de la DMZ","when":"1–2 meses antes","why":"Cupos limitados gestionados por el ejército, y pasaporte físico obligatorio."},{"id":"gradas","text":"Sacar gradas de pago para el desfile del Gion Matsuri del 17","when":"primavera de 2027","why":"Asiento a la sombra en un desfile de 2 h con 34 °C. Se agotan."},{"id":"vjw","text":"Rellenar Visit Japan Web y guardar los 4 QR","when":"una semana antes","why":"Ahorra mucha cola en Narita."},{"id":"esim","text":"Comprar e instalar las eSIM de Japón y Corea","when":"una semana antes","why":"Se instalan con wifi en casa y se activan al llegar."},{"id":"apps","text":"Descargar Naver Map, Kakao T, Papago y los idiomas offline de Google Translate","when":"una semana antes","why":"En Corea, Google Maps no vale para moverse."},{"id":"banco","text":"Avisar al banco de las fechas y llevar dos tarjetas de redes distintas","when":"una semana antes","why":"Por si una falla, y para que no las bloqueen por uso en el extranjero."}],"backlog":{"note":"Ideas que se han valorado y no han entrado en esta versión, con el motivo. Están aquí para poder recuperarlas si cambian las fechas, si se alarga el viaje o si os apetece cambiar prioridades.","items":[{"name":"Takayama y Shirakawa-go","why":"Pueblo de casas de madera en los Alpes japoneses y aldea de tejados de paja, Patrimonio de la Humanidad. Encajarían entre Hakone y Kioto.","reason":"Añadiría 2 noches y obligaría a recortar Tokio o Kansai. Y en julio hace calor también allí, con lo que se pierde parte del encanto (que es sobre todo invernal, con nieve).","cost":"2 noches"},{"name":"Kanazawa","why":"El jardín Kenrokuen (uno de los tres grandes de Japón), el barrio de geishas de Higashi Chaya y el mercado de Omicho.","reason":"Misma razón que Takayama: no cabe sin quitar de otro sitio. Sería la primera candidata si el viaje se alargara.","cost":"1–2 noches"},{"name":"Koya-san","why":"Monte sagrado con más de 100 templos, cementerio milenario entre cedros gigantes, y posibilidad de dormir en un templo (shukubo) con comida vegetariana budista y oración de madrugada.","reason":"Es una de las experiencias más singulares de Japón, pero está a 2 h de Osaka por una línea lenta y merece pernoctar. Chocaba con el Gion Matsuri.","cost":"1 noche · alternativa al día 17"},{"name":"Kobe","why":"La carne, el barrio chino de Nankinmachi, el teleférico de Nunobiki y el puerto. Está a 30 min de Osaka.","reason":"Cabe como alternativa al día 17 si el desfile del Gion Matsuri no os llama. Queda como opción abierta, no descartada.","cost":"medio día · alternativa al día 17"},{"name":"Monte Fuji (Kawaguchiko)","why":"La vista clásica del Fuji con la pagoda Chureito, y los cinco lagos.","reason":"En julio el Fuji está tapado por nubes la mayoría de los días. Ir expresamente y no verlo es una decepción cara. Hakone da la misma oportunidad de verlo sin dedicarle un día entero.","cost":"1 día"},{"name":"Tercera noche en Okinawa","why":"Con 3 noches entra el sur de la isla: los acantilados de Cape Kyan, las cuevas de Gyokusendo, el memorial de la batalla de Okinawa, y un día de playa sin correr.","reason":"No está descartada: es \u003cb>mi principal recomendación de cambio\u003c/b>. Se sacaría de un día de Kansai o de Seúl.","cost":"1 noche · recomendado"},{"name":"Busan (Corea)","why":"Segunda ciudad de Corea, con playa, el templo Haedong Yonggungsa sobre el mar y el mercado de pescado de Jagalchi. Está a 2 h 30 de Seúl en el tren KTX.","reason":"Habría que quitar 2 días de Seúl, y con 4 días Seúl ya va justo. Buena candidata si algún día repetís Corea.","cost":"2 noches"},{"name":"Isla de Jeju (Corea)","why":"La isla volcánica del sur, con cráteres, cascadas y playas. Se vuela desde Seúl en 1 h.","reason":"Es prácticamente otro viaje. Y después de Okinawa, sería repetir registro de isla.","cost":"3 noches"},{"name":"Tenjin Matsuri (Osaka)","why":"El segundo gran festival de Japón: 24 y 25 de julio en Osaka, con desfile de barcos y fuegos artificiales sobre el río.","reason":"Cae los días 24 y 25, cuando ya estaréis en Seúl y volando a Madrid. Imposible sin reordenar todo el viaje, y no compensa perder el Gion Matsuri por él.","cost":"incompatible con las fechas"}]},"suggestions":[{"title":"Kioto era la pieza que faltaba","emoji":"⛩️","text":"No estaba en vuestra lista y la he añadido con 5 días repartidos en dos bloques (8–11 y 16–17). Un viaje de 25 días a Japón sin Kioto deja fuera el núcleo del país, y además \u003cb>Nara y Himeji, que sí pedíais, son excursiones naturales desde el eje Kioto–Osaka\u003c/b>: sin ese eje habría que forzarlas. Es el cambio más grande respecto a vuestro esquema y el que defendería con más convicción.","impact":"grande"},{"title":"Habéis elegido las fechas del Gion Matsuri sin saberlo","emoji":"🏮","text":"El \u003cb>Gion Matsuri\u003c/b> es el festival más importante de Japón, se celebra desde el año 869, y su clímax cae exactamente dentro de vuestras fechas: las noches de Yoiyama el 14, 15 y 16 de julio, y el gran desfile Yamaboko Junko el sábado 17. He estructurado todo el bloque de Kansai alrededor de eso, con \u003cb>base en Osaka y no en Kioto\u003c/b>: durante el festival el alojamiento en Kioto se agota y se multiplica de precio, y Osaka está a 30 minutos de tren. Es el mayor regalo de vuestras fechas y sería una pena no aprovecharlo.","impact":"grande"},{"title":"Himeji sí, y sin desviarse nada","emoji":"🏯","text":"Lo apuntabais como un \"quizás\" y la respuesta es sí, claramente. Himeji está \u003cb>justo en la línea del shinkansen entre Kioto e Hiroshima\u003c/b>: se para tres horas de camino, se ve el único gran castillo japonés original (los de Osaka y Nagoya son reconstrucciones de hormigón) y se sigue. Coste real de añadirlo: cero días.","impact":"gratis"},{"title":"Miyajima necesita Hiroshima, y Hiroshima merece la pena por sí sola","emoji":"🕊️","text":"Para ver Miyajima con calma hay que dormir en Hiroshima, así que he puesto 2 noches. Eso deja sitio para el \u003cb>Museo Memorial de la Paz\u003c/b>, que no estaba en vuestra lista y que con dos hijos de 18 años es una de esas visitas que no se olvidan. Es dura, y aviso de ello en el día 14.","impact":"media"},{"title":"Universal Studios para Bruno y Sara","emoji":"🎢","text":"El día 15, en Osaka, he puesto \u003cb>Universal Studios Japan con Super Nintendo World\u003c/b>. Con 18 años es probablemente el día que más van a disfrutar del viaje, y Osaka es la única ciudad del itinerario donde cabe. Si preferís, la alternativa (castillo de Osaka + Umeda Sky + Shinsekai + Kaiyukan) es un día de Osaka perfectamente redondo y está detallada en el mismo día.","impact":"media"},{"title":"Okinawa pide una noche más","emoji":"🏝️","text":"Es mi principal recomendación de cambio. Con 2 noches, Okinawa se queda en el acuario y una tarde de playa, y el vuelo cuesta lo que cuesta. Con \u003cb>3 noches\u003c/b> entra el sur de la isla (los acantilados de Cape Kyan, las cuevas de Gyokusendo, el memorial de la batalla) y un día de playa de verdad. Se sacaría de un día de Kansai o de Seúl. Decidme y lo reorganizo.","impact":"propuesta"},{"title":"La ruta no retrocede nunca","emoji":"🧭","text":"Tokio → Nikko → Hakone → Kioto → Himeji → Hiroshima → Osaka → Okinawa → Seúl → Madrid. Cada traslado avanza hacia el oeste y luego hacia el sur, sin volver atrás, y el vuelo de vuelta sale de Seúl como pedíais. Las dos únicas idas y vueltas del viaje son \u003cb>excursiones\u003c/b> (Nikko y Nara) en las que no se mueven las maletas.","impact":"estructura"},{"title":"El calor de julio está metido en el diseño del itinerario","emoji":"🌡️","text":"Julio en Japón son 30–35 °C con humedad del 70–80 %. No es un detalle: es lo que hace que los planes se abandonen a las dos de la tarde. Todos los días están construidos con la misma estructura — \u003cb>exteriores antes de las 11:00, interior de 12:00 a 16:00, exteriores otra vez desde las 17:00\u003c/b> — y cada día lleva anotada su alternativa de interior con aire acondicionado. Es la razón de que Fushimi Inari esté a las 6:30 y el bambú de Arashiyama a las 7:30.","impact":"estructura"},{"title":"Lo que no ha entrado, y por qué","emoji":"📋","text":"Takayama, Shirakawa-go, Kanazawa, Koya-san, el monte Fuji y Busan se han valorado y están en la \u003cb>lista de reserva\u003c/b> con el motivo de cada descarte. No están perdidos: si cambian las fechas o el viaje se alarga, ahí está el razonamiento para recuperarlos.","impact":"info"}],"rates":{"note":"Valores de respaldo compilados en el build. La app intenta actualizarlos con el tipo de referencia diario del BCE al abrirse.","JPY":172.5,"KRW":1615,"date":"2026-08-31"}};
+/* @@TRIP_DATA_END@@ */
+
+(function () {
+  'use strict';
+
+  // ───────────────────────────────────────────────────────── utilidades
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // El texto de trip.json es nuestro y lleva <b> a propósito: se inyecta tal cual.
+  const rich = (s) => String(s == null ? '' : s);
+
+  // Almacenamiento tolerante: si localStorage falla (Safari privado, cuota,
+  // ajustes que bloquean datos de sitio), la app sigue funcionando en memoria.
+  const store = (function () {
+    const mem = new Map();
+    let ok = true;
+    try {
+      const k = '__vj_probe__';
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+    } catch (_) { ok = false; }
+    return {
+      available: ok,
+      get(key, fallback) {
+        try {
+          const raw = ok ? localStorage.getItem(key) : (mem.has(key) ? mem.get(key) : null);
+          return raw == null ? fallback : JSON.parse(raw);
+        } catch (_) { return fallback; }
+      },
+      set(key, value) {
+        const raw = JSON.stringify(value);
+        try { if (ok) { localStorage.setItem(key, raw); return true; } } catch (_) { ok = false; }
+        mem.set(key, raw);
+        return false;
+      },
+    };
+  })();
+
+  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', day: 'vj2027.day', prep: 'vj2027.prep', rates: 'vj2027.rates', cur: 'vj2027.cur' };
+
+  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const DOW3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+  // Fechas ISO tratadas como civiles (sin zona): evita el clásico salto de un día.
+  const parseISO = (iso) => {
+    const [y, m, d] = String(iso).split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const todayISO = () => {
+    const n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  };
+  const dayDiff = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
+  const fmtLong = (iso) => { const d = parseISO(iso); return DOW[d.getDay()] + ' ' + d.getDate() + ' de ' + MONTHS[d.getMonth()]; };
+  const fmtShort = (iso) => { const d = parseISO(iso); return DOW3[d.getDay()] + ' ' + d.getDate(); };
+  const plural = (n, one, many) => n === 1 ? one : many;
+
+  const nf = (n, dec) => {
+    try { return n.toLocaleString('es-ES', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec == null ? 0 : dec }); }
+    catch (_) { return String(Math.round(n)); }
+  };
+
+  const mapsUrl = (place) => place.url
+    ? place.url
+    : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.q || place.name);
+  const naverUrl = (place) => 'https://map.naver.com/p/search/' + encodeURIComponent(place.q || place.name);
+
+  const verifyBadge = (note) =>
+    '<span class="badge-verify" title="' + esc(note || 'Dato de referencia 2026: verificar antes del viaje') + '">⚠ verificar</span>';
+
+  const TYPE_LABEL = { fly: '✈️ vuelo', arrive: '🛬 llegada', train: '🚄 tren', ferry: '⛴️ ferri', drive: '🚗 coche' };
+  const COUNTRY_LABEL = { jp: '🇯🇵 Japón', kr: '🇰🇷 Corea', es: '🇪🇸 España' };
+
+  const days = TRIP.days || [];
+  const meta = TRIP.meta || {};
+
+  // ─────────────────────────────────────────────────────────── tema
+
+  const themeBtn = $('#theme-btn');
+  function applyTheme(mode) {
+    // mode: 'light' | 'dark' | 'auto' (auto = respetar el sistema)
+    const root = document.documentElement;
+    if (mode === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    themeBtn.textContent = mode === 'auto' ? '◐' : (mode === 'dark' ? '☾' : '☀');
+    themeBtn.title = mode === 'auto' ? 'Tema: el del sistema' : (mode === 'dark' ? 'Tema: oscuro' : 'Tema: claro');
+  }
+  let theme = store.get(K.theme, 'auto');
+  applyTheme(theme);
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'auto' ? 'light' : (theme === 'light' ? 'dark' : 'auto');
+    store.set(K.theme, theme);
+    applyTheme(theme);
+  });
+
+  // ─────────────────────────────────────────────────────── pestañas
+
+  const TABS = [
+    { id: 'hoy', em: '📍', label: 'Hoy' },
+    { id: 'dias', em: '📅', label: 'Días' },
+    { id: 'ruta', em: '🗺️', label: 'Ruta' },
+    { id: 'cambio', em: '💱', label: 'Cambio' },
+    { id: 'info', em: 'ℹ️', label: 'Info' },
+  ];
+  const nav = $('#nav');
+  let current = store.get(K.tab, 'hoy');
+  if (!TABS.some(t => t.id === current)) current = 'hoy';
+
+  TABS.forEach(t => {
+    const b = el('button', null, '<span class="em">' + t.em + '</span><span>' + t.label + '</span>');
+    b.dataset.tab = t.id;
+    b.addEventListener('click', () => show(t.id));
+    nav.appendChild(b);
+  });
+
+  function show(id) {
+    current = id;
+    store.set(K.tab, id);
+    TABS.forEach(t => {
+      $('#tab-' + t.id).hidden = t.id !== id;
+      nav.querySelector('[data-tab="' + t.id + '"]').setAttribute('aria-current', String(t.id === id));
+    });
+    toTop();
+    if (id === 'dias') scrollStripToSelected();
+  }
+
+  // ────────────────────────────────────────────────────────── modal
+
+  const modal = $('#modal');
+  const modalBody = $('#modal-body');
+  function openModal(html) {
+    modalBody.innerHTML = html;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ──────────────────────────────────────────── bloques reutilizables
+
+  function placesBlock(list, title, dayCountry) {
+    if (!list || !list.length) return '';
+    let h = '<div class="eyebrow">' + title + '</div>';
+    for (const pl of list) {
+      h += '<div class="place"><div class="body">' +
+        '<div class="name">' + esc(pl.name) +
+        // Lo que salió de los Markdown de Drive se distingue de lo que propuse yo.
+        (pl.wish ? ' <span class="chip mine" title="Sale de tus notas de Drive">✍️ de tus notas</span>' : '') +
+        '</div>' +
+        (pl.desc ? '<div class="desc">' + rich(pl.desc) + '</div>' : '') +
+        '</div>' +
+        '<a class="map-btn" target="_blank" rel="noopener" href="' + esc(mapsUrl(pl)) + '">🗺️ Mapa</a>' +
+        // En Corea, Google Maps tiene la navegación restringida: Naver es el que funciona.
+        (dayCountry === 'kr' ? '<a class="map-btn naver" target="_blank" rel="noopener" href="' + esc(naverUrl(pl)) + '">N</a>' : '') +
+        '</div>';
+    }
+    return h;
+  }
+
+  function dayCard(d) {
+    const chips = [
+      '<span class="chip ' + d.country + '">' + (COUNTRY_LABEL[d.country] || d.country) + '</span>',
+      ...(d.type || []).map(t => '<span class="chip">' + (TYPE_LABEL[t] || esc(t)) + '</span>'),
+    ].join('');
+
+    let h = '';
+    h += '<div class="card">';
+    h += '<div class="tiny">Día ' + d.id + ' de ' + days.length + ' · ' + fmtLong(d.date) + '</div>';
+    h += '<h2 style="font-size:21px;margin:6px 0 8px">' + d.emoji + ' ' + esc(d.title) + '</h2>';
+    h += '<div class="wrap">' + chips + '</div>';
+
+    if (d.activities && d.activities.length) {
+      h += '<div class="sep"></div><div class="eyebrow">El plan</div><ul class="acts">';
+      for (const a of d.activities) h += '<li class="' + (a.highlight ? 'hl' : '') + '">' + rich(a.text) + '</li>';
+      h += '</ul>';
+    }
+    if (d.places && d.places.length) h += '<div class="sep"></div>' + placesBlock(d.places, 'Lugares', d.country);
+    if (d.food && d.food.length) h += '<div class="sep"></div>' + placesBlock(d.food, 'Comer', d.country);
+
+    if (d.indoor) h += '<div class="sep"></div><div class="eyebrow">Si aprieta el calor (o llueve)</div><div class="small muted">🏛️ ' + rich(d.indoor) + '</div>';
+    if (d.sleep) {
+      h += '<div class="sep"></div><div class="eyebrow">Dónde dormís</div>' +
+        '<div class="small"><b>🛏️ ' + esc(d.sleep) + '</b></div>' +
+        (d.sleepDetail ? '<div class="tiny" style="margin-top:3px">' + rich(d.sleepDetail) + '</div>' : '');
+    }
+    h += '</div>';
+
+    if (d.note) h += '<div class="card flat"><div class="eyebrow">Cómo llevar el día</div><div class="small muted">' + rich(d.note) + '</div></div>';
+    if (d.tip) h += '<div class="card flat"><div class="eyebrow">Truco</div><div class="quote">💡 ' + rich(d.tip) + '</div></div>';
+    if (d.warn) h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">⚠️ ' + rich(d.warn) + '</div></div>';
+    return h;
+  }
+
+  // ──────────────────────────────────────────────────────── pestaña Hoy
+
+  function renderHoy() {
+    const t = todayISO();
+    const toStart = dayDiff(t, meta.start);
+    const idx = days.findIndex(d => d.date === t);
+    let h = '';
+
+    h += '<div class="hero">';
+    if (idx >= 0) {
+      h += '<div class="eyebrow" style="color:var(--accent)">Hoy es el día ' + days[idx].id + '</div>';
+      h += '<div style="font-size:26px;font-weight:800;letter-spacing:-.03em">' + days[idx].emoji + ' ' + esc(days[idx].title) + '</div>';
+      h += '<div class="count-unit">' + fmtLong(t) + ' · quedan ' + (days.length - days[idx].id) + ' ' + plural(days.length - days[idx].id, 'día', 'días') + '</div>';
+    } else if (toStart > 0) {
+      h += '<div class="eyebrow" style="color:var(--accent)">Cuenta atrás</div>';
+      h += '<div class="count">' + toStart + '</div>';
+      h += '<div class="count-unit">' + plural(toStart, 'día para el viaje', 'días para el viaje') + '</div>';
+      h += '<div class="tiny" style="margin-top:8px">Salida el ' + fmtLong(meta.start) + '</div>';
+    } else {
+      h += '<div class="eyebrow" style="color:var(--accent)">Viaje completado</div>';
+      h += '<div style="font-size:26px;font-weight:800">🎉 25 días de Japón y Corea</div>';
+      h += '<div class="count-unit">Del ' + fmtLong(meta.start) + ' al ' + fmtLong(meta.end) + '</div>';
+    }
+    if (meta.travelers && meta.travelers.length) {
+      h += '<div class="people">' + meta.travelers
+        .map(p => '<span class="person">' + p.emoji + ' <b>' + esc(p.name) + '</b> <span class="tiny">' + esc(p.role) + '</span></span>')
+        .join('') + '</div>';
+    }
+    h += '</div>';
+
+    if (!meta.datesConfirmed && meta.datesNote) {
+      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note"><b>Fechas sin confirmar.</b> ' + rich(meta.datesNote) + '</div></div>';
+    }
+
+    if (idx >= 0) {
+      h += dayCard(days[idx]);
+      if (days[idx + 1]) {
+        h += '<div class="card flat"><div class="eyebrow">Mañana</div><div class="small"><b>' + days[idx + 1].emoji + ' ' + esc(days[idx + 1].title) + '</b></div><div class="tiny">' + fmtLong(days[idx + 1].date) + '</div></div>';
+      }
+    } else if (toStart > 0) {
+      h += '<div class="card"><div class="eyebrow">Empieza así</div>' + dayStub(days[0]) + dayStub(days[1]) + dayStub(days[2]) + '</div>';
+      const pend = (TRIP.prep || []).filter(x => !prepState[x.id]);
+      h += '<div class="card"><div class="eyebrow">Lo siguiente que toca</div>';
+      if (!pend.length) h += '<div class="small muted">Todo hecho. 🎉</div>';
+      for (const x of pend.slice(0, 4)) {
+        h += '<div class="kv"><div class="k">' + rich(x.text) + '</div><div class="v">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</div></div>';
+      }
+      if (pend.length > 4) h += '<div class="tiny" style="margin-top:8px">y ' + (pend.length - 4) + ' cosa(s) más en la pestaña Info → Preparativos.</div>';
+      h += '</div>';
+    }
+
+    $('#tab-hoy').innerHTML = h;
+  }
+
+  const dayStub = (d) => d ? '<div class="kv"><div class="k">' + d.emoji + ' ' + esc(d.title) + '</div><div class="v">' + fmtLong(d.date) + '</div></div>' : '';
+
+  // ─────────────────────────────────────────────────────── pestaña Días
+
+  let selected = store.get(K.day, null);
+  if (!days.some(d => d.id === selected)) {
+    const idx = days.findIndex(d => d.date === todayISO());
+    selected = idx >= 0 ? days[idx].id : 1;
+  }
+
+  function renderDias() {
+    const t = todayISO();
+    let strip = '<div class="strip-wrap"><div class="strip" id="strip">';
+    for (const d of days) {
+      strip += '<button class="pill' + (d.date === t ? ' is-today' : '') + '" data-day="' + d.id + '"' +
+        ' aria-current="' + (d.id === selected ? 'true' : 'false') + '">' +
+        '<div class="e">' + d.emoji + '</div><div class="n">' + d.id + '</div><div class="d">' + fmtShort(d.date) + '</div></button>';
+    }
+    strip += '</div></div>';
+
+    const d = days.find(x => x.id === selected) || days[0];
+    const i = days.indexOf(d);
+    const navBtns = '<div class="day-nav">' +
+      '<button data-go="' + (d.id - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← ' + (days[i - 1] ? 'Día ' + days[i - 1].id : '') + '</button>' +
+      '<button data-go="' + (d.id + 1) + '"' + (i === days.length - 1 ? ' disabled' : '') + '>' + (days[i + 1] ? 'Día ' + days[i + 1].id : '') + ' →</button>' +
+      '</div>';
+
+    $('#tab-dias').innerHTML = strip + dayCard(d) + navBtns;
+
+    $('#tab-dias').querySelectorAll('[data-day]').forEach(b => {
+      b.addEventListener('click', () => selectDay(Number(b.dataset.day)));
+    });
+    $('#tab-dias').querySelectorAll('[data-go]').forEach(b => {
+      b.addEventListener('click', () => selectDay(Number(b.dataset.go)));
+    });
+    scrollStripToSelected();
+  }
+
+  function selectDay(id) {
+    if (!days.some(d => d.id === id)) return;
+    selected = id;
+    store.set(K.day, id);
+    renderDias();
+    toTop();
+  }
+
+  // Centrar la tira de días es un adorno: si el navegador no trae scrollTo en
+  // elementos (Safari viejo, WebView raro), no puede tumbar el resto de la app.
+  function scrollStripToSelected() {
+    try {
+      const strip = $('#strip');
+      if (!strip) return;
+      const active = strip.querySelector('[aria-current="true"]');
+      if (!active) return;
+      const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+      if (typeof strip.scrollTo === 'function') strip.scrollTo({ left: left, behavior: 'smooth' });
+      else strip.scrollLeft = left;
+    } catch (_) {}
+  }
+
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  // ─────────────────────────────────────────────────────── pestaña Ruta
+
+  function renderRuta() {
+    // Días consecutivos en la misma ciudad = un tramo.
+    const legs = [];
+    for (const d of days) {
+      const last = legs[legs.length - 1];
+      if (last && last.city === d.city) { last.days.push(d); continue; }
+      legs.push({ city: d.city, country: d.country, days: [d] });
+    }
+
+    let h = '<div class="card flat"><div class="eyebrow">La ruta</div>' +
+      '<div class="small muted">De este a oeste y luego al sur, sin volver atrás. ' +
+      legs.length + ' tramos en ' + days.length + ' días. Toca una parada para ver cómo llegar, cómo moverte y los avisos.</div></div>';
+
+    h += '<div class="tl">';
+    legs.forEach(leg => {
+      const info = (TRIP.cities || {})[leg.city] || {};
+      const first = leg.days[0], last = leg.days[leg.days.length - 1];
+      const range = leg.days.length === 1 ? fmtShort(first.date) : fmtShort(first.date) + ' – ' + fmtShort(last.date);
+      const nights = leg.days.length;
+      h += '<div class="leg ' + leg.country + '"><button data-city="' + esc(leg.city) + '">' +
+        '<span class="em">' + (info.emoji || first.emoji) + '</span>' +
+        '<span style="flex:1;min-width:0">' +
+        '<span class="name">' + esc(info.name || first.location) + '</span>' +
+        '<span class="meta">' + range + ' · ' + nights + ' ' + plural(nights, 'día', 'días') +
+        ' · días ' + first.id + (nights > 1 ? '–' + last.id : '') + '</span></span>' +
+        '<span class="go">›</span></button></div>';
+    });
+    h += '</div>';
+
+    // Fichas que no son una parada de la ruta (el festival, por ejemplo).
+    const extra = Object.keys(TRIP.cities || {}).filter(k => !legs.some(l => l.city === k));
+    if (extra.length) {
+      h += '<div class="card"><div class="eyebrow">Además</div>';
+      for (const k of extra) {
+        const c = TRIP.cities[k];
+        h += '<div class="kv"><button data-city="' + esc(k) + '" style="text-align:left;width:100%">' +
+          '<div class="k">' + (c.emoji || '📌') + ' ' + esc(c.name) + ' <span class="tiny">ver ficha ›</span></div></button></div>';
+      }
+      h += '</div>';
+    }
+
+    $('#tab-ruta').innerHTML = h;
+    $('#tab-ruta').querySelectorAll('[data-city]').forEach(b => {
+      b.addEventListener('click', () => openCity(b.dataset.city));
+    });
+  }
+
+  function openCity(key) {
+    const c = (TRIP.cities || {})[key];
+    if (!c) return;
+    const inCity = days.filter(d => d.city === key);
+    let h = '<h2>' + (c.emoji || '📌') + ' ' + esc(c.name) + '</h2>';
+    if (inCity.length) {
+      h += '<div class="wrap" style="margin-bottom:12px">' +
+        inCity.map(d => '<button class="chip" data-jump="' + d.id + '">Día ' + d.id + ' · ' + fmtShort(d.date) + '</button>').join('') +
+        '</div>';
+    }
+    for (const it of c.items || []) {
+      h += '<div class="city-item"><span class="ic">' + (it.ic || '·') + '</span><span>' + rich(it.text) + '</span></div>';
+    }
+    h += '<button class="icon-btn" data-close style="width:100%;margin-top:16px;height:44px">Cerrar</button>';
+    openModal(h);
+    modalBody.querySelectorAll('[data-jump]').forEach(b => {
+      b.addEventListener('click', () => { closeModal(); selectDay(Number(b.dataset.jump)); show('dias'); });
+    });
+  }
+
+  // ───────────────────────────────────────────────────── pestaña Cambio
+
+  const ECB = 'https://data-api.ecb.europa.eu/service/data/EXR/D.JPY+KRW.EUR.SP00.A?format=csvdata&lastNObservations=1';
+  const CUR = {
+    JPY: { sym: '¥', name: 'yen japonés', flag: '🇯🇵', dec: 0, quick: [100, 500, 1000, 3000, 5000, 10000] },
+    KRW: { sym: '₩', name: 'won coreano', flag: '🇰🇷', dec: 0, quick: [1000, 5000, 10000, 30000, 50000, 100000] },
+  };
+
+  // Tres niveles: red → localStorage → valor compilado en el build.
+  // Un tipo de cambio viejo en silencio es peor que uno etiquetado como viejo.
+  let rates = { JPY: (TRIP.rates || {}).JPY, KRW: (TRIP.rates || {}).KRW, date: (TRIP.rates || {}).date, src: 'offline' };
+  const cached = store.get(K.rates, null);
+  if (cached && cached.JPY && cached.KRW) rates = { JPY: cached.JPY, KRW: cached.KRW, date: cached.date, src: 'cache' };
+
+  let cur = store.get(K.cur, 'JPY');
+  if (!CUR[cur]) cur = 'JPY';
+  let dir = 'toLocal';   // 'toLocal' = de euros a moneda local
+  let amount = 10;
+
+  function renderCambio() {
+    const c = CUR[cur];
+    const rate = rates[cur];
+    const STATE = {
+      live: ['live', 'Al día', 'Tipo de referencia del BCE de hoy.'],
+      cache: ['cache', 'Guardado', 'Último tipo que pude descargar. Sin conexión ahora mismo.'],
+      offline: ['offline', 'Sin conexión', 'Valor compilado en la app. Puede estar desfasado.'],
+    }[rates.src];
+
+    let h = '';
+    h += '<div class="card">';
+    h += '<div class="seg" id="cur-seg">' + Object.keys(CUR).map(k =>
+      '<button data-cur="' + k + '" aria-pressed="' + (k === cur) + '">' + CUR[k].flag + ' ' + k + '</button>').join('') + '</div>';
+
+    const localVal = dir === 'toLocal' ? amount * rate : amount;
+    const eurVal = dir === 'toLocal' ? amount : amount / rate;
+
+    h += '<div class="conv">';
+    const rowEur = '<div class="conv-row' + (dir === 'toLocal' ? '' : ' out') + '">' +
+      '<span class="cur">🇪🇺 EUR</span>' +
+      (dir === 'toLocal'
+        ? '<input id="in-amount" type="text" inputmode="decimal" value="' + nf(amount, 2).replace(/,00$/, '') + '" aria-label="Euros">'
+        : '<input value="' + nf(eurVal, 2) + '" readonly tabindex="-1" aria-label="Euros">') +
+      '</div>';
+    const rowLoc = '<div class="conv-row' + (dir === 'toLocal' ? ' out' : '') + '">' +
+      '<span class="cur">' + c.flag + ' ' + cur + '</span>' +
+      (dir === 'toLocal'
+        ? '<input value="' + nf(localVal, 0) + '" readonly tabindex="-1" aria-label="' + c.name + '">'
+        : '<input id="in-amount" type="text" inputmode="numeric" value="' + nf(amount, 0) + '" aria-label="' + c.name + '">') +
+      '</div>';
+
+    h += dir === 'toLocal' ? rowEur : rowLoc;
+    h += '<div class="swap"><button id="swap" title="Invertir">⇅</button></div>';
+    h += dir === 'toLocal' ? rowLoc : rowEur;
+    h += '</div>';
+
+    h += '<div class="rate-state"><span class="dot ' + STATE[0] + '"></span>' +
+      '<b>' + STATE[1] + '</b> · 1 € = ' + nf(rate, 2) + ' ' + cur +
+      (rates.date ? ' · ' + rates.date : '') + '</div>';
+    h += '<div class="tiny" style="margin-top:6px">' + STATE[2] + '</div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="eyebrow">De un vistazo</div><table class="ref">';
+    for (const q of c.quick) {
+      h += '<tr><td>' + c.sym + ' ' + nf(q, 0) + '</td><td>' + nf(q / rate, 2) + ' €</td></tr>';
+    }
+    h += '</table><div class="tiny" style="margin-top:8px">Esto es lo que de verdad se usa en una tienda: mirar, no teclear.</div></div>';
+
+    h += '<div class="card flat"><div class="eyebrow">Letra pequeña</div><div class="small muted">' +
+      'El BCE publica <b>tipos de referencia diarios</b>, no el tipo que te aplicará tu tarjeta. ' +
+      'Cuenta con un 1–3 % de diferencia según el banco, y rechaza siempre el «cobro en euros» que ofrecen los cajeros y datáfonos.' +
+      '</div></div>';
+
+    if (!store.available) {
+      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">Tu navegador no me deja guardar datos, así que el tipo de cambio y las marcas de la lista de preparativos se olvidan al cerrar.</div></div>';
+    }
+
+    $('#tab-cambio').innerHTML = h;
+
+    $('#cur-seg').querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => {
+      cur = b.dataset.cur; store.set(K.cur, cur); renderCambio();
+    }));
+    $('#swap').addEventListener('click', () => {
+      // Al invertir, se conserva el valor que se estaba viendo, no el número escrito.
+      amount = dir === 'toLocal' ? Math.round(amount * rate) : Math.round((amount / rate) * 100) / 100;
+      dir = dir === 'toLocal' ? 'toEur' : 'toLocal';
+      renderCambio();
+    });
+    const input = $('#in-amount');
+    input.addEventListener('input', () => {
+      const v = parseFloat(input.value.replace(/\./g, '').replace(',', '.'));
+      amount = isFinite(v) && v >= 0 ? v : 0;
+      const pos = input.selectionStart;
+      const rows = $('#tab-cambio').querySelectorAll('.conv-row input[readonly]');
+      const localVal2 = dir === 'toLocal' ? amount * rate : amount;
+      const eurVal2 = dir === 'toLocal' ? amount : amount / rate;
+      if (rows[0]) rows[0].value = dir === 'toLocal' ? nf(localVal2, 0) : nf(eurVal2, 2);
+      try { input.setSelectionRange(pos, pos); } catch (_) {}
+    });
+  }
+
+  function fetchRates() {
+    if (!navigator.onLine) return;
+    fetch(ECB, { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(csv => {
+        const lines = csv.trim().split(/\r?\n/);
+        const head = lines[0].split(',');
+        const iCur = head.indexOf('CURRENCY');
+        const iVal = head.indexOf('OBS_VALUE');
+        const iDate = head.indexOf('TIME_PERIOD');
+        if (iCur < 0 || iVal < 0) throw new Error('CSV del BCE con otro formato');
+        const got = {};
+        let date = '';
+        for (const line of lines.slice(1)) {
+          const f = line.split(',');
+          const v = parseFloat(f[iVal]);
+          if (CUR[f[iCur]] && isFinite(v)) { got[f[iCur]] = v; if (iDate >= 0) date = f[iDate]; }
+        }
+        if (!got.JPY || !got.KRW) throw new Error('faltan divisas en la respuesta');
+        rates = { JPY: got.JPY, KRW: got.KRW, date: date || rates.date, src: 'live' };
+        store.set(K.rates, { JPY: rates.JPY, KRW: rates.KRW, date: rates.date });
+        // Repintar siempre, no solo si la pestaña está a la vista: el tipo llega
+        // después del arranque y si no, la pestaña se queda con el valor viejo
+        // hasta que toques algo.
+        renderCambio();
+      })
+      .catch(() => { /* silencio: ya hay caché o valor compilado, y el estado lo dice */ });
+  }
+
+  // ─────────────────────────────────────────────────────── pestaña Info
+
+  let prepState = store.get(K.prep, {});
+
+  const acc = (em, title, body, open) =>
+    '<details class="acc"' + (open ? ' open' : '') + '><summary><span class="em">' + em + '</span>' + title + '</summary>' +
+    '<div class="acc-body">' + body + '</div></details>';
+
+  function renderInfo() {
+    let h = '';
+
+    // ── Preparativos
+    const done = (TRIP.prep || []).filter(x => prepState[x.id]).length;
+    let prep = '<div class="tiny" style="margin-bottom:10px">' + done + ' de ' + (TRIP.prep || []).length + ' hechos</div>';
+    prep += '<div class="bar" style="margin-bottom:12px"><i style="width:' + ((TRIP.prep || []).length ? done / TRIP.prep.length * 100 : 0) + '%"></i></div>';
+    for (const x of TRIP.prep || []) {
+      const on = !!prepState[x.id];
+      prep += '<label class="check' + (on ? ' done' : '') + '">' +
+        '<input type="checkbox" data-prep="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span><span class="t">' + rich(x.text) + '</span>' +
+        '<span class="w">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</span></span></label>';
+    }
+    h += acc('✅', 'Preparativos', prep, true);
+
+    // ── Vuelos
+    const fl = TRIP.flights || {};
+    let flh = fl.note ? '<div class="note" style="margin-bottom:12px">' + rich(fl.note) + '</div>' : '';
+    for (const leg of fl.legs || []) {
+      flh += '<div class="kv"><div class="k">✈️ ' + esc(leg.leg) +
+        (leg.route ? ' <span class="chip">' + esc(leg.route) + '</span>' : '') +
+        (leg.verify ? ' ' + verifyBadge(leg.verifyNote) : '') +
+        (leg.booked ? ' <span class="chip" style="color:var(--ok)">reservado</span>' : ' <span class="chip">sin reservar</span>') +
+        '</div>' +
+        '<div class="v"><b>' + esc(leg.date) + '</b> — ' + rich(leg.detail) +
+        (leg.options ? '<br><span class="tiny">' + rich(leg.options) + '</span>' : '') +
+        (leg.verifyNote && leg.verify ? '<br><span class="tiny">⚠ ' + rich(leg.verifyNote) + '</span>' : '') +
+        '</div></div>';
+    }
+    if (fl.tips && fl.tips.length) flh += '<div class="sep"></div><ul class="plain">' + fl.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('✈️', 'Vuelos', flh);
+
+    // ── Alojamiento
+    const lo = TRIP.lodging || {};
+    let loh = lo.note ? '<div class="note" style="margin-bottom:12px">' + rich(lo.note) + '</div>' : '';
+    for (const n of lo.nights || []) {
+      loh += '<div class="kv"><div class="k">🛏️ ' + esc(n.city) +
+        ' <span class="chip">' + esc(n.nights) + '</span>' +
+        (n.count ? ' <span class="chip">' + n.count + ' ' + plural(n.count, 'noche', 'noches') + '</span>' : '') + '</div>' +
+        '<div class="v">' + (n.zone ? '<b>Zona:</b> ' + rich(n.zone) + '<br>' : '') +
+        (n.price ? '<b>Orientativo:</b> ' + rich(n.price) + ' ' + verifyBadge('Precios de referencia 2026') + '<br>' : '') +
+        (n.note ? rich(n.note) : '') + '</div></div>';
+    }
+    if (lo.tips && lo.tips.length) loh += '<div class="sep"></div><ul class="plain">' + lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('🛏️', 'Alojamiento', loh);
+
+    // ── Transporte
+    const tr = TRIP.transport || {};
+    let trh = tr.note ? '<div class="note" style="margin-bottom:12px">' + rich(tr.note) + '</div>' : '';
+    if (tr.verdict) trh += '<div class="quote" style="margin-bottom:12px">🎯 ' + rich(tr.verdict) + '</div>';
+    for (const it of tr.items || []) {
+      trh += '<div class="kv"><div class="k">🎫 ' + esc(it.name) +
+        (it.price ? ' <span class="chip">' + esc(it.price) + '</span> ' + verifyBadge('Tarifas de 2026') : '') + '</div>' +
+        '<div class="v">' + (it.where ? '<b>' + rich(it.where) + '</b> — ' : '') + rich(it.detail) +
+        (it.verdict ? '<br><span class="tiny">👉 ' + rich(it.verdict) + '</span>' : '') + '</div></div>';
+    }
+    if (tr.total) trh += '<div class="sep"></div><div class="small"><b>Total estimado:</b> ' + rich(tr.total) + ' ' + verifyBadge('Tarifas de 2026') + '</div>';
+    if (tr.tips && tr.tips.length) trh += '<div class="sep"></div><ul class="plain">' + tr.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
+    h += acc('🚄', 'Transporte y pases', trh);
+
+    // ── Documentos
+    const doc = TRIP.documents || {};
+    let dh = doc.note ? '<div class="note" style="margin-bottom:12px">' + rich(doc.note) + '</div>' : '';
+    for (const it of doc.items || []) {
+      dh += '<div class="kv"><div class="k">📄 ' + esc(it.name) +
+        ' <span class="chip">' + esc(it.status) + '</span>' +
+        (it.verify ? ' ' + verifyBadge('Requisito de 2026: verificar 6 meses antes') : '') + '</div>' +
+        '<div class="v">' + rich(it.detail) + '</div></div>';
+    }
+    h += acc('📄', 'Documentos y visados', dh);
+
+    // ── Presupuesto
+    const bu = TRIP.budget || {};
+    let bh = bu.note ? '<div class="note" style="margin-bottom:12px">' + rich(bu.note) + '</div>' : '';
+    const max = Math.max(1, ...(bu.items || []).map(i => i.max || 0));
+    bh += '<div class="bars">';
+    for (const it of bu.items || []) {
+      bh += '<div class="bar-row"><div class="row"><span style="flex:1">' + esc(it.concept) + '</span>' +
+        '<b>' + nf(it.min) + '–' + nf(it.max) + ' €</b></div>' +
+        '<div class="bar"><i style="width:' + ((it.max || 0) / max * 100) + '%"></i></div>' +
+        (it.detail ? '<div class="tiny">' + rich(it.detail) + '</div>' : '') +
+        (it.note ? '<div class="tiny">' + rich(it.note) + '</div>' : '') + '</div>';
+    }
+    bh += '</div>';
+    bh += '<div class="sep"></div><div class="small"><b>Total los cuatro:</b> ' +
+      nf(bu.totalMin) + ' – ' + nf(bu.totalMax) + ' € ' + (bu.verify ? verifyBadge('Precios de 2026 para un viaje de 2027') : '') + '</div>';
+    if (bu.verdict) bh += '<div class="quote" style="margin-top:10px">' + rich(bu.verdict) + '</div>';
+    h += acc('💰', 'Presupuesto', bh);
+
+    // ── Cultura, equipaje
+    for (const [em, title, blocks] of [['🙇', 'Cultura y modales', TRIP.culture], ['🎒', 'Equipaje', TRIP.packing]]) {
+      let bb = '';
+      for (const b of blocks || []) {
+        bb += '<div class="eyebrow" style="margin-top:10px">' + (b.emoji || '') + ' ' + esc(b.title) + '</div>' +
+          '<ul class="plain">' + (b.items || []).map(i => '<li>' + rich(i) + '</li>').join('') + '</ul>';
+      }
+      h += acc(em, title, bb);
+    }
+
+    // ── Apps
+    let ah = '';
+    for (const a of TRIP.apps || []) {
+      ah += '<div class="kv"><div class="k">📱 ' + esc(a.name) + ' <span class="chip">' + esc(a.for) + '</span></div>' +
+        '<div class="v">' + rich(a.detail) + '</div></div>';
+    }
+    h += acc('📱', 'Apps que hay que llevar', ah);
+
+    // ── Frases
+    let ph = '';
+    for (const g of TRIP.phrases || []) {
+      ph += '<div class="eyebrow" style="margin-top:10px">' + (g.emoji || '') + ' ' + esc(g.lang) + '</div>';
+      for (const it of g.items || []) {
+        ph += '<div class="phrase"><div class="es">' + esc(it.es) + '</div>' +
+          '<div class="loc">' + esc(it.loc) + '</div>' +
+          '<div class="pron">' + esc(it.pron) + '</div></div>';
+      }
+    }
+    h += acc('🗣️', 'Cuatro frases', ph);
+
+    // ── Lista de reserva y sugerencias
+    const bl = TRIP.backlog || {};
+    let blh = bl.note ? '<div class="small muted" style="margin-bottom:12px">' + rich(bl.note) + '</div>' : '';
+    for (const it of bl.items || []) {
+      blh += '<div class="kv"><div class="k">💭 ' + esc(it.name) + (it.cost ? ' <span class="chip">' + esc(it.cost) + '</span>' : '') + '</div>' +
+        '<div class="v">' + (it.why ? '<b>Por qué molaría:</b> ' + rich(it.why) + '<br>' : '') +
+        (it.reason ? '<b>Por qué no entró:</b> ' + rich(it.reason) : '') + '</div></div>';
+    }
+    h += acc('💭', 'Lista de reserva', blh);
+
+    let sh = '';
+    for (const s of TRIP.suggestions || []) {
+      sh += '<div class="kv"><div class="k">' + (s.emoji || '💡') + ' ' + esc(s.title) +
+        ' <span class="chip">' + esc(s.impact) + '</span></div>' +
+        '<div class="v">' + rich(s.text) + '</div></div>';
+    }
+    h += acc('💡', 'Decisiones pendientes', sh);
+
+    // ── El viaje / historial
+    let mh = '<div class="kv"><div class="k">Fechas</div><div class="v">' + fmtLong(meta.start) + ' → ' + fmtLong(meta.end) +
+      ' · ' + days.length + ' días' + (meta.datesConfirmed ? '' : ' ' + verifyBadge('Fechas sin confirmar')) + '</div></div>';
+    if (meta.travelersNote) mh += '<div class="kv"><div class="k">Quiénes vais</div><div class="v">' + rich(meta.travelersNote) + '</div></div>';
+    for (const r of meta.revisions || []) {
+      mh += '<div class="kv"><div class="k">📌 ' + esc(r.date) + ' — ' + esc(r.summary) + '</div><div class="v">' + rich(r.detail) + '</div></div>';
+    }
+    mh += '<div class="sep"></div><div class="tiny">Esta app se genera a partir de <code>data/trip.json</code>. ' +
+      'Para cambiar el viaje, escribe en la carpeta de Drive y pide una re-planificación.</div>';
+    h += acc('📌', 'El viaje y sus revisiones', mh);
+
+    $('#tab-info').innerHTML = h;
+
+    $('#tab-info').querySelectorAll('[data-prep]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        prepState[cb.dataset.prep] = cb.checked;
+        store.set(K.prep, prepState);
+        cb.closest('.check').classList.toggle('done', cb.checked);
+        const total = (TRIP.prep || []).length;
+        const n = (TRIP.prep || []).filter(x => prepState[x.id]).length;
+        const box = cb.closest('.acc-body');
+        box.querySelector('.tiny').textContent = n + ' de ' + total + ' hechos';
+        box.querySelector('.bar i').style.width = (total ? n / total * 100 : 0) + '%';
+      });
+    });
+  }
+
+  // ────────────────────────────────────────────────────────── arranque
+
+  $('#app-title').textContent = meta.title || 'Viaje';
+  $('#app-sub').textContent = meta.subtitle || '';
+  document.title = meta.title || 'Viaje';
+
+  renderHoy();
+  renderDias();
+  renderRuta();
+  renderCambio();
+  renderInfo();
+  show(current);
+  fetchRates();
+
+  // Al volver a la app tras horas cerrada, el "hoy" puede haber cambiado.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { renderHoy(); renderDias(); }
+  });
+  window.addEventListener('online', fetchRates);
+
+  // El service worker es lo que hace de verdad que la app abra en un metro de
+  // Tokio o en el avión. Si el navegador no lo soporta o se abre desde file://,
+  // la app funciona igual: solo pierde la garantía offline.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
