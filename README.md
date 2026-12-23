@@ -69,12 +69,11 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 
 ## La app
 
-Cinco pestañas: **Hoy** (cuenta atrás o el día que toca), **Días** (los 23, uno a
-uno), **Ruta** (la línea del viaje con la ficha de cada ciudad), **Cambio**
-(EUR ↔ JPY ↔ KRW) e **Info** (vuelos, alojamientos reservados, zonas y precios,
-transporte, documentos,
-presupuesto, salud y asistencia médica, cultura, equipaje, apps, frases,
-preparativos ordenados por fecha objetivo y prioridad, y checklist de compras).
+Cinco pestañas principales: **Hoy** (cuenta atrás o el día que toca), **Días**
+(los 23, uno a uno), **Ruta** (la línea del viaje con la ficha de cada ciudad),
+**Cambio** (EUR ↔ JPY ↔ KRW) e **Info**. Dentro de Info hay tres apartados:
+**Viaje** (alojamientos, preparativos, vuelos, transporte y otros datos),
+**Compras** (checklist) y **Salud** (urgencias, asistencia y datos del seguro).
 
 Detalles que importan sobre el terreno:
 
@@ -90,7 +89,7 @@ Detalles que importan sobre el terreno:
   de 2027.
 - **Sobrevive sin `localStorage`.** Si el navegador no deja guardar (Safari
   privado, ajustes restrictivos), la app funciona y lo avisa.
-- **Datos del seguro en el dispositivo.** La sección médica muestra teléfonos
+- **Datos del seguro en el dispositivo.** Info → Salud muestra teléfonos
   de emergencia y permite apuntar aseguradora, póliza, teléfono e instrucciones.
   Esos campos se guardan solo en el navegador; no se publican ni se sincronizan.
 - **Alojamientos del viaje.** Info muestra las seis estancias con su estado.

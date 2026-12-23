@@ -278,6 +278,13 @@ table.ref tr:last-child td { border-bottom: 0; }
 table.ref td:last-child { text-align: right; font-weight: 700; }
 
 /* ─────────────────────────────── Info ─────────────────────────────── */
+.info-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 14px;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; }
+.info-tabs button { flex: 1; min-width: 0; padding: 9px 5px; border-radius: 9px;
+  font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.info-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.info-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.info-heading { font-size: 19px; margin: 0 0 12px; }
 details.acc { background: var(--card); border: 1px solid var(--line);
   border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
 details.acc > summary {
@@ -436,7 +443,7 @@ const TRIP = {};
     };
   })();
 
-  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', day: 'vj2027.day', prep: 'vj2027.prep', shopping: 'vj2027.shopping', medical: 'vj2027.medical', rates: 'vj2027.rates', cur: 'vj2027.cur' };
+  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', infoView: 'vj2027.infoView', day: 'vj2027.day', prep: 'vj2027.prep', shopping: 'vj2027.shopping', medical: 'vj2027.medical', rates: 'vj2027.rates', cur: 'vj2027.cur' };
 
   const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -919,6 +926,13 @@ const TRIP = {};
   let prepState = store.get(K.prep, {});
   let shoppingState = store.get(K.shopping, {});
   let medicalState = store.get(K.medical, {});
+  const INFO_VIEWS = [
+    { id: 'general', label: 'Viaje' },
+    { id: 'shopping', label: 'Compras' },
+    { id: 'medical', label: 'Salud' },
+  ];
+  let infoView = store.get(K.infoView, 'general');
+  if (!INFO_VIEWS.some(view => view.id === infoView)) infoView = 'general';
   const prepPriority = { urgente: 0, alta: 1, media: 2, baja: 3 };
   const PREP = [...(TRIP.prep || [])].sort((a, b) =>
     (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') ||
@@ -966,8 +980,6 @@ const TRIP = {};
       '<textarea data-medical="instructions" placeholder="Qué hacer, a qué número llamar y qué documentación piden">' + esc(medicalState.instructions || '') + '</textarea></label>' +
       '<div class="tiny" id="medical-save-note" style="margin-top:8px">' +
       (store.available ? 'Guardad también una copia de la póliza fuera de esta app.' : 'Este navegador no permite guardar los datos al cerrarlo. Guardad la póliza en otro lugar.') + '</div>';
-    h += acc('🏥', 'Salud y asistencia médica', medh, true);
-
     // ── Alojamientos reservados
     const lo = TRIP.lodging || {};
     const stays = (lo.nights || []).filter(n => n.city !== 'En el avión');
@@ -1013,8 +1025,8 @@ const TRIP = {};
     // ── Compras
     const shopping = TRIP.shopping || [];
     const bought = shopping.filter(x => shoppingState[x.id]).length;
-    let buys = '<div class="tiny" style="margin-bottom:10px">' + bought + ' de ' + shopping.length + ' comprados</div>';
-    buys += '<div class="bar" style="margin-bottom:12px"><i style="width:' + (shopping.length ? bought / shopping.length * 100 : 0) + '%"></i></div>';
+    let buys = '<div class="tiny" id="shopping-count" style="margin-bottom:10px">' + bought + ' de ' + shopping.length + ' comprados</div>';
+    buys += '<div class="bar" style="margin-bottom:12px"><i id="shopping-bar" style="width:' + (shopping.length ? bought / shopping.length * 100 : 0) + '%"></i></div>';
     for (const x of shopping) {
       const on = !!shoppingState[x.id];
       buys += '<label class="check' + (on ? ' done' : '') + '">' +
@@ -1022,8 +1034,6 @@ const TRIP = {};
         '<span><span class="t">' + esc(x.text) + '</span>' +
         '<span class="w">🛍️ Buscar en ' + esc(x.where) + '</span></span></label>';
     }
-    h += acc('🛍️', 'Compras', buys);
-
     // ── Vuelos
     const fl = TRIP.flights || {};
     let flh = fl.note ? '<div class="note" style="margin-bottom:12px">' + rich(fl.note) + '</div>' : '';
@@ -1156,7 +1166,46 @@ const TRIP = {};
       'Para cambiar el viaje, escribe en la carpeta de Drive y pide una re-planificación.</div>';
     h += acc('📌', 'El viaje y sus revisiones', mh);
 
-    $('#tab-info').innerHTML = h;
+    const info = $('#tab-info');
+    info.innerHTML = '<div class="info-tabs" role="tablist" aria-label="Apartados de Info">' +
+      INFO_VIEWS.map(view => '<button type="button" role="tab" id="info-tab-' + view.id +
+        '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
+      '</div>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
+        '<h2 class="info-heading">🛍️ Compras</h2><div class="card">' + buys + '</div></section>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-medical" aria-labelledby="info-tab-medical" tabindex="0">' +
+        '<h2 class="info-heading">🏥 Salud y asistencia médica</h2><div class="card">' + medh + '</div></section>';
+
+    const infoButtons = [...info.querySelectorAll('[data-info-tab]')];
+    function selectInfoView(id, scroll) {
+      infoView = id;
+      store.set(K.infoView, id);
+      for (const view of INFO_VIEWS) {
+        const selected = view.id === id;
+        const button = info.querySelector('#info-tab-' + view.id);
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        info.querySelector('#info-panel-' + view.id).hidden = !selected;
+      }
+      if (scroll) toTop();
+    }
+    infoButtons.forEach((button, index) => {
+      button.addEventListener('click', () => selectInfoView(button.dataset.infoTab, true));
+      button.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % infoButtons.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + infoButtons.length) % infoButtons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = infoButtons.length - 1;
+        else return;
+        event.preventDefault();
+        const target = infoButtons[next];
+        selectInfoView(target.dataset.infoTab, true);
+        target.focus();
+      });
+    });
+    selectInfoView(infoView, false);
 
     $('#tab-info').querySelectorAll('[data-prep]').forEach(cb => {
       cb.addEventListener('change', () => {
@@ -1177,9 +1226,8 @@ const TRIP = {};
         cb.closest('.check').classList.toggle('done', cb.checked);
         const total = shopping.length;
         const n = shopping.filter(x => shoppingState[x.id]).length;
-        const box = cb.closest('.acc-body');
-        box.querySelector('.tiny').textContent = n + ' de ' + total + ' comprados';
-        box.querySelector('.bar i').style.width = (total ? n / total * 100 : 0) + '%';
+        $('#shopping-count').textContent = n + ' de ' + total + ' comprados';
+        $('#shopping-bar').style.width = (total ? n / total * 100 : 0) + '%';
       });
     });
     $('#tab-info').querySelectorAll('[data-medical]').forEach(field => {
