@@ -238,23 +238,23 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
   border-radius: 12px; padding: 3px; }
 .seg button { flex: 1; padding: 8px 4px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
-.conv { display: grid; gap: 8px; margin-top: 12px; }
+.conv { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; margin-top: 12px; }
 .conv-row {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%;
   background: var(--card-2); border: 1px solid var(--line);
   border-radius: 14px; padding: 12px 14px;
 }
-.conv-row .cur { font-size: 13px; font-weight: 700; color: var(--ink-3); width: 42px; flex: none; }
+.conv-row .cur { font-size: 13px; font-weight: 700; color: var(--ink-3); width: 68px; flex: none; white-space: nowrap; }
 .conv-row input {
-  flex: 1; min-width: 0; border: 0; background: none; color: var(--ink);
-  font: 700 24px/1.2 var(--font); text-align: right; letter-spacing: -.02em;
+  flex: 1 1 0; width: 0; min-width: 0; border: 0; background: none; color: var(--ink);
+  font: 700 clamp(18px, 5vw, 24px)/1.2 var(--font); text-align: right; letter-spacing: -.02em;
 }
 .conv-row input:focus { outline: none; }
 .conv-row.out input { color: var(--accent); }
 .swap { display: grid; place-items: center; margin: -4px 0; }
 .swap button { width: 34px; height: 34px; border-radius: 50%; background: var(--card);
   border: 1px solid var(--line); font-size: 14px; }
-.rate-state { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+.rate-state { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
 .dot.live { background: var(--ok); }
 .dot.cache { background: var(--warn); }
