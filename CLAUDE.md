@@ -1,6 +1,6 @@
 # Instrucciones del proyecto
 
-App del viaje a Japón y Corea del Sur, julio de 2027. Lee el
+App del viaje a Japón y Corea del Sur, agosto de 2027. Lee el
 [README](README.md) para la estructura. Este fichero es el procedimiento de
 re-planificación: **es lo que hay que seguir cuando Carlos pida "rehazme el
 viaje teniendo en cuenta esos markdown"**.
@@ -9,6 +9,10 @@ viaje teniendo en cuenta esos markdown"**.
 
 1. **`data/trip.json` es la única fuente de verdad del itinerario.** No existe
    ninguna otra copia editable. Nunca se edita `docs/index.html` a mano.
+   Los preparativos llevan `due` (fecha objetivo ISO) y `priority` (`urgente`,
+   `alta`, `media` o `baja`); la app los ordena por fecha y luego por prioridad.
+   Si el plazo es un intervalo, `dueLabel` muestra el intervalo y `due` marca
+   el comienzo para ordenarlo.
 2. **Después de tocar `data/trip.json`, siempre `node scripts/build.mjs`**, y el
    `docs/` regenerado va en el mismo commit. GitHub Pages no compila nada.
 3. **El parser de Markdown nunca rompe el build.** Si un Markdown de Drive llega
@@ -43,7 +47,7 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
 
 - **Geografía**: deseos cercanos en el mismo día. No cruzar la ciudad dos veces.
 - **Momento**: respetar la etiqueta `#cuando` (amanecer, mañana, tarde, noche).
-- **El calor de julio**: exteriores a primera hora y al atardecer; de 12:00 a
+- **El calor de agosto**: exteriores a primera hora y al atardecer; de 12:00 a
   16:00, interiores con aire acondicionado. Cada día lleva su campo `indoor`
   precisamente para esto. No es un adorno: es la diferencia entre cumplir el plan
   y abandonarlo a las 14:00 con 35 °C y humedad.
@@ -58,10 +62,15 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
 
 - Cualquier elemento con **`booked: true`** (ya reservado): no se cambia su fecha
   ni su hora. Si un deseo nuevo choca con él, se propone una alternativa.
+- Los hoteles confirmados van en `lodging.bookings`, usando como clave la ciudad
+  de `lodging.nights` y los campos `booked`, `name`, `address`, `phone`, `url` y
+  `note`. Marcar `booked: true` solo cuando Carlos confirme la reserva. No
+  incluir localizadores ni datos de pago en el repositorio público.
 - Cualquier elemento con **`locked: true`** (Carlos lo ha decidido y punto): se
   mantiene intacto y el resto se reorganiza a su alrededor.
-- El **Gion Matsuri del 14–17 de julio** es el ancla del bloque de Kansai. Mover
-  esos días desmonta el motivo de que la base sea Osaka y no Kioto.
+- El periodo habitual de **Obon en agosto** puede elevar la demanda de trenes y
+  alojamiento. Verificar el calendario y reservar con margen antes de cerrar
+  los traslados por Kansai.
 
 ## Trazabilidad
 

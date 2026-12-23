@@ -35,7 +35,7 @@ prioridad: alta
 
 ## Imprescindibles
 - **Senso-ji** — el templo más antiguo de Tokio #mapa: Senso-ji Asakusa #cuando: mañana temprano #duracion: 1h30
-- **Shibuya Sky** — mirador sobre el cruce #reserva: sí, con antelación #precio: 2500 JPY #cuando: atardecer
+- **Tokyo Skytree** — mirador de la ciudad #reserva: consultar disponibilidad #precio: verificar #cuando: atardecer
 
 ## Si sobra tiempo
 - **Museo Ghibli** — #reserva: sorteo el mes anterior #con: Sara
@@ -75,7 +75,7 @@ Se escriben al final, en cualquier orden: `#clave: valor`.
 | `#duracion` | Cuánto lleva | `#duracion: 2h` |
 | `#precio` | Lo que cuesta | `#precio: 2500 JPY` |
 | `#reserva` | Si hay que reservar | `#reserva: sí, 1 mes antes` |
-| `#con` | Quién lo quiere, si es de alguien en concreto | `#con: Bruno` |
+| `#con` | Quién lo quiere, si es de alguien en concreto | `#con: Sara` |
 | `#prioridad` | Solo para ese sitio | `#prioridad: alta` |
 
 ## Qué pasa después
@@ -88,11 +88,11 @@ Se escriben al final, en cualquier orden: `#clave: valor`.
 
 **Tus notas son deseos, no el itinerario.** El itinerario vive en
 `data/trip.json` y se decide con criterio: geografía, horarios de cierre, el
-calor de julio y no meter cuatro cosas en un día de vuelo. Si un deseo no cabe,
+calor de agosto y no meter cuatro cosas en un día de vuelo. Si un deseo no cabe,
 va a la lista de reserva con el motivo, no se fuerza.
 
 ## Un truco que ayuda mucho
 
 Marca lo que es **imprescindible** de verdad. Si todo es imprescindible, no
-puedo priorizar cuando haya que elegir — y en julio, con 35 °C y humedad, habrá
+puedo priorizar cuando haya que elegir — y en agosto, con calor y humedad, habrá
 que elegir.

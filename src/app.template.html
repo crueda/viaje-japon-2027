@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Itinerario día a día de Japón y Corea del Sur, julio de 2027. Funciona sin conexión.">
+<meta name="description" content="Itinerario día a día de Japón y Corea del Sur, agosto de 2027. Funciona sin conexión.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Japón 2027">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -302,6 +302,14 @@ ul.plain li { margin: 5px 0; }
 .check .t { font-size: 14px; }
 .check .w { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 .check.done .t { text-decoration: line-through; color: var(--ink-3); }
+.medical-field { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.medical-field input, .medical-field textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 11px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--ink); font: inherit; font-size: 14px;
+}
+.medical-field textarea { min-height: 96px; resize: vertical; }
+.medical-field input:focus-visible, .medical-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .phrase { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
 .phrase:last-child { border-bottom: 0; }
 .phrase .es { font-size: 13px; color: var(--ink-3); }
@@ -428,7 +436,7 @@ const TRIP = {};
     };
   })();
 
-  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', day: 'vj2027.day', prep: 'vj2027.prep', rates: 'vj2027.rates', cur: 'vj2027.cur' };
+  const K = { theme: 'vj2027.theme', tab: 'vj2027.tab', day: 'vj2027.day', prep: 'vj2027.prep', shopping: 'vj2027.shopping', medical: 'vj2027.medical', rates: 'vj2027.rates', cur: 'vj2027.cur' };
 
   const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -610,7 +618,7 @@ const TRIP = {};
       h += '<div class="tiny" style="margin-top:8px">Salida el ' + fmtLong(meta.start) + '</div>';
     } else {
       h += '<div class="eyebrow" style="color:var(--accent)">Viaje completado</div>';
-      h += '<div style="font-size:26px;font-weight:800">🎉 25 días de Japón y Corea</div>';
+      h += '<div style="font-size:26px;font-weight:800">🎉 ' + days.length + ' días de Japón y Corea</div>';
       h += '<div class="count-unit">Del ' + fmtLong(meta.start) + ' al ' + fmtLong(meta.end) + '</div>';
     }
     if (meta.travelers && meta.travelers.length) {
@@ -631,11 +639,11 @@ const TRIP = {};
       }
     } else if (toStart > 0) {
       h += '<div class="card"><div class="eyebrow">Empieza así</div>' + dayStub(days[0]) + dayStub(days[1]) + dayStub(days[2]) + '</div>';
-      const pend = (TRIP.prep || []).filter(x => !prepState[x.id]);
+      const pend = PREP.filter(x => !prepState[x.id]);
       h += '<div class="card"><div class="eyebrow">Lo siguiente que toca</div>';
       if (!pend.length) h += '<div class="small muted">Todo hecho. 🎉</div>';
       for (const x of pend.slice(0, 4)) {
-        h += '<div class="kv"><div class="k">' + rich(x.text) + '</div><div class="v">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</div></div>';
+        h += '<div class="kv"><div class="k">' + rich(x.text) + '</div><div class="v">' + prepTiming(x) + ' — ' + rich(x.why) + '</div></div>';
       }
       if (pend.length > 4) h += '<div class="tiny" style="margin-top:8px">y ' + (pend.length - 4) + ' cosa(s) más en la pestaña Info → Preparativos.</div>';
       h += '</div>';
@@ -850,7 +858,7 @@ const TRIP = {};
       '</div></div>';
 
     if (!store.available) {
-      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">Tu navegador no me deja guardar datos, así que el tipo de cambio y las marcas de la lista de preparativos se olvidan al cerrar.</div></div>';
+      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note">Tu navegador no me deja guardar datos, así que el tipo de cambio, las listas y los datos del seguro se olvidan al cerrar.</div></div>';
     }
 
     $('#tab-cambio').innerHTML = h;
@@ -909,6 +917,17 @@ const TRIP = {};
   // ─────────────────────────────────────────────────────── pestaña Info
 
   let prepState = store.get(K.prep, {});
+  let shoppingState = store.get(K.shopping, {});
+  let medicalState = store.get(K.medical, {});
+  const prepPriority = { urgente: 0, alta: 1, media: 2, baja: 3 };
+  const PREP = [...(TRIP.prep || [])].sort((a, b) =>
+    (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') ||
+    (prepPriority[a.priority] ?? 4) - (prepPriority[b.priority] ?? 4));
+  const prepTiming = (x) => {
+    const date = x.dueLabel ? esc(x.dueLabel) : (x.due ? fmtLong(x.due) + ' de ' + parseISO(x.due).getFullYear() : 'sin fecha fija');
+    const when = !x.dueLabel && x.when && x.when !== 'cuanto antes' && x.when !== 'cuando quieras' ? ' (' + esc(x.when) + ')' : '';
+    return '🗓️ Objetivo: ' + date + when + ' · prioridad ' + esc(x.priority || 'sin asignar');
+  };
 
   const acc = (em, title, body, open) =>
     '<details class="acc"' + (open ? ' open' : '') + '><summary><span class="em">' + em + '</span>' + title + '</summary>' +
@@ -917,18 +936,93 @@ const TRIP = {};
   function renderInfo() {
     let h = '';
 
+    // ── Salud y asistencia médica
+    const med = TRIP.medical || {};
+    let medh = med.note ? '<div class="note" style="margin-bottom:12px">' + esc(med.note) + '</div>' : '';
+    for (const country of med.countries || []) {
+      medh += '<div class="eyebrow" style="margin-top:14px">' + esc(country.emoji) + ' ' + esc(country.name) + '</div>';
+      for (const contact of country.contacts || []) {
+        medh += '<div class="kv"><div class="k">' + esc(contact.label) +
+          ' <a class="map-btn" href="tel:' + esc(contact.dial) + '" aria-label="Llamar al ' + esc(contact.number) + '">☎ ' + esc(contact.number) + '</a></div>' +
+          '<div class="v">' + esc(contact.detail) + '</div></div>';
+      }
+      const sources = country.sources || (country.source ? [{ label: 'Fuente oficial', url: country.source }] : []);
+      if (sources.length) medh += '<div class="tiny" style="margin-top:7px">Fuentes: ' + sources.map(s =>
+        '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>').join(' · ') + '</div>';
+    }
+    medh += '<div class="eyebrow" style="margin-top:16px">Qué hacer si necesitáis asistencia</div>' +
+      '<ul class="plain">' + (med.steps || []).map(step => '<li>' + esc(step) + '</li>').join('') + '</ul>';
+    medh += '<div class="sep"></div><div class="eyebrow">Vuestro seguro</div>' +
+      '<div class="tiny">Rellenadlo en este dispositivo. Los datos se guardan solo en este navegador: no se publican ni aparecen en los demás móviles.</div>';
+    for (const [key, label, type] of [
+      ['provider', 'Aseguradora', 'text'],
+      ['policy', 'Número de póliza', 'text'],
+      ['phone', 'Teléfono de asistencia 24 h', 'tel']
+    ]) {
+      medh += '<label class="medical-field">' + label +
+        '<input type="' + type + '" data-medical="' + key + '" value="' + esc(medicalState[key] || '') + '" autocomplete="off" placeholder="Pendiente de completar"></label>';
+    }
+    medh += '<label class="medical-field">Instrucciones de la aseguradora' +
+      '<textarea data-medical="instructions" placeholder="Qué hacer, a qué número llamar y qué documentación piden">' + esc(medicalState.instructions || '') + '</textarea></label>' +
+      '<div class="tiny" id="medical-save-note" style="margin-top:8px">' +
+      (store.available ? 'Guardad también una copia de la póliza fuera de esta app.' : 'Este navegador no permite guardar los datos al cerrarlo. Guardad la póliza en otro lugar.') + '</div>';
+    h += acc('🏥', 'Salud y asistencia médica', medh, true);
+
+    // ── Alojamientos reservados
+    const lo = TRIP.lodging || {};
+    const stays = (lo.nights || []).filter(n => n.city !== 'En el avión');
+    const bookings = lo.bookings || {};
+    const reserved = stays.filter(n => bookings[n.city]?.booked === true).length;
+    let bookedHotels = '<div class="tiny" style="margin-bottom:10px">' + reserved + ' de ' + stays.length + ' estancias reservadas</div>';
+    for (const stay of stays) {
+      const booking = bookings[stay.city] || {};
+      const booked = booking.booked === true;
+      bookedHotels += '<div class="kv"><div class="k">🏨 ' + esc(stay.city) +
+        ' <span class="chip">' + esc(stay.nights) + '</span>' +
+        ' <span class="chip"' + (booked ? ' style="color:var(--ok)"' : '') + '>' +
+        (booked ? 'reservado' : 'pendiente') + '</span></div>';
+      if (booking.name || booking.address || booking.phone || booking.note || booking.url) {
+        bookedHotels += '<div class="v">' + (booking.name ? '<b>' + esc(booking.name) + '</b><br>' : '') +
+          (booking.address ? esc(booking.address) + '<br>' : '') +
+          (booking.phone ? '☎ ' + esc(booking.phone) + '<br>' : '') +
+          (booking.note ? esc(booking.note) + '<br>' : '');
+        if (typeof booking.url === 'string' && /^https?:\/\//i.test(booking.url)) {
+          bookedHotels += '<a href="' + esc(booking.url) + '" target="_blank" rel="noopener noreferrer">Ver alojamiento</a>';
+        }
+        bookedHotels += '</div>';
+      } else {
+        bookedHotels += '<div class="v">Alojamiento por confirmar.</div>';
+      }
+      bookedHotels += '</div>';
+    }
+    h += acc('🏨', 'Alojamientos del viaje', bookedHotels);
+
     // ── Preparativos
-    const done = (TRIP.prep || []).filter(x => prepState[x.id]).length;
-    let prep = '<div class="tiny" style="margin-bottom:10px">' + done + ' de ' + (TRIP.prep || []).length + ' hechos</div>';
-    prep += '<div class="bar" style="margin-bottom:12px"><i style="width:' + ((TRIP.prep || []).length ? done / TRIP.prep.length * 100 : 0) + '%"></i></div>';
-    for (const x of TRIP.prep || []) {
+    const done = PREP.filter(x => prepState[x.id]).length;
+    let prep = '<div class="tiny" style="margin-bottom:10px">' + done + ' de ' + PREP.length + ' hechos · por fecha objetivo y prioridad</div>';
+    prep += '<div class="bar" style="margin-bottom:12px"><i style="width:' + (PREP.length ? done / PREP.length * 100 : 0) + '%"></i></div>';
+    for (const x of PREP) {
       const on = !!prepState[x.id];
       prep += '<label class="check' + (on ? ' done' : '') + '">' +
         '<input type="checkbox" data-prep="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
         '<span><span class="t">' + rich(x.text) + '</span>' +
-        '<span class="w">🕐 ' + esc(x.when) + ' — ' + rich(x.why) + '</span></span></label>';
+        '<span class="w">' + prepTiming(x) + ' — ' + rich(x.why) + '</span></span></label>';
     }
     h += acc('✅', 'Preparativos', prep, true);
+
+    // ── Compras
+    const shopping = TRIP.shopping || [];
+    const bought = shopping.filter(x => shoppingState[x.id]).length;
+    let buys = '<div class="tiny" style="margin-bottom:10px">' + bought + ' de ' + shopping.length + ' comprados</div>';
+    buys += '<div class="bar" style="margin-bottom:12px"><i style="width:' + (shopping.length ? bought / shopping.length * 100 : 0) + '%"></i></div>';
+    for (const x of shopping) {
+      const on = !!shoppingState[x.id];
+      buys += '<label class="check' + (on ? ' done' : '') + '">' +
+        '<input type="checkbox" data-shopping="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span><span class="t">' + esc(x.text) + '</span>' +
+        '<span class="w">🛍️ Buscar en ' + esc(x.where) + '</span></span></label>';
+    }
+    h += acc('🛍️', 'Compras', buys);
 
     // ── Vuelos
     const fl = TRIP.flights || {};
@@ -948,7 +1042,6 @@ const TRIP = {};
     h += acc('✈️', 'Vuelos', flh);
 
     // ── Alojamiento
-    const lo = TRIP.lodging || {};
     let loh = lo.note ? '<div class="note" style="margin-bottom:12px">' + rich(lo.note) + '</div>' : '';
     for (const n of lo.nights || []) {
       loh += '<div class="kv"><div class="k">🛏️ ' + esc(n.city) +
@@ -959,7 +1052,7 @@ const TRIP = {};
         (n.note ? rich(n.note) : '') + '</div></div>';
     }
     if (lo.tips && lo.tips.length) loh += '<div class="sep"></div><ul class="plain">' + lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
-    h += acc('🛏️', 'Alojamiento', loh);
+    h += acc('🛏️', 'Zonas y precios orientativos', loh);
 
     // ── Transporte
     const tr = TRIP.transport || {};
@@ -999,7 +1092,7 @@ const TRIP = {};
         (it.note ? '<div class="tiny">' + rich(it.note) + '</div>' : '') + '</div>';
     }
     bh += '</div>';
-    bh += '<div class="sep"></div><div class="small"><b>Total los cuatro:</b> ' +
+    bh += '<div class="sep"></div><div class="small"><b>Total los tres:</b> ' +
       nf(bu.totalMin) + ' – ' + nf(bu.totalMax) + ' € ' + (bu.verify ? verifyBadge('Precios de 2026 para un viaje de 2027') : '') + '</div>';
     if (bu.verdict) bh += '<div class="quote" style="margin-top:10px">' + rich(bu.verdict) + '</div>';
     h += acc('💰', 'Presupuesto', bh);
@@ -1070,11 +1163,31 @@ const TRIP = {};
         prepState[cb.dataset.prep] = cb.checked;
         store.set(K.prep, prepState);
         cb.closest('.check').classList.toggle('done', cb.checked);
-        const total = (TRIP.prep || []).length;
-        const n = (TRIP.prep || []).filter(x => prepState[x.id]).length;
+        const total = PREP.length;
+        const n = PREP.filter(x => prepState[x.id]).length;
         const box = cb.closest('.acc-body');
-        box.querySelector('.tiny').textContent = n + ' de ' + total + ' hechos';
+        box.querySelector('.tiny').textContent = n + ' de ' + total + ' hechos · por fecha objetivo y prioridad';
         box.querySelector('.bar i').style.width = (total ? n / total * 100 : 0) + '%';
+      });
+    });
+    $('#tab-info').querySelectorAll('[data-shopping]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        shoppingState[cb.dataset.shopping] = cb.checked;
+        store.set(K.shopping, shoppingState);
+        cb.closest('.check').classList.toggle('done', cb.checked);
+        const total = shopping.length;
+        const n = shopping.filter(x => shoppingState[x.id]).length;
+        const box = cb.closest('.acc-body');
+        box.querySelector('.tiny').textContent = n + ' de ' + total + ' comprados';
+        box.querySelector('.bar i').style.width = (total ? n / total * 100 : 0) + '%';
+      });
+    });
+    $('#tab-info').querySelectorAll('[data-medical]').forEach(field => {
+      field.addEventListener('input', () => {
+        medicalState[field.dataset.medical] = field.value;
+        if (!store.set(K.medical, medicalState)) {
+          $('#medical-save-note').textContent = 'Este navegador no permite guardar los datos al cerrarlo. Guardad la póliza en otro lugar.';
+        }
       });
     });
   }

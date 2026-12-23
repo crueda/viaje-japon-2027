@@ -1,4 +1,4 @@
-# Viaje a Japón y Corea del Sur · julio de 2027
+# Viaje a Japón y Corea del Sur · agosto de 2027
 
 App web con el itinerario día a día, para llevar en el móvil durante el viaje.
 Abre sin conexión, se añade a la pantalla de inicio y no depende de ninguna app
@@ -6,8 +6,12 @@ de terceros.
 
 **La app:** <https://crueda.github.io/viaje-japon-2027/>
 
-Carlos, Angelica, Bruno y Sara · 25 días · del 1 al 25 de julio de 2027
-(fechas por confirmar).
+Carlos, Angelica y Sara · 23 días · del 4 al 26 de agosto de 2027
+(vuelos y alojamientos pendientes de reserva).
+
+Ruta actual: Tokio (Nikko seguro; Kamakura y Enoshima opcionales) → Hakone →
+Kioto (Nara; Himeji opcional) → Osaka → Okinawa → Seúl. Hiroshima y Miyajima
+quedan fuera del recorrido principal.
 
 ---
 
@@ -42,7 +46,7 @@ toca el `docs/index.html` anterior.
 
 | Carpeta | Qué es |
 |---|---|
-| `data/trip.json` | **La fuente de verdad.** El itinerario decidido: 25 días, ciudades, vuelos, alojamiento, presupuesto, cultura, equipaje |
+| `data/trip.json` | **La fuente de verdad.** El itinerario decidido: 23 días, ciudades, vuelos, alojamiento, presupuesto, cultura, equipaje y compras |
 | `data/wishlist.json` | Generado. Inventario de deseos sacado de los Markdown de Drive |
 | `data/cobertura.md` | Generado. Qué deseos están programados, cuáles no encajan y en qué días hay hueco |
 | `content/` | Espejo de la carpeta de Drive. `content/README.md` explica cómo escribir ahí |
@@ -61,14 +65,16 @@ El ciclo está en [CLAUDE.md](CLAUDE.md).
 La idea de fondo: **los Markdown de Drive son deseos, `data/trip.json` es una
 decisión.** Un deseo puede no caber, puede irse a la lista de reserva o puede
 desplazar a otro; encajarlo requiere criterio (geografía, horarios de cierre, el
-calor de julio, la energía de la familia) y por eso ese paso no es automático.
+calor de agosto, la energía de la familia) y por eso ese paso no es automático.
 
 ## La app
 
-Cinco pestañas: **Hoy** (cuenta atrás o el día que toca), **Días** (los 25, uno a
+Cinco pestañas: **Hoy** (cuenta atrás o el día que toca), **Días** (los 23, uno a
 uno), **Ruta** (la línea del viaje con la ficha de cada ciudad), **Cambio**
-(EUR ↔ JPY ↔ KRW) e **Info** (vuelos, alojamiento, transporte, documentos,
-presupuesto, cultura, equipaje, apps, frases, preparativos).
+(EUR ↔ JPY ↔ KRW) e **Info** (vuelos, alojamientos reservados, zonas y precios,
+transporte, documentos,
+presupuesto, salud y asistencia médica, cultura, equipaje, apps, frases,
+preparativos ordenados por fecha objetivo y prioridad, y checklist de compras).
 
 Detalles que importan sobre el terreno:
 
@@ -84,6 +90,13 @@ Detalles que importan sobre el terreno:
   de 2027.
 - **Sobrevive sin `localStorage`.** Si el navegador no deja guardar (Safari
   privado, ajustes restrictivos), la app funciona y lo avisa.
+- **Datos del seguro en el dispositivo.** La sección médica muestra teléfonos
+  de emergencia y permite apuntar aseguradora, póliza, teléfono e instrucciones.
+  Esos campos se guardan solo en el navegador; no se publican ni se sincronizan.
+- **Alojamientos del viaje.** Info muestra las seis estancias con su estado.
+  Las reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`,
+  con hotel, dirección y notas. Los localizadores de reserva se guardan aparte
+  de la web pública.
 
 ## Publicación
 
@@ -94,9 +107,9 @@ debe incluir el `docs/` regenerado.
 
 ## Pendiente de Carlos
 
-- Confirmar las fechas exactas (se asume 1–25 de julio de 2027).
+- Reservar vuelos y alojamiento para el 4–26 de agosto de 2027.
 - Volcar en Drive los Markdown por ciudad para la primera re-planificación.
-- Decidir sobre las sugerencias abiertas (Gion Matsuri, USJ, tercera noche en
-  Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.
-- Verificar precios, vuelos y requisitos de visado cuando se abran las ventas de
-  2027 (alrededor de agosto de 2026).
+- Decidir sobre las sugerencias abiertas (Kamakura/Enoshima, Himeji, tercera
+  noche en Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.
+- Verificar precios, disponibilidad de vuelos y requisitos de entrada para
+  agosto de 2027 antes de reservar.
