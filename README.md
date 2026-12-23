@@ -80,6 +80,9 @@ Detalles que importan sobre el terreno:
 
 - **Abre sin cobertura.** Los datos van embebidos en el HTML y un service worker
   cachea el armazón. Sin metro, sin avión, sin roaming: abre.
+- **Avisa de nuevas versiones.** Al abrir la app y periódicamente al volver con conexión,
+  comprueba si hay una versión publicada y muestra un botón **Actualizar**. En
+  Info → Viaje también se puede comprobar manualmente.
 - **El tipo de cambio degrada en tres niveles**: red (BCE) → último tipo guardado
   → valor compilado en el build. El estado se ve siempre («Al día», «Guardado»,
   «Sin conexión»), porque un tipo viejo en silencio es peor que uno etiquetado.
@@ -103,7 +106,8 @@ Detalles que importan sobre el terreno:
 GitHub Pages sirve `/docs` de la rama `main`. `docs/.nojekyll` está para que
 GitHub no procese nada. Como no hay compilación en el servidor, **el
 `docs/index.html` generado se versiona**: cada commit que cambie `data/trip.json`
-debe incluir el `docs/` regenerado.
+debe incluir el `docs/` regenerado. `docs/version.txt` lleva la versión que la
+app consulta sin usar caché para detectar actualizaciones.
 
 ## Pendiente de Carlos
 

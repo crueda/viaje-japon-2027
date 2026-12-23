@@ -264,13 +264,20 @@ const manifest = {
   ],
 };
 
-// El service worker lleva la huella del HTML como versión de caché: al publicar
-// un itinerario nuevo cambia la versión, se descarta la caché vieja y el móvil
-// se actualiza solo. Determinista: sale del contenido, no del reloj.
+// La huella del HTML identifica la versión mostrada por la app y la caché del
+// service worker. Se calcula antes de inyectarla para evitar una referencia
+// circular. Determinista: sale del contenido, no del reloj.
+const VERSION_TOKEN = '@@APP_VERSION@@';
+if (html.split(VERSION_TOKEN).length !== 2) {
+  console.error(`src/app.template.html debe incluir ${VERSION_TOKEN} una sola vez.`);
+  process.exit(1);
+}
 const stamp = createHash('sha256').update(html).digest('hex').slice(0, 12);
+html = html.replace(VERSION_TOKEN, stamp);
 const sw = `// FICHERO GENERADO por scripts/build.mjs — no editar a mano.
 // Cachea el armazón de la app para que abra sin cobertura (metro, avión, roaming malo).
-const CACHE = 'viaje-japon-2027-${stamp}';
+const CACHE_PREFIX = 'viaje-japon-2027-';
+const CACHE = CACHE_PREFIX + '${stamp}';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -280,7 +287,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -289,11 +296,11 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
 
-  // El tipo de cambio del BCE siempre a la red: una cotización cacheada engaña.
-  if (new URL(req.url).origin !== self.location.origin) return;
+  // El indicador de versión debe consultarse siempre en la red.
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin || url.pathname.endsWith('/version.txt')) return;
 
-  // Cache-first: en el viaje importa que abra ya, no que sea la última versión.
-  // La actualización llega igual, en segundo plano, para la próxima apertura.
+  // Cache-first: la app abre sin conexión y avisa cuando hay una versión nueva.
   e.respondWith(
     caches.match(req).then((hit) => {
       const live = fetch(req)
@@ -311,6 +318,7 @@ self.addEventListener('fetch', (e) => {
 mkdirSync(p('docs'), { recursive: true });
 writeFileSync(p('docs/index.html'), html);
 writeFileSync(p('docs/manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+writeFileSync(p('docs/version.txt'), stamp + '\n');
 writeFileSync(p('docs/sw.js'), sw);
 writeFileSync(p('docs/.nojekyll'), '');   // que GitHub Pages no toque nada
 

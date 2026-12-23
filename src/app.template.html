@@ -331,6 +331,19 @@ nav.bottom button .em { font-size: 19px; line-height: 1; filter: grayscale(1) op
 nav.bottom button[aria-current="true"] { color: var(--accent); }
 nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY(-1px); }
 
+.update-banner {
+  position: fixed; left: 12px; right: 12px;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
+  z-index: 49; max-width: 680px; margin: 0 auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border: 1px solid var(--accent); border-radius: 14px;
+  background: var(--card); box-shadow: var(--shadow);
+}
+.update-banner span { flex: 1; font-size: 13px; font-weight: 600; }
+.update-banner button { flex: none; padding: 8px 11px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; }
+.update-banner button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 #modal { position: fixed; inset: 0; z-index: 60; display: none; }
 #modal.open { display: block; }
 #modal .veil { position: absolute; inset: 0; background: rgba(10,10,12,.5); backdrop-filter: blur(2px); }
@@ -371,6 +384,11 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 
 <nav class="bottom" id="nav"></nav>
 
+<div class="update-banner" id="update-banner" role="status" hidden>
+  <span id="update-message">Hay una versión nueva de la app.</span>
+  <button type="button" id="update-now">Actualizar</button>
+</div>
+
 <div id="modal" aria-hidden="true">
   <div class="veil" data-close></div>
   <div class="sheet" role="dialog" aria-modal="true">
@@ -383,6 +401,7 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 /* @@TRIP_DATA_START@@ */
 const TRIP = {};
 /* @@TRIP_DATA_END@@ */
+const APP_VERSION = '@@APP_VERSION@@';
 
 (function () {
   'use strict';
@@ -900,7 +919,10 @@ const TRIP = {};
     '<div class="acc-body">' + body + '</div></details>';
 
   function renderInfo() {
-    let h = '';
+    let h = '<div class="card flat"><div class="row"><div style="flex:1;min-width:0">' +
+      '<b class="small">Actualizaciones</b><div class="tiny">La app te avisará si hay una versión nueva.</div></div>' +
+      '<button type="button" class="map-btn" id="check-update">Comprobar</button></div>' +
+      '<div class="tiny" id="update-check-status" aria-live="polite" style="margin-top:7px"></div></div>';
 
     // ── Salud y asistencia médica
     const med = TRIP.medical || {};
@@ -1193,6 +1215,49 @@ const TRIP = {};
     });
   }
 
+  // ─────────────────────────────────────────── versión publicada
+
+  let lastVersionCheck = 0;
+  let availableVersion = null;
+  async function checkForUpdate(manual = false) {
+    const status = $('#update-check-status');
+    if (!location.protocol.startsWith('http')) {
+      if (manual) status.textContent = 'Abre la web publicada para comprobar actualizaciones.';
+      return;
+    }
+    if (!navigator.onLine) {
+      if (manual) status.textContent = 'Sin conexión. Compruébalo cuando vuelvas a tener internet.';
+      return;
+    }
+    const now = Date.now();
+    if (!manual && now - lastVersionCheck < 5 * 60 * 1000) return;
+    lastVersionCheck = now;
+    if (manual) status.textContent = 'Comprobando…';
+    try {
+      const url = new URL('version.txt', location.href);
+      url.searchParams.set('t', String(now));
+      const response = await fetch(url.href, { cache: 'no-store' });
+      if (!response.ok) throw new Error('No se pudo consultar la versión');
+      const latest = (await response.text()).trim();
+      if (!/^[a-f0-9]{12}$/.test(latest)) throw new Error('Versión no válida');
+      if (latest !== APP_VERSION) {
+        availableVersion = latest;
+        $('#update-message').textContent = 'Hay una versión nueva de la app.';
+        $('#update-banner').hidden = false;
+        status.textContent = 'Hay una versión nueva disponible.';
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
+        }
+      } else {
+        availableVersion = null;
+        $('#update-banner').hidden = true;
+        if (manual) status.textContent = 'La app está actualizada.';
+      }
+    } catch (_) {
+      if (manual) status.textContent = 'No se ha podido comprobar. Inténtalo más tarde.';
+    }
+  }
+
   // ────────────────────────────────────────────────────────── arranque
 
   $('#app-title').textContent = meta.title || 'Viaje';
@@ -1203,6 +1268,17 @@ const TRIP = {};
   renderRuta();
   renderCambio();
   renderInfo();
+  $('#check-update').addEventListener('click', () => checkForUpdate(true));
+  $('#update-now').addEventListener('click', () => {
+    if (!availableVersion) return;
+    if (!navigator.onLine) {
+      $('#update-message').textContent = 'Conéctate a internet para actualizar.';
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('actualizar', availableVersion + '-' + Date.now());
+    location.replace(url.href);
+  });
   show(current);
   fetchRates();
 
@@ -1220,8 +1296,10 @@ const TRIP = {};
     }
     renderTripStatus();
     renderDias();
+    checkForUpdate();
   });
   window.addEventListener('online', fetchRates);
+  window.addEventListener('online', () => { lastVersionCheck = 0; checkForUpdate(); });
 
   // El service worker es lo que hace de verdad que la app abra en un metro de
   // Tokio o en el avión. Si el navegador no lo soporta o se abre desde file://,
@@ -1231,6 +1309,7 @@ const TRIP = {};
       navigator.serviceWorker.register('sw.js').catch(() => {});
     });
   }
+  window.addEventListener('load', () => checkForUpdate());
 })();
 </script>
 </body>
