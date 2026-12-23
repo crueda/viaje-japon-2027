@@ -97,7 +97,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing:
   border-bottom: 1px solid var(--line-soft);
 }
 .top h1 { font-size: 16px; }
-.top .sub { color: var(--ink-3); font-size: 11.5px; margin-top: 1px; }
+.top .sub { color: var(--accent); font-size: 12.5px; font-weight: 600; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .grow { flex: 1; min-width: 0; }
 .icon-btn {
   width: 38px; height: 38px; flex: none;
@@ -153,26 +154,8 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
   font-size: 13.5px; color: var(--ink-2);
 }
 
-/* ──────────────────────────────── Hoy ──────────────────────────────── */
-.hero {
-  background: linear-gradient(140deg,
-    color-mix(in srgb, var(--accent) 12%, var(--card)),
-    var(--card) 65%);
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
-  border-radius: 20px; padding: 20px 16px; margin-bottom: 12px;
-  box-shadow: var(--shadow);
-}
-.count { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--accent); }
-.count-unit { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-top: 6px; }
-.people { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.person {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 999px; padding: 4px 10px; font-size: 12.5px;
-}
-
 /* ─────────────────────────────── Días ─────────────────────────────── */
-.strip-wrap { position: sticky; top: calc(env(safe-area-inset-top) + 59px); z-index: 30;
+.strip-wrap { position: sticky; top: calc(env(safe-area-inset-top) + 61px); z-index: 30;
   margin: -14px -14px 12px; padding: 10px 14px;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
@@ -186,14 +169,18 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
 .pill .n { font-size: 15px; font-weight: 700; }
 .pill .d { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
 .pill .e { font-size: 14px; }
-.pill[aria-current="true"] {
+.pill[aria-pressed="true"] {
   background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
 }
-.pill[aria-current="true"] .d { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
+.pill[aria-pressed="true"] .d { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
+.pill.is-today { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
 .pill.is-today::after {
-  content: ''; display: block; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--ok); margin: 3px auto 0;
+  content: 'HOY'; display: block; margin-top: 2px;
+  color: var(--ok); font-size: 9px; font-weight: 800; line-height: 1;
 }
+.pill.is-today[aria-pressed="true"]::after { color: var(--accent-ink); }
+.day-today { border-color: var(--ok); }
+.today-label { color: var(--ok); font-weight: 800; }
 .day-nav { display: flex; gap: 8px; margin-bottom: 12px; }
 .day-nav button {
   flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 12px;
@@ -386,7 +373,6 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 </header>
 
 <main>
-  <section id="tab-hoy" class="tab"></section>
   <section id="tab-dias" class="tab" hidden></section>
   <section id="tab-ruta" class="tab" hidden></section>
   <section id="tab-cambio" class="tab" hidden></section>
@@ -514,15 +500,14 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
   // ─────────────────────────────────────────────────────── pestañas
 
   const TABS = [
-    { id: 'hoy', em: '📍', label: 'Hoy' },
     { id: 'dias', em: '📅', label: 'Días' },
     { id: 'ruta', em: '🗺️', label: 'Ruta' },
     { id: 'cambio', em: '💱', label: 'Cambio' },
     { id: 'info', em: 'ℹ️', label: 'Info' },
   ];
   const nav = $('#nav');
-  let current = store.get(K.tab, 'hoy');
-  if (!TABS.some(t => t.id === current)) current = 'hoy';
+  let current = store.get(K.tab, 'dias');
+  if (!TABS.some(t => t.id === current)) current = 'dias';
 
   TABS.forEach(t => {
     const b = el('button', null, '<span class="em">' + t.em + '</span><span>' + t.label + '</span>');
@@ -588,8 +573,10 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
     ].join('');
 
     let h = '';
-    h += '<div class="card">';
-    h += '<div class="tiny">Día ' + d.id + ' de ' + days.length + ' · ' + fmtLong(d.date) + '</div>';
+    const isToday = d.date === todayISO();
+    h += '<div class="card' + (isToday ? ' day-today' : '') + '">';
+    h += '<div class="tiny">Día ' + d.id + ' de ' + days.length + ' · ' + fmtLong(d.date) +
+      (isToday ? ' · <span class="today-label">HOY</span>' : '') + '</div>';
     h += '<h2 style="font-size:21px;margin:6px 0 8px">' + d.emoji + ' ' + esc(d.title) + '</h2>';
     h += '<div class="wrap">' + chips + '</div>';
 
@@ -615,76 +602,41 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
     return h;
   }
 
-  // ──────────────────────────────────────────────────────── pestaña Hoy
+  // ─────────────────────────────────────────── cuenta atrás en la cabecera
 
-  function renderHoy() {
+  function renderTripStatus() {
     const t = todayISO();
+    const today = days.find(d => d.date === t);
     const toStart = dayDiff(t, meta.start);
-    const idx = days.findIndex(d => d.date === t);
-    let h = '';
-
-    h += '<div class="hero">';
-    if (idx >= 0) {
-      h += '<div class="eyebrow" style="color:var(--accent)">Hoy es el día ' + days[idx].id + '</div>';
-      h += '<div style="font-size:26px;font-weight:800;letter-spacing:-.03em">' + days[idx].emoji + ' ' + esc(days[idx].title) + '</div>';
-      h += '<div class="count-unit">' + fmtLong(t) + ' · quedan ' + (days.length - days[idx].id) + ' ' + plural(days.length - days[idx].id, 'día', 'días') + '</div>';
-    } else if (toStart > 0) {
-      h += '<div class="eyebrow" style="color:var(--accent)">Cuenta atrás</div>';
-      h += '<div class="count">' + toStart + '</div>';
-      h += '<div class="count-unit">' + plural(toStart, 'día para el viaje', 'días para el viaje') + '</div>';
-      h += '<div class="tiny" style="margin-top:8px">Salida el ' + fmtLong(meta.start) + '</div>';
-    } else {
-      h += '<div class="eyebrow" style="color:var(--accent)">Viaje completado</div>';
-      h += '<div style="font-size:26px;font-weight:800">🎉 ' + days.length + ' días de Japón y Corea</div>';
-      h += '<div class="count-unit">Del ' + fmtLong(meta.start) + ' al ' + fmtLong(meta.end) + '</div>';
-    }
-    if (meta.travelers && meta.travelers.length) {
-      h += '<div class="people">' + meta.travelers
-        .map(p => '<span class="person">' + p.emoji + ' <b>' + esc(p.name) + '</b> <span class="tiny">' + esc(p.role) + '</span></span>')
-        .join('') + '</div>';
-    }
-    h += '</div>';
-
-    if (!meta.datesConfirmed && meta.datesNote) {
-      h += '<div class="card" style="padding:0;border:0;box-shadow:none"><div class="note"><b>Fechas sin confirmar.</b> ' + rich(meta.datesNote) + '</div></div>';
-    }
-
-    if (idx >= 0) {
-      h += dayCard(days[idx]);
-      if (days[idx + 1]) {
-        h += '<div class="card flat"><div class="eyebrow">Mañana</div><div class="small"><b>' + days[idx + 1].emoji + ' ' + esc(days[idx + 1].title) + '</b></div><div class="tiny">' + fmtLong(days[idx + 1].date) + '</div></div>';
-      }
-    } else if (toStart > 0) {
-      h += '<div class="card"><div class="eyebrow">Empieza así</div>' + dayStub(days[0]) + dayStub(days[1]) + dayStub(days[2]) + '</div>';
-      const pend = PREP.filter(x => !prepState[x.id]);
-      h += '<div class="card"><div class="eyebrow">Lo siguiente que toca</div>';
-      if (!pend.length) h += '<div class="small muted">Todo hecho. 🎉</div>';
-      for (const x of pend.slice(0, 4)) {
-        h += '<div class="kv"><div class="k">' + rich(x.text) + '</div><div class="v">' + prepTiming(x) + ' — ' + rich(x.why) + '</div></div>';
-      }
-      if (pend.length > 4) h += '<div class="tiny" style="margin-top:8px">y ' + (pend.length - 4) + ' cosa(s) más en la pestaña Info → Preparativos.</div>';
-      h += '</div>';
-    }
-
-    $('#tab-hoy').innerHTML = h;
+    const start = parseISO(meta.start);
+    const startLabel = start.getDate() + ' ' + MONTHS[start.getMonth()].slice(0, 3);
+    $('#app-sub').textContent = today
+      ? '📍 Hoy: día ' + today.id + ' de ' + days.length + ' · ' + today.title
+      : toStart > 0
+        ? '⏳ Faltan ' + toStart + ' ' + plural(toStart, 'día', 'días') + ' · ' + startLabel +
+          (meta.datesConfirmed ? '' : ' (previsto)')
+        : '🎉 Viaje completado · ' + fmtLong(meta.end);
   }
-
-  const dayStub = (d) => d ? '<div class="kv"><div class="k">' + d.emoji + ' ' + esc(d.title) + '</div><div class="v">' + fmtLong(d.date) + '</div></div>' : '';
 
   // ─────────────────────────────────────────────────────── pestaña Días
 
   let selected = store.get(K.day, null);
-  if (!days.some(d => d.id === selected)) {
-    const idx = days.findIndex(d => d.date === todayISO());
-    selected = idx >= 0 ? days[idx].id : 1;
-  }
+  const firstToday = days.find(d => d.date === todayISO());
+  if (firstToday) {
+    selected = firstToday.id;
+    store.set(K.day, selected);
+  } else if (!days.some(d => d.id === selected)) selected = 1;
+  let lastSeenDate = todayISO();
 
   function renderDias() {
     const t = todayISO();
     let strip = '<div class="strip-wrap"><div class="strip" id="strip">';
     for (const d of days) {
-      strip += '<button class="pill' + (d.date === t ? ' is-today' : '') + '" data-day="' + d.id + '"' +
-        ' aria-current="' + (d.id === selected ? 'true' : 'false') + '">' +
+      const isToday = d.date === t;
+      strip += '<button class="pill' + (isToday ? ' is-today' : '') + '" data-day="' + d.id + '"' +
+        ' aria-pressed="' + (d.id === selected ? 'true' : 'false') + '"' +
+        (isToday ? ' aria-current="date"' : '') +
+        ' aria-label="' + (isToday ? 'Hoy, ' : '') + 'día ' + d.id + ', ' + fmtLong(d.date) + '">' +
         '<div class="e">' + d.emoji + '</div><div class="n">' + d.id + '</div><div class="d">' + fmtShort(d.date) + '</div></button>';
     }
     strip += '</div></div>';
@@ -721,7 +673,7 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
     try {
       const strip = $('#strip');
       if (!strip) return;
-      const active = strip.querySelector('[aria-current="true"]');
+      const active = strip.querySelector('[aria-pressed="true"]');
       if (!active) return;
       const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
       if (typeof strip.scrollTo === 'function') strip.scrollTo({ left: left, behavior: 'smooth' });
@@ -1168,6 +1120,7 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
     // ── El viaje / historial
     let mh = '<div class="kv"><div class="k">Fechas</div><div class="v">' + fmtLong(meta.start) + ' → ' + fmtLong(meta.end) +
       ' · ' + days.length + ' días' + (meta.datesConfirmed ? '' : ' ' + verifyBadge('Fechas sin confirmar')) + '</div></div>';
+    if (!meta.datesConfirmed && meta.datesNote) mh += '<div class="note" style="margin-top:10px">' + rich(meta.datesNote) + '</div>';
     if (meta.travelersNote) mh += '<div class="kv"><div class="k">Quiénes vais</div><div class="v">' + rich(meta.travelersNote) + '</div></div>';
     for (const r of meta.revisions || []) {
       mh += '<div class="kv"><div class="k">📌 ' + esc(r.date) + ' — ' + esc(r.summary) + '</div><div class="v">' + rich(r.detail) + '</div></div>';
@@ -1253,10 +1206,9 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
   // ────────────────────────────────────────────────────────── arranque
 
   $('#app-title').textContent = meta.title || 'Viaje';
-  $('#app-sub').textContent = meta.subtitle || '';
   document.title = meta.title || 'Viaje';
 
-  renderHoy();
+  renderTripStatus();
   renderDias();
   renderRuta();
   renderCambio();
@@ -1264,9 +1216,20 @@ const TRIP = {"meta":{"title":"Japón + Corea 2027","subtitle":"23 días · 4–
   show(current);
   fetchRates();
 
-  // Al volver a la app tras horas cerrada, el "hoy" puede haber cambiado.
+  // Al volver a la app tras un cambio de fecha, abrir el nuevo día del viaje.
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) { renderHoy(); renderDias(); }
+    if (document.hidden) return;
+    const t = todayISO();
+    if (t !== lastSeenDate) {
+      lastSeenDate = t;
+      const today = days.find(d => d.date === t);
+      if (today) {
+        selected = today.id;
+        store.set(K.day, selected);
+      }
+    }
+    renderTripStatus();
+    renderDias();
   });
   window.addEventListener('online', fetchRates);
 

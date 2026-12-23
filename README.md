@@ -69,9 +69,10 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 
 ## La app
 
-Cinco pestañas principales: **Hoy** (cuenta atrás o el día que toca), **Días**
-(los 23, uno a uno), **Ruta** (la línea del viaje con la ficha de cada ciudad),
-**Cambio** (EUR ↔ JPY ↔ KRW) e **Info**. Dentro de Info hay tres apartados:
+Cuatro pestañas principales: **Días** (los 23, uno a uno, con el día actual
+destacado), **Ruta** (la línea del viaje con la ficha de cada ciudad),
+**Cambio** (EUR ↔ JPY ↔ KRW) e **Info**. La cuenta atrás aparece en la cabecera.
+Dentro de Info hay tres apartados:
 **Viaje** (alojamientos, preparativos, vuelos, transporte y otros datos),
 **Compras** (checklist) y **Salud** (urgencias, asistencia y datos del seguro).
 
