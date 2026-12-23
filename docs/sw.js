@@ -1,6 +1,6 @@
 // FICHERO GENERADO por scripts/build.mjs — no editar a mano.
 // Cachea el armazón de la app para que abra sin cobertura (metro, avión, roaming malo).
-const CACHE = 'viaje-japon-2027-fe002517bdb1';
+const CACHE = 'viaje-japon-2027-bfd95e57244a';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

@@ -976,15 +976,15 @@ const TRIP = {};
 
     // ── Compras
     const shopping = TRIP.shopping || [];
-    const bought = shopping.filter(x => shoppingState[x.id]).length;
-    let buys = '<div class="tiny" id="shopping-count" style="margin-bottom:10px">' + bought + ' de ' + shopping.length + ' comprados</div>';
-    buys += '<div class="bar" style="margin-bottom:12px"><i id="shopping-bar" style="width:' + (shopping.length ? bought / shopping.length * 100 : 0) + '%"></i></div>';
+    const completed = shopping.filter(x => shoppingState[x.id]).length;
+    let buys = '<div class="tiny" id="shopping-count" style="margin-bottom:10px">' + completed + ' de ' + shopping.length + ' completados</div>';
+    buys += '<div class="bar" style="margin-bottom:12px"><i id="shopping-bar" style="width:' + (shopping.length ? completed / shopping.length * 100 : 0) + '%"></i></div>';
     for (const x of shopping) {
       const on = !!shoppingState[x.id];
       buys += '<label class="check' + (on ? ' done' : '') + '">' +
         '<input type="checkbox" data-shopping="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
         '<span><span class="t">' + esc(x.text) + '</span>' +
-        '<span class="w">🛍️ Buscar en ' + esc(x.where) + '</span></span></label>';
+        (x.where ? '<span class="w">🛍️ Buscar en ' + esc(x.where) + '</span>' : '') + '</span></label>';
     }
     // ── Vuelos
     const fl = TRIP.flights || {};
@@ -1179,7 +1179,7 @@ const TRIP = {};
         cb.closest('.check').classList.toggle('done', cb.checked);
         const total = shopping.length;
         const n = shopping.filter(x => shoppingState[x.id]).length;
-        $('#shopping-count').textContent = n + ' de ' + total + ' comprados';
+        $('#shopping-count').textContent = n + ' de ' + total + ' completados';
         $('#shopping-bar').style.width = (total ? n / total * 100 : 0) + '%';
       });
     });

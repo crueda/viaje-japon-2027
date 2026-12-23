@@ -3029,6 +3029,14 @@
       "id": "diorama-donki",
       "text": "Maqueta en miniatura de una casa o tienda japonesa para montar (tipo diorama)",
       "where": "Don Quijote (Donki)"
+    },
+    {
+      "id": "iphone-segunda-mano",
+      "text": "iPhone de segunda mano"
+    },
+    {
+      "id": "bateria-iphone-actual",
+      "text": "Cambio de batería del iPhone actual"
     }
   ]
 }
