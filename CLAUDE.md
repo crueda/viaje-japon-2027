@@ -5,6 +5,12 @@ App del viaje a Japón y Corea del Sur, agosto de 2027. Lee el
 re-planificación: **es lo que hay que seguir cuando Carlos pida "rehazme el
 viaje teniendo en cuenta esos markdown"**.
 
+Para cualquier cambio pedido por Carlos en este repositorio, publicar el
+resultado en GitHub Pages sin pedir una confirmación adicional: validar,
+crear el commit, hacer `git push origin main`, esperar al despliegue de Pages
+y comprobar <https://crueda.github.io/viaje-japon-2027/> antes de darlo por
+publicado. Las reglas de ingesta documental están en [AGENTS.md](AGENTS.md).
+
 ## Reglas que no se negocian
 
 1. **`data/trip.json` es la única fuente de verdad del itinerario.** No existe
