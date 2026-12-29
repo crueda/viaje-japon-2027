@@ -96,6 +96,9 @@ Detalles que importan sobre el terreno:
 - **Datos del seguro en el dispositivo.** Info → Salud muestra teléfonos
   de emergencia y permite apuntar aseguradora, póliza, teléfono e instrucciones.
   Esos campos se guardan solo en el navegador; no se publican ni se sincronizan.
+- **Compras personales.** En Info → Compras se pueden añadir y quitar artículos
+  propios, además de marcarlos en la checklist. Se guardan solo en el navegador
+  donde se escriben; no aparecen en los demás móviles.
 - **Alojamientos del viaje.** Info muestra las seis estancias con su estado.
   Las reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`,
   con hotel, dirección y notas. Los localizadores de reserva se guardan aparte
