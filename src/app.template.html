@@ -270,12 +270,13 @@ table.ref tr:last-child td { border-bottom: 0; }
 table.ref td:last-child { text-align: right; font-weight: 700; }
 
 /* ─────────────────────────────── Info ─────────────────────────────── */
-.info-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 14px;
+.info-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 3px; margin-bottom: 14px;
   background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; }
-.info-tabs button { flex: 1; min-width: 0; padding: 9px 5px; border-radius: 9px;
+.info-tabs button { min-width: 0; padding: 9px 5px; border-radius: 9px;
   font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .info-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .info-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 520px) { .info-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .info-heading { font-size: 19px; margin: 0 0 12px; }
 details.acc { background: var(--card); border: 1px solid var(--line);
   border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
@@ -932,6 +933,7 @@ const APP_VERSION = '@@APP_VERSION@@';
   let medicalState = store.get(K.medical, {});
   const INFO_VIEWS = [
     { id: 'general', label: 'Viaje' },
+    { id: 'lodging', label: 'Alojamientos' },
     { id: 'shopping', label: 'Compras' },
     { id: 'medical', label: 'Salud' },
   ];
@@ -998,9 +1000,10 @@ const APP_VERSION = '@@APP_VERSION@@';
       const booked = booking.booked === true;
       bookedHotels += '<div class="kv"><div class="k">🏨 ' + esc(stay.city) +
         ' <span class="chip">' + esc(stay.nights) + '</span>' +
+        (stay.count ? ' <span class="chip">' + stay.count + ' ' + plural(stay.count, 'noche', 'noches') + '</span>' : '') +
         ' <span class="chip"' + (booked ? ' style="color:var(--ok)"' : '') + '>' +
         (booked ? 'reservado' : 'pendiente') + '</span></div>';
-      if (booking.name || booking.address || booking.phone || booking.note || booking.url) {
+      if (booked && (booking.name || booking.address || booking.phone || booking.note || booking.url)) {
         bookedHotels += '<div class="v">' + (booking.name ? '<b>' + esc(booking.name) + '</b><br>' : '') +
           (booking.address ? esc(booking.address) + '<br>' : '') +
           (booking.phone ? '☎ ' + esc(booking.phone) + '<br>' : '') +
@@ -1009,12 +1012,13 @@ const APP_VERSION = '@@APP_VERSION@@';
           bookedHotels += '<a href="' + esc(booking.url) + '" target="_blank" rel="noopener noreferrer">Ver alojamiento</a>';
         }
         bookedHotels += '</div>';
+      } else if (booked) {
+        bookedHotels += '<div class="v">Reserva confirmada. Datos del alojamiento por añadir.</div>';
       } else {
-        bookedHotels += '<div class="v">Alojamiento por confirmar.</div>';
+        bookedHotels += '<div class="v">Alojamiento por confirmar.' + (stay.zone ? ' Zona sugerida: ' + esc(stay.zone) + '.' : '') + '</div>';
       }
       bookedHotels += '</div>';
     }
-    h += acc('🏨', 'Alojamientos del viaje', bookedHotels);
 
     // ── Preparativos
     const done = PREP.filter(x => prepState[x.id]).length;
@@ -1077,7 +1081,6 @@ const APP_VERSION = '@@APP_VERSION@@';
         (n.note ? rich(n.note) : '') + '</div></div>';
     }
     if (lo.tips && lo.tips.length) loh += '<div class="sep"></div><ul class="plain">' + lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
-    h += acc('🛏️', 'Zonas y precios orientativos', loh);
 
     // ── Transporte
     const tr = TRIP.transport || {};
@@ -1188,6 +1191,9 @@ const APP_VERSION = '@@APP_VERSION@@';
         '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
       '</div>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-lodging" aria-labelledby="info-tab-lodging" tabindex="0">' +
+        '<h2 class="info-heading">🏨 Alojamientos</h2><div class="card">' + bookedHotels + '</div>' +
+        acc('🛏️', 'Zonas y precios orientativos', loh) + '</section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
         '<h2 class="info-heading">🛍️ Compras</h2><div class="card">' + buys + '</div></section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-medical" aria-labelledby="info-tab-medical" tabindex="0">' +

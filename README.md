@@ -72,8 +72,9 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 Cuatro pestañas principales: **Días** (los 23, uno a uno, con el día actual
 destacado), **Ruta** (la línea del viaje con la ficha de cada ciudad),
 **Cambio** (EUR ↔ JPY ↔ KRW) e **Info**. La cuenta atrás aparece en la cabecera.
-Dentro de Info hay tres apartados:
-**Viaje** (alojamientos, preparativos, vuelos, transporte y otros datos),
+Dentro de Info hay cuatro apartados:
+**Viaje** (preparativos, vuelos, transporte y otros datos),
+**Alojamientos** (las seis estancias y el estado de cada reserva),
 **Compras** (checklist) y **Salud** (urgencias, asistencia y datos del seguro).
 
 Detalles que importan sobre el terreno:
@@ -99,7 +100,7 @@ Detalles que importan sobre el terreno:
 - **Compras personales.** En Info → Compras se pueden añadir y quitar artículos
   propios, además de marcarlos en la checklist. Se guardan solo en el navegador
   donde se escriben; no aparecen en los demás móviles.
-- **Alojamientos del viaje.** Info muestra las seis estancias con su estado.
+- **Alojamientos del viaje.** Info → Alojamientos muestra las seis estancias con su estado.
   Las reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`,
   con hotel, dirección y notas. Los localizadores de reserva se guardan aparte
   de la web pública.
