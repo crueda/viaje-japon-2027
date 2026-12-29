@@ -5,7 +5,7 @@
     "start": "2027-08-04",
     "end": "2027-08-26",
     "datesConfirmed": true,
-    "datesNote": "Fechas decididas: del 4 al 26 de agosto de 2027. Vuelos y alojamientos pendientes de reserva.",
+    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados; vuelos internos y alojamientos pendientes.",
     "travelers": [
       {
         "name": "Carlos",
@@ -19,11 +19,11 @@
       },
       {
         "name": "Sara",
-        "role": "hija · 18 años en 2027",
+        "role": "hija",
         "emoji": "👩‍🎓"
       }
     ],
-    "travelersNote": "Viajan Carlos, Angelica y Sara. Confirmad la edad de Sara al comprar entradas y vuelos: puede contar como adulta según la tarifa.",
+    "travelersNote": "Viajan tres personas. Comprobad las condiciones de edad de cada tarifa antes de comprar entradas.",
     "revisions": [
       {
         "date": "2026-08-31",
@@ -44,6 +44,11 @@
         "date": "2026-12-23",
         "summary": "Preparativos por fecha y prioridad",
         "detail": "Se retiran Shibuya Sky, teamLab y Universal Studios del itinerario y de los preparativos por decisión de Carlos. Los días de Tokio y Osaka pasan a planes sin reserva fija. Los preparativos se ordenan por fecha objetivo y prioridad."
+      },
+      {
+        "date": "2026-12-29",
+        "summary": "Vuelos internacionales reservados",
+        "detail": "Confirmados los trayectos Madrid → Tokio del 4 de agosto y Seúl → Madrid del 26. Se aligera la jornada de llegada a Japón. Los vuelos internos y los alojamientos siguen pendientes."
       }
     ]
   },
@@ -60,33 +65,27 @@
         "fly"
       ],
       "sleep": "En el avión",
-      "sleepDetail": "Vuelo nocturno de unas 14 h. Se sale de Madrid al mediodía y se llega a Tokio la mañana siguiente.",
+      "sleepDetail": "Vuelo internacional reservado. Se llega a Tokio al día siguiente.",
       "activities": [
         {
           "text": "Salir de casa con tiempo de sobra: es un vuelo intercontinental y el mostrador cierra pronto",
           "highlight": true
         },
         {
-          "text": "Barajas T4S · facturar y control de seguridad unas 3 h antes"
+          "text": "Salir con tiempo suficiente para facturación y controles"
         },
         {
           "text": "Antes de embarcar: QR de Visit Japan Web generado y guardado como captura de pantalla",
           "highlight": true
         },
         {
-          "text": "Vuelo directo Madrid → Tokio Narita (~14 h)"
+          "text": "Vuelo Madrid → Tokio reservado"
         },
         {
           "text": "Estrategia contra el jet lag: poner los relojes en hora de Tokio al despegar y dormir según esa hora. Japón va 7 h por delante en verano"
         }
       ],
-      "places": [
-        {
-          "name": "Madrid-Barajas T4S",
-          "desc": "Salidas internacionales de larga distancia",
-          "q": "Aeropuerto Adolfo Suárez Madrid Barajas Terminal 4S"
-        }
-      ],
+      "places": [],
       "note": "Día de tránsito puro. Lo importante ya está hecho en casa: pasaportes, Visit Japan Web, eSIM instalada sin activar y seguro contratado.",
       "tip": "En la mochila de mano: cargador y adaptador (Japón usa enchufe tipo A, 100 V), muda, medicación y una botella vacía para rellenar. Y abrid esta app antes de salir para que quede en caché.",
       "indoor": "Todo el día"
@@ -95,7 +94,7 @@
       "id": 2,
       "date": "2027-08-05",
       "emoji": "🗼",
-      "title": "Llegada a Tokio · Shinjuku",
+      "title": "Llegada a Tokio · descanso",
       "location": "Tokio",
       "country": "jp",
       "city": "tokio",
@@ -106,7 +105,7 @@
       "sleepDetail": "6 noches en Tokio (5–10 ago). Zona recomendada: Shinjuku o Shinagawa (ver pestaña Info).",
       "activities": [
         {
-          "text": "Llegada a Narita por la mañana · inmigración con el QR de Visit Japan Web",
+          "text": "Llegada a Tokio · inmigración con el QR de Visit Japan Web",
           "highlight": true
         },
         {
@@ -114,18 +113,10 @@
           "highlight": true
         },
         {
-          "text": "Narita → Tokio: Narita Express (~1 h) o Keisei Skyliner · dejar maletas en el hotel"
+          "text": "Traslado al hotel y dejar las maletas"
         },
         {
-          "text": "Primer contacto suave, sin ambición: Shinjuku a pie"
-        },
-        {
-          "text": "Mirador gratuito del Edificio del Gobierno Metropolitano, 202 m y entrada libre",
-          "highlight": true
-        },
-        {
-          "text": "Anochecer en Kabukicho y Omoide Yokocho · primer ramen del viaje 🍜",
-          "highlight": true
+          "text": "Si aún tenéis energía, paseo corto y cena cerca del hotel"
         },
         {
           "text": "A la cama pronto y sin siestas largas: es la mejor forma de romper el jet lag"
@@ -165,7 +156,7 @@
           "q": "Omoide Yokocho Shinjuku"
         }
       ],
-      "note": "No queráis conquistar Tokio hoy. Vais a llevar 20 h de viaje encima y 7 h de desfase. Un paseo, una cena y a dormir: mañana empieza de verdad.",
+      "note": "Dejad el día de llegada libre de visitas fijas. El traslado y el descanso tienen prioridad; Shinjuku y el mirador quedan como opciones si aún tenéis energía.",
       "tip": "Suica en el móvil es la mejor decisión del viaje: paga metro, tren, autobús, taquillas y konbini con un toque. En iPhone se añade desde Wallet sin necesidad de tarjeta física.",
       "indoor": "Mirador del Gobierno Metropolitano · grandes almacenes de Shinjuku"
     },
@@ -1806,7 +1797,7 @@
       "date": "2027-08-26",
       "emoji": "🏠",
       "title": "Seúl → Madrid",
-      "location": "Incheon → Madrid",
+      "location": "Seúl → Madrid",
       "country": "kr",
       "city": "vuelo",
       "type": [
@@ -1816,11 +1807,11 @@
       "sleepDetail": "",
       "activities": [
         {
-          "text": "Salir del hotel con 3 h 30 de margen sobre la hora del vuelo: Incheon está a 1 h del centro",
+          "text": "Salir del hotel con margen para el traslado y los controles",
           "highlight": true
         },
         {
-          "text": "AREX express desde la estación de Seúl (43 min) o autobús limusina desde el hotel, que es más cómodo con maletas"
+          "text": "Elegid el traslado según el equipaje y la ubicación del hotel"
         },
         {
           "text": "En el aeropuerto: devolución de impuestos (tax refund) antes de facturar · llevad los tickets a mano",
@@ -1830,7 +1821,7 @@
           "text": "Gastar los wones sueltos en el konbini del aeropuerto: los billetes se cambian, las monedas no"
         },
         {
-          "text": "Vuelo directo Seúl Incheon → Madrid, unas 13 h · se llega el mismo día por la tarde ✈️",
+          "text": "Vuelo Seúl → Madrid reservado · llegada el mismo día ✈️",
           "highlight": true
         },
         {
@@ -1838,20 +1829,9 @@
           "highlight": true
         }
       ],
-      "places": [
-        {
-          "name": "Aeropuerto de Incheon T1/T2",
-          "desc": "⚠️ comprobad la terminal en el billete: están lejos entre sí",
-          "q": "Incheon International Airport Terminal 1"
-        },
-        {
-          "name": "Estación de Seúl · AREX",
-          "desc": "Tren express al aeropuerto, 43 min",
-          "q": "Seoul Station AREX"
-        }
-      ],
-      "note": "El vuelo a Madrid es de unas 13 h y sale hacia el mediodía, así que se llega a Madrid la misma tarde. Con la diferencia horaria (Corea va 7 h por delante en verano), el día se hace larguísimo pero se duerme en casa.",
-      "tip": "Incheon tiene dos terminales muy separadas y una lanzadera entre ellas de 15–20 min: comprobad la vuestra en el billete antes de bajar del AREX. Y si os sobra tiempo, en el T2 hay un centro cultural coreano gratis con talleres de artesanía.",
+      "places": [],
+      "note": "Día de viaje. Dejad libre la agenda y comprobad cualquier cambio comunicado por la aerolínea antes de salir.",
+      "tip": "Preparad el equipaje y las compras con antelación para salir del hotel sin prisas.",
       "indoor": "Todo el día"
     }
   ],
@@ -2148,17 +2128,16 @@
     }
   },
   "flights": {
-    "note": "Nada reservado todavía. Consultad horarios, disponibilidad y precios reales para los vuelos del 4, 19, 21 y 26 de agosto de 2027 antes de cerrar alojamientos y traslados.",
+    "note": "Vuelos Madrid → Tokio y Seúl → Madrid reservados. Los vuelos Osaka → Okinawa y Okinawa → Seúl siguen pendientes.",
     "legs": [
       {
         "leg": "Madrid → Tokio",
-        "route": "MAD → NRT",
+        "route": "Madrid → Tokio",
         "date": "Mié 4 ago",
-        "detail": "Iberia opera el directo Madrid–Tokio Narita, unas 14 h, con salida al mediodía y llegada la mañana siguiente.",
-        "options": "Alternativas con escala y a menudo más baratas: Turkish (Estambul), Qatar (Doha), Emirates (Dubái), Lufthansa (Múnich/Fráncfort), KLM (Ámsterdam).",
+        "detail": "Reservado. Llegada a Tokio el 5 de agosto.",
         "verify": true,
-        "verifyNote": "Comparad el vuelo directo de Iberia con opciones con escala. Horario, precio y disponibilidad para el 4 de agosto de 2027 pendientes de verificar.",
-        "booked": false
+        "verifyNote": "Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
+        "booked": true
       },
       {
         "leg": "Osaka → Okinawa",
@@ -2183,20 +2162,19 @@
       },
       {
         "leg": "Seúl → Madrid",
-        "route": "ICN → MAD",
+        "route": "Seúl → Madrid",
         "date": "Jue 26 ago",
-        "detail": "Korean Air opera el directo Incheon–Madrid, unas 13 h, con salida hacia el mediodía y llegada a Madrid la misma tarde.",
-        "options": "Alternativas con escala: Turkish, Qatar, Air France (París), Finnair (Helsinki), Lufthansa.",
+        "detail": "Reservado. Llegada a Madrid el mismo día.",
         "verify": true,
-        "verifyNote": "Comprobad el vuelo de regreso del 26 de agosto y la terminal de Incheon antes de reservar.",
-        "booked": false
+        "verifyNote": "Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
+        "booked": true
       }
     ],
     "tips": [
-      "<b>Billete multidestino</b> — Preguntad a una agencia o buscad en modo multidestino: MAD→Tokio y Seúl→MAD en el mismo billete suele salir más barato que dos billetes de ida y vuelta partidos, y protege ante retrasos.",
+      "<b>Vuelos internacionales</b> — Ya están reservados los trayectos de ida y vuelta. Comprobad con la aerolínea cualquier cambio antes de salir.",
       "<b>Los internos, aparte</b> — Los vuelos Osaka→Okinawa y Okinawa→Seúl conviene comprarlos por separado, en cuanto se confirmen las fechas. No los metáis en el billete internacional o perderéis flexibilidad.",
-      "<b>Cuándo comprar</b> — Agosto es temporada alta en Japón. Consultad precios y disponibilidad cuanto antes, especialmente para los tramos entre Okinawa y Seúl.",
-      "<b>Equipaje</b> — Cuidado con el salto entre el vuelo internacional (23 kg suele ir incluido) y los internos japoneses low cost (nada incluido). Y recordad que la vuelta sale de Seúl: lo que compréis en Japón viaja hasta la vuelta desde Seúl."
+      "<b>Vuelos internos</b> — Agosto es temporada alta en Japón. Consultad precios y disponibilidad cuanto antes, especialmente para el tramo entre Okinawa y Seúl.",
+      "<b>Equipaje</b> — Confirmad qué incluye cada vuelo internacional antes de comprar los internos: las compañías de bajo coste pueden cobrar por facturar. Y recordad que la vuelta sale de Seúl: lo que compréis en Japón viaja hasta allí."
     ]
   },
   "lodging": {
@@ -2476,14 +2454,14 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Agosto y el periodo de Obon pueden encarecer vuelos y alojamientos: sustituid esta horquilla por cotizaciones reales antes de reservar.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales ya están reservados; esta horquilla no muestra el importe pagado. Ajustadla al reservar los vuelos internos y los alojamientos.",
     "items": [
       {
         "concept": "Vuelos",
         "detail": "Vuelos para tres: Madrid→Tokio, Osaka→Okinawa, Okinawa→Seúl y Seúl→Madrid",
         "min": 3600,
         "max": 5100,
-        "note": "El tramo internacional es el 70 %. Con escala en vez de directo se puede bajar bastante."
+        "note": "Estimación general; no representa el importe de los vuelos internacionales ya reservados."
       },
       {
         "concept": "Alojamiento",
@@ -2523,7 +2501,7 @@
     ],
     "totalMin": 10850,
     "totalMax": 16700,
-    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Falta cotizar vuelos y hoteles para agosto de 2027; el precio real puede quedar fuera de esta estimación.",
+    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados, pero su importe no se publica aquí. Faltan los vuelos internos y los alojamientos; el gasto real puede quedar fuera de esta estimación.",
     "verify": true
   },
   "culture": [
@@ -2794,12 +2772,12 @@
       "priority": "urgente"
     },
     {
-      "id": "vuelos-int",
-      "text": "Comprar los vuelos Madrid → Tokio y Seúl → Madrid",
+      "id": "revisar-vuelos-int",
+      "text": "Comprobar el estado y el equipaje de los vuelos internacionales",
       "when": "cuanto antes",
-      "why": "Comprobad precios y disponibilidad para salir el 4 de agosto y volver el 26.",
+      "why": "La reserva está confirmada; comprobad que se han emitido los billetes y qué equipaje incluye cada trayecto.",
       "due": "2026-12-31",
-      "priority": "urgente"
+      "priority": "alta"
     },
     {
       "id": "ryokan",
@@ -2862,7 +2840,7 @@
       "id": "vjw",
       "text": "Rellenar Visit Japan Web y guardar los 3 QR",
       "when": "una semana antes",
-      "why": "Ahorra mucha cola en Narita.",
+      "why": "Ahorra tiempo al llegar a Japón.",
       "due": "2027-07-28",
       "priority": "alta"
     },

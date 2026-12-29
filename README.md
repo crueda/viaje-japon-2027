@@ -7,7 +7,7 @@ de terceros.
 **La app:** <https://crueda.github.io/viaje-japon-2027/>
 
 Carlos, Angelica y Sara · 23 días · del 4 al 26 de agosto de 2027
-(vuelos y alojamientos pendientes de reserva).
+(vuelos internacionales reservados; vuelos internos y alojamientos pendientes).
 
 Ruta actual: Tokio (Nikko seguro; Kamakura y Enoshima opcionales) → Hakone →
 Kioto (Nara; Himeji opcional) → Osaka → Okinawa → Seúl. Hiroshima y Miyajima
@@ -111,7 +111,7 @@ app consulta sin usar caché para detectar actualizaciones.
 
 ## Pendiente de Carlos
 
-- Reservar vuelos y alojamiento para el 4–26 de agosto de 2027.
+- Reservar los vuelos internos y los alojamientos; los vuelos internacionales ya están reservados.
 - Volcar en Drive los Markdown por ciudad para la primera re-planificación.
 - Decidir sobre las sugerencias abiertas (Kamakura/Enoshima, Himeji, tercera
   noche en Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.
