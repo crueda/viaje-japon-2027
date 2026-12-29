@@ -3027,8 +3027,12 @@
     {
       "id": "hanko-ueno",
       "text": "Hanko personalizado de recuerdo",
-      "note": "Id un día laborable al principio de la estancia. Confirmad horario y plazo si queréis grabar vuestro nombre.",
+      "note": "Si vais el tercer día en Tokio (7 u 8 de agosto), probad Mister Minit Ueno Marui: abre el fin de semana. Confirmad si pueden grabar vuestro nombre y cuándo estaría listo. Las otras tiendas cierran sábado y domingo.",
       "shops": [
+        {
+          "name": "Mister Minit Ueno Marui · sáb/dom",
+          "url": "https://www.minit.co.jp/shopsearch/detail/525/"
+        },
         {
           "name": "Hanko Shop 21 Ueno · 3 min",
           "url": "https://hanko21.co.jp/shop/tokyo/taitoku/ueno/"
