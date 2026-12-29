@@ -318,6 +318,9 @@ ul.plain li { margin: 5px 0; }
 .shopping-custom-row .check { flex: 1; min-width: 0; border: 0; }
 .shopping-custom-row .check span { min-width: 0; overflow-wrap: anywhere; }
 .shopping-custom-row button { flex: none; min-height: 44px; padding: 0 4px; color: var(--ink-3); font-size: 12px; }
+.shopping-place-row { border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+.shopping-place-row .check { border: 0; padding-bottom: 4px; }
+.shopping-shops { margin-left: 31px; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
 .medical-field { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .medical-field input, .medical-field textarea {
   display: block; width: 100%; margin-top: 5px; padding: 10px 11px;
@@ -1046,11 +1049,17 @@ const APP_VERSION = '@@APP_VERSION@@';
     for (const x of shopping) {
       const on = !!shoppingState[x.id];
       const custom = x.id.startsWith('custom-');
+      const shops = !custom && Array.isArray(x.shops)
+        ? x.shops.filter(shop => shop && typeof shop.url === 'string' && /^https?:\/\//i.test(shop.url)) : [];
       if (custom) buys += '<div class="shopping-custom-row">';
+      if (shops.length) buys += '<div class="shopping-place-row">';
       buys += '<label class="check' + (on ? ' done' : '') + '">' +
         '<input type="checkbox" data-shopping="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
         '<span><span class="t">' + esc(x.text) + '</span>' +
         (x.where ? '<span class="w">🛍️ Buscar en ' + esc(x.where) + '</span>' : '') + '</span></label>';
+      if (shops.length) buys += '<div class="shopping-shops">Opciones cerca de Ueno: ' + shops.map(shop =>
+        '<a href="' + esc(shop.url) + '" target="_blank" rel="noopener noreferrer">' + esc(shop.name) + '</a>').join(' · ') +
+        (x.note ? '<br>' + esc(x.note) : '') + '</div></div>';
       if (custom) buys += '<button type="button" data-shopping-remove="' + esc(x.id) + '" aria-label="Quitar ' + esc(x.text) + '">Quitar</button></div>';
     }
     // ── Vuelos

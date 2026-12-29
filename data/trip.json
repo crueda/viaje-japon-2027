@@ -3023,6 +3023,25 @@
     {
       "id": "recambios-sarasa-03",
       "text": "Recambios para bolis Sarasa de 0,3 mm"
+    },
+    {
+      "id": "hanko-ueno",
+      "text": "Hanko personalizado de recuerdo",
+      "note": "Id un día laborable al principio de la estancia. Confirmad horario y plazo si queréis grabar vuestro nombre.",
+      "shops": [
+        {
+          "name": "Hanko Shop 21 Ueno · 3 min",
+          "url": "https://hanko21.co.jp/shop/tokyo/taitoku/ueno/"
+        },
+        {
+          "name": "Fukushima Inbo · 8 min",
+          "url": "https://tokyohanko.jp/fks.html"
+        },
+        {
+          "name": "Hanko Hiroba Ueno · zona Okachimachi",
+          "url": "https://ueno.hankohiroba.com/store/"
+        }
+      ]
     }
   ]
 }
