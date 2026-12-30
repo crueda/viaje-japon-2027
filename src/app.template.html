@@ -969,6 +969,8 @@ const APP_VERSION = '@@APP_VERSION@@';
     const fl = TRIP.flights || {};
     let h = '<div class="card flat"><div class="eyebrow">Vuelos del viaje</div>' +
       '<div class="small">' + esc(fl.note || '') + '</div>' +
+      (fl.bookedTotalEur != null ? '<div class="small" style="margin-top:8px"><b>Billetes internacionales:</b> ' +
+        nf(fl.bookedTotalEur) + ' € en total para ' + esc(fl.passengerCount) + ' pasajeros.</div>' : '') +
       '<div class="tiny" style="margin-top:8px">Esta app no recibe el estado en tiempo real. El enlace de seguimiento abre una búsqueda externa.</div></div>';
     for (const leg of fl.legs || []) {
       h += '<div class="card"><div class="row wrap"><h2 style="flex:1;min-width:180px;font-size:17px">✈️ ' + esc(leg.leg) + '</h2>' +
@@ -978,7 +980,7 @@ const APP_VERSION = '@@APP_VERSION@@';
       if (leg.departureTime && leg.arrivalTime) {
         h += '<div class="flight-times"><div><b>' + esc(leg.departureTime) + '</b><span>' + esc(leg.departureAirport || '') + '</span></div>' +
           '<div class="flight-arrow" aria-hidden="true">→</div><div><b>' + esc(leg.arrivalTime) + '</b><span>' +
-          esc(leg.arrivalAirport || '') + (leg.arrivalDate ? ' · ' + esc(leg.arrivalDate) : '') + '</span></div></div>';
+          esc(leg.arrivalAirport || '') + (leg.arrivalDate ? ' · ' + esc(fmtLong(leg.arrivalDate)) : '') + '</span></div></div>';
       }
       if (leg.duration || leg.stops != null) {
         h += '<div class="small muted" style="margin-top:9px">' +

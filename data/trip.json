@@ -52,8 +52,8 @@
       },
       {
         "date": "2026-12-30",
-        "summary": "Sección de vuelos",
-        "detail": "Nueva pestaña para consultar el estado de reserva de los cuatro trayectos y orientar la comprobación de retrasos. Se prioriza Itami para el vuelo a Okinawa; los dos vuelos internos siguen pendientes de compra."
+        "summary": "Sección de vuelos y datos de reserva",
+        "detail": "Nueva pestaña con los horarios, aeropuertos, duración, escalas e importe total de los dos trayectos internacionales reservados, según el resumen facilitado por Carlos. Se prioriza Itami para Okinawa; los dos vuelos internos siguen pendientes."
       }
     ]
   },
@@ -2133,15 +2133,24 @@
     }
   },
   "flights": {
-    "note": "Los trayectos Madrid → Tokio y Seúl → Madrid están reservados. Los vuelos Itami → Okinawa y Okinawa → Seúl siguen pendientes. Los retrasos se consultan cerca de la salida con el número de cada tramo.",
+    "note": "Los trayectos internacionales están reservados para tres personas. Horas locales según el resumen de reserva; faltan aerolínea, números de vuelo y detalles de las escalas. Los vuelos Itami → Okinawa y Okinawa → Seúl siguen pendientes.",
+    "bookedTotalEur": 3478,
+    "passengerCount": 3,
     "legs": [
       {
         "leg": "Madrid → Tokio",
-        "route": "Madrid → Tokio",
+        "route": "MAD → HND",
         "date": "Mié 4 ago",
-        "detail": "Reservado. Llegada a Tokio el 5 de agosto.",
+        "departureAirport": "Madrid-Barajas (MAD)",
+        "departureTime": "12:55",
+        "arrivalAirport": "Tokio-Haneda (HND)",
+        "arrivalDate": "2027-08-05",
+        "arrivalTime": "14:30",
+        "duration": "18 h 35 min",
+        "stops": 1,
+        "detail": "El resumen no detalla el aeropuerto ni el horario de la escala.",
         "verify": true,
-        "verifyNote": "Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
+        "verifyNote": "Horario según la reserva. Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
         "booked": true
       },
       {
@@ -2167,15 +2176,23 @@
       },
       {
         "leg": "Seúl → Madrid",
-        "route": "Seúl → Madrid",
+        "route": "ICN → MAD",
         "date": "Jue 26 ago",
-        "detail": "Reservado. Llegada a Madrid el mismo día.",
+        "departureAirport": "Seúl-Incheon (ICN)",
+        "departureTime": "10:50",
+        "arrivalAirport": "Madrid-Barajas (MAD)",
+        "arrivalDate": "2027-08-26",
+        "arrivalTime": "21:00",
+        "duration": "17 h 10 min",
+        "stops": 1,
+        "detail": "El resumen no detalla el aeropuerto ni el horario de la escala.",
         "verify": true,
-        "verifyNote": "Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
+        "verifyNote": "Horario según la reserva. Comprobad posibles cambios comunicados por la aerolínea antes de viajar.",
         "booked": true
       }
     ],
     "tips": [
+      "<b>Seguimiento</b> — Cuando tengáis los números de cada tramo, buscadlos en la web de la aerolínea o en el enlace externo. Ahí aparecerán retrasos y puerta cerca de la salida.",
       "<b>Vuelos internacionales</b> — Ya están reservados los trayectos de ida y vuelta. Comprobad con la aerolínea cualquier cambio antes de salir.",
       "<b>Los internos, aparte</b> — Los vuelos Itami→Okinawa y Okinawa→Seúl siguen pendientes. Comparad los horarios y el equipaje antes de reservar.",
       "<b>Vuelos internos</b> — Agosto es temporada alta en Japón. Consultad precios y disponibilidad cuanto antes, especialmente para el tramo entre Okinawa y Seúl.",
@@ -2459,7 +2476,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales ya están reservados; esta horquilla no muestra el importe pagado. Ajustadla al reservar los vuelos internos y los alojamientos.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. El importe pagado por los vuelos internacionales figura en Vuelos; esta horquilla aún es orientativa. Ajustadla al reservar los vuelos internos y los alojamientos.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2506,7 +2523,7 @@
     ],
     "totalMin": 10850,
     "totalMax": 16700,
-    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados, pero su importe no se publica aquí. Faltan los vuelos internos y los alojamientos; el gasto real puede quedar fuera de esta estimación.",
+    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados (importe real en Vuelos). Faltan los vuelos internos y los alojamientos; el gasto real puede quedar fuera de esta estimación.",
     "verify": true
   },
   "culture": [
