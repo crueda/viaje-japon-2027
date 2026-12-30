@@ -112,9 +112,12 @@ Detalles que importan sobre el terreno:
   `carRentals.items[].totalEur` y otros gastos desde `expenses.items`.
   Un importe reservado no se presenta como pagado si no consta.
 - **Coches por reservar.** Info → Coches muestra el día de Nikko desde Ueno y
-  una jornada desde Naha, con el estado, las oficinas candidatas, mapas y la
+  el de Ogimi desde Naha el 20 de agosto, con el estado, las oficinas candidatas, mapas y la
   ruta en coche. La sucursal de Ueno aún debe identificarse; en Naha se propone
   ORIX Loisir Hotel Counter, cuya ficha oficial hay que comprobar para 2027.
+- **Okinawa, 18–21 de agosto.** Llegada y Naha el 18, barco a Tokashiki y playa
+  Aharen el 19, Ogimi en coche el 20 y vuelo a Seúl el 21. El barco, los vuelos
+  internos y las visitas que requieren reserva siguen pendientes de confirmar.
 
 ## Publicación
 

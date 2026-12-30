@@ -69,6 +69,11 @@
         "date": "2026-12-30",
         "summary": "Alquileres de coche pendientes",
         "detail": "Se prevé un coche de un día desde Ueno para Nikko el 9 de agosto y otro desde Naha para recorrer Okinawa el 20. Info incorpora sus oficinas, estado y enlaces públicos; ninguno está reservado."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Tres noches en Okinawa: Naha, Tokashiki y Ogimi",
+        "detail": "Se adelanta la llegada a Naha al 18 de agosto. El 19 queda para la playa Aharen en Tokashiki sin coche y el 20 para Ogimi con alquiler de un día desde Naha. Barco, vuelo, visitas y restaurante siguen pendientes de confirmar."
       }
     ]
   },
@@ -1083,7 +1088,7 @@
         "train"
       ],
       "sleep": "Osaka",
-      "sleepDetail": "2 noches en Osaka (17–18 ago). Zona recomendada: Namba o Umeda.",
+      "sleepDetail": "Noche en Osaka antes del vuelo a Naha del 18. Las reservas de Kansai aún deben cotejarse con este calendario.",
       "activities": [
         {
           "text": "Tren de Kioto a Osaka y maletas al hotel. Es un traslado corto; comprobad la mejor estación según el alojamiento.",
@@ -1146,249 +1151,223 @@
     {
       "id": 15,
       "date": "2027-08-18",
-      "emoji": "🐙",
-      "title": "Osaka · bahía, Shinsekai y compras",
-      "location": "Osaka",
-      "country": "jp",
-      "city": "osaka",
-      "type": [],
-      "sleep": "Osaka",
-      "sleepDetail": "Misma base en Osaka.",
-      "activities": [
-        {
-          "text": "Mañana tranquila en la bahía de Osaka y paseo junto al puerto",
-          "highlight": true
-        },
-        {
-          "text": "Acuario Kaiyukan si os apetece; comprobad horario y precio antes de ir"
-        },
-        {
-          "text": "Comida y pausa a cubierto en Tempozan Marketplace"
-        },
-        {
-          "text": "Tarde en Shinsekai, el barrio retro de la torre Tsutenkaku",
-          "highlight": true
-        },
-        {
-          "text": "Últimas compras japonesas por Den Den Town o en Donki, con la checklist a mano"
-        },
-        {
-          "text": "Cena de kushikatsu o ramen por Namba"
-        }
-      ],
-      "places": [
-        {
-          "name": "Bahía de Osaka",
-          "desc": "Paseo junto al puerto",
-          "q": "Osaka Bay Tempozan"
-        },
-        {
-          "name": "Acuario Kaiyukan",
-          "desc": "Opción a cubierto en la bahía",
-          "q": "Osaka Aquarium Kaiyukan"
-        },
-        {
-          "name": "Tempozan Marketplace",
-          "desc": "Comida y descanso junto al acuario",
-          "q": "Tempozan Marketplace Osaka"
-        },
-        {
-          "name": "Shinsekai y Tsutenkaku",
-          "desc": "Barrio retro de Osaka",
-          "q": "Shinsekai Osaka"
-        },
-        {
-          "name": "Den Den Town",
-          "desc": "Electrónica y anime",
-          "q": "Nipponbashi Den Den Town Osaka"
-        },
-        {
-          "name": "Don Quijote Dotonbori",
-          "desc": "Compras de la checklist",
-          "q": "Don Quijote Dotonbori"
-        }
-      ],
-      "food": [
-        {
-          "name": "Kushikatsu Daruma Shinsekai",
-          "desc": "Brochetas fritas del barrio",
-          "q": "Kushikatsu Daruma Shinsekai"
-        },
-        {
-          "name": "Ichiran Dotonbori",
-          "desc": "Ramen al volver a Namba",
-          "q": "Ichiran Dotonbori"
-        }
-      ],
-      "note": "Un día flexible en Osaka, sin entradas que tengáis que comprar por adelantado. Si hace demasiado calor, alargad la pausa a cubierto.",
-      "tip": "El acuario es opcional: consultad su horario y disponibilidad si os interesa, y si no, dedicad la tarde a Shinsekai y a las compras.",
-      "indoor": "Kaiyukan · Tempozan Marketplace · tiendas de Den Den Town",
-      "warn": "Agosto en Osaka es caluroso y húmedo. Dejad los paseos exteriores para la mañana y el atardecer."
-    },
-    {
-      "id": 16,
-      "date": "2027-08-19",
       "emoji": "🏝️",
-      "title": "Osaka → Okinawa · llegada a Naha",
-      "location": "Okinawa",
+      "title": "Kansai → Naha · historia de Ryūkyū",
+      "location": "Naha",
       "country": "jp",
       "city": "okinawa",
       "type": [
         "fly"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "2 noches en Okinawa (19–20 ago). Base prevista en Naha; el coche de un día se usaría el 20 para recorrer la isla.",
+      "sleepDetail": "Primera de tres noches en Naha (18–20 ago). El plan de la tarde depende de la hora del vuelo desde Kansai.",
       "activities": [
         {
-          "text": "Vuelo Itami (ITM) → Naha (OKA) pendiente de comprar; Kansai (KIX) es la alternativa. Elegid uno temprano para no perder el día",
+          "text": "Vuelo de Kansai a Naha pendiente de comprar: elegid una llegada que deje margen para el traslado y el hotel",
           "highlight": true
         },
         {
-          "text": "Traslado del aeropuerto al alojamiento en Naha; el coche de un día se recogería mañana en la ciudad",
+          "text": "Si llegáis antes de media tarde: Castillo de Shuri y paseo por la calle empedrada de Shuri Kinjo-cho"
+        },
+        {
+          "text": "Comprobar en la web oficial si el interior de Shuri requiere reserva para agosto de 2027"
+        },
+        {
+          "text": "Después, talleres y tiendas de cerámica en Tsuboya Yachimun Street y cena por Kokusai-dori",
           "highlight": true
         },
         {
-          "text": "Dejar las maletas y pasear por Naha sin preocuparse por aparcamiento ni devolución de coche"
-        },
-        {
-          "text": "Check-in y tarde tranquila en la playa de Naminoue o por la zona del puerto 🏖️",
-          "highlight": true
-        },
-        {
-          "text": "Atardecer junto al mar en Naha; el cabo Manzamo queda para el día de coche si hay tiempo",
-          "highlight": true
-        },
-        {
-          "text": "Cena okinawense: es cocina propia y distinta · goya champuru, rafute, taco rice y soba de Okinawa"
+          "text": "Si aterrizáis tarde, simplificad: check-in, Tsuboya o paseo por el centro y cena cerca del hotel"
         }
       ],
       "places": [
         {
           "name": "Aeropuerto de Naha",
-          "desc": "Llegada a la isla y traslado al alojamiento en la ciudad",
+          "desc": "Llegada a Okinawa y traslado al alojamiento en Naha",
           "q": "Naha Airport Okinawa"
         },
         {
-          "name": "Playa de Naminoue",
-          "desc": "Playa urbana para una tarde ligera de llegada",
-          "q": "Naminoue Beach Naha"
+          "name": "Castillo de Shuri",
+          "desc": "Historia del reino de Ryūkyū; comprobar acceso y reserva de interiores",
+          "q": "Shuri Castle Naha"
         },
         {
-          "name": "Santuario Naminoue",
-          "desc": "Sobre un acantilado junto a la playa",
-          "q": "Naminoue Shrine Naha"
+          "name": "Shuri Kinjo-cho Stone-Paved Road",
+          "desc": "Calle empedrada histórica junto a Shuri",
+          "q": "Shuri Kinjocho Stone Paved Road Naha"
         },
         {
-          "name": "Jardín Fukushuen",
-          "desc": "Jardín cercano a la zona del puerto",
-          "q": "Fukushuen Garden Naha"
+          "name": "Tsuboya Yachimun Street",
+          "desc": "Talleres y tiendas de cerámica tradicional",
+          "q": "Tsuboya Yachimun Street Naha"
         },
         {
-          "name": "Kokusai-dori (Naha)",
-          "desc": "La calle comercial principal de Naha",
+          "name": "Kokusai-dori",
+          "desc": "Paseo y cena si aún queda energía",
           "q": "Kokusai Dori Naha"
         }
       ],
       "food": [
         {
-          "name": "Yunangi (Naha)",
-          "desc": "Cocina tradicional de Okinawa · conviene reservar",
+          "name": "Yunangi",
+          "desc": "Cocina local en Naha; consultar horario y reserva",
           "q": "Yunangi Naha"
         }
       ],
-      "note": "Okinawa no es Japón continental: fue el reino independiente de Ryukyu, tiene su propia cocina, su música y su ritmo. Merecería 3 noches en lugar de 2 para el coste del vuelo, y esa es mi principal sugerencia de cambio en todo el viaje.",
-      "tip": "Para un día de coche desde Naha, mirad la oficina ORIX del Loisir Hotel en Nishi, cerca de la zona del alojamiento. Reservad con antelación, confirmad horario y silla o alzador si corresponde. Se conduce por la izquierda y hace falta confirmar el permiso internacional.",
-      "indoor": "Tiendas de Kokusai-dori · Museo de la Prefectura de Okinawa",
-      "warn": "Agosto es temporada de tifones en Okinawa. Es poco probable que os toque, pero si pasa se cancelan vuelos y ferris. Contratad seguro con cobertura de cancelación y no dejéis el vuelo a Seúl para el último minuto del día."
+      "note": "Tres noches en Naha. Shuri solo cabe si el vuelo llega con margen; no se ha comprado todavía el trayecto a Okinawa.",
+      "tip": "Verificad horario, estado de apertura y posibles reservas en la <a href=\"https://oki-park.jp/shurijo/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de Shuri</a>. La fecha de apertura de reservas para 2027 no está confirmada.",
+      "indoor": "Castillo de Shuri si está abierto · tiendas de Tsuboya",
+      "warn": "No compréis una visita con hora fija hasta tener el vuelo a Naha."
+    },
+    {
+      "id": 16,
+      "date": "2027-08-19",
+      "emoji": "🏖️",
+      "title": "Tokashiki · playa Aharen",
+      "location": "Tokashiki (desde Naha)",
+      "country": "jp",
+      "city": "okinawa",
+      "type": [
+        "ferry"
+      ],
+      "sleep": "Okinawa",
+      "sleepDetail": "Segunda noche en Naha. Excursión sin coche desde el puerto de Tomari.",
+      "activities": [
+        {
+          "text": "Ir temprano al puerto de Tomari y recoger los billetes del barco a Tokashiki",
+          "highlight": true
+        },
+        {
+          "text": "Barco rápido o ferry según horarios y plazas de agosto de 2027; aún no hay salida confirmada",
+          "highlight": true
+        },
+        {
+          "text": "Traslado a Aharen Beach para un día de arena blanca, baño y snorkel con calma",
+          "highlight": true
+        },
+        {
+          "text": "Si hacéis snorkel, contratad guía cuando convenga y respetad arrecifes y fauna"
+        },
+        {
+          "text": "Volver a Tomari en el barco reservado; confirmar el estado de navegación esa mañana",
+          "highlight": true
+        },
+        {
+          "text": "Si el mar cancela el barco, elegir una playa de la isla principal solo si las condiciones son seguras"
+        }
+      ],
+      "places": [
+        {
+          "name": "Puerto de Tomari",
+          "desc": "Salida de barcos hacia Tokashiki; acudir con margen",
+          "q": "Tomari Port Naha Okinawa"
+        },
+        {
+          "name": "Puerto de Tokashiki",
+          "desc": "Llegada a la isla y traslado local hacia Aharen",
+          "q": "Tokashiki Port Okinawa"
+        },
+        {
+          "name": "Aharen Beach",
+          "desc": "Playa prioritaria: arena blanca, agua turquesa y servicios",
+          "q": "Aharen Beach Tokashiki"
+        },
+        {
+          "name": "Tokashiku Beach",
+          "desc": "Alternativa tranquila si organizáis transporte específico",
+          "q": "Tokashiku Beach Tokashiki"
+        },
+        {
+          "name": "Bibi Beach",
+          "desc": "Plan alternativo en la isla principal si no se puede navegar y el tiempo acompaña",
+          "q": "Bibi Beach Itoman Okinawa"
+        }
+      ],
+      "food": [
+        {
+          "name": "Restaurantes de Aharen",
+          "desc": "Comida sencilla junto a la playa; comprobar horarios",
+          "q": "Aharen Beach restaurants Tokashiki"
+        }
+      ],
+      "note": "Día prioritario de playa paradisíaca. Los horarios de barco del verano de 2027 y las plazas aún deben confirmarse; no se alquila coche.",
+      "tip": "Consultad y reservad el barco en la <a href=\"https://www.vill.tokashiki.okinawa.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de Tokashiki</a>. La referencia de abrir reservas unos dos meses antes apunta al 19 de junio, pero comprobad el plazo real. El estado del mar manda.",
+      "indoor": "Descanso en Naha si se cancela la navegación",
+      "warn": "Viento fuerte o tifón pueden cancelar los barcos. Si el mar está peligroso, no forcéis otra excursión marítima."
     },
     {
       "id": 17,
       "date": "2027-08-20",
-      "emoji": "🐠",
-      "title": "Okinawa · Churaumi y la costa oeste",
-      "location": "Okinawa",
+      "emoji": "🌿",
+      "title": "Ogimi · cultura rural de Yanbaru",
+      "location": "Ogimi (desde Naha)",
       "country": "jp",
       "city": "okinawa",
       "type": [
         "drive"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "Última noche en Okinawa: mañana se vuela a Corea.",
+      "sleepDetail": "Tercera y última noche en Naha. Se devuelve el coche en la ciudad antes del vuelo del día siguiente.",
       "activities": [
         {
-          "text": "Recoger el coche temprano en una oficina de Naha; confirmar el horario de devolución antes de salir",
+          "text": "Recoger el coche en Naha al abrir la oficina; la sucursal ORIX Loisir publica 08:00, verificar horario de 2027",
           "highlight": true
         },
         {
-          "text": "Salida temprana desde Naha hacia el norte · Acuario Churaumi como visita principal",
+          "text": "Conducir hacia Ogimi con margen para tráfico: la llegada antes de las 10:00 no está garantizada"
+        },
+        {
+          "text": "Parada breve en el monumento de la declaración de longevidad de Ogimi"
+        },
+        {
+          "text": "Visitar el centro de bashōfu de Kijoka si abre y admite visitas ese día",
           "highlight": true
         },
         {
-          "text": "Churaumi: uno de los mejores acuarios del mundo. El tanque Kuroshio, de 7.500 m³, con tiburones ballena y mantas gigantes ⭐⭐",
+          "text": "Comer en Emi no Mise solo si se confirma apertura y reserva para el viernes 20",
           "highlight": true
         },
         {
-          "text": "El resto del Ocean Expo Park está incluido: delfines, manatíes y la playa Emerald, con entrada libre"
+          "text": "Pasar por Michi-no-Eki Ogimi y recorrer con calma la zona rural y Shioya Bay"
         },
         {
-          "text": "Comida por la zona de Motobu"
-        },
-        {
-          "text": "Si sobra tiempo, parada en Cape Maeda o en el cabo Manzamo; el snorkel de la Cueva Azul requiere reservar tour"
-        },
-        {
-          "text": "Opción alternativa: ruinas del castillo de Nakijin, patrimonio del reino de Ryukyu, con vistas al mar"
-        },
-        {
-          "text": "Regresar a Naha y devolver el coche en la misma oficina antes del cierre",
+          "text": "Iniciar el regreso con margen para repostar y devolver el coche en Naha antes del cierre",
           "highlight": true
-        },
-        {
-          "text": "Última cena en la isla y a preparar maletas"
         }
       ],
       "places": [
         {
-          "name": "Acuario Churaumi",
-          "desc": "El imprescindible de Okinawa · va mejor a la apertura o después de las 16:00",
-          "q": "Okinawa Churaumi Aquarium"
+          "name": "Monumento de la longevidad de Ogimi",
+          "desc": "Parada corta con valor cultural; no es una visita a vecinos",
+          "q": "Ogimi Declaration of Longevity Monument"
         },
         {
-          "name": "Playa Emerald",
-          "desc": "Dentro del Ocean Expo Park, entrada libre",
-          "q": "Emerald Beach Ocean Expo Park"
+          "name": "Kijoka Bashofu Center",
+          "desc": "Artesanía textil tradicional; confirmar apertura y visitas",
+          "q": "Kijoka Bashofu Center Ogimi"
         },
         {
-          "name": "Cueva Azul (Cape Maeda)",
-          "desc": "Snorkel en cueva · tour con guía, se reserva antes",
-          "q": "Blue Cave Cape Maeda Okinawa"
+          "name": "Michi-no-Eki Ogimi",
+          "desc": "Productos locales e información de Yanbaru",
+          "q": "Michi no Eki Ogimi Okinawa"
         },
         {
-          "name": "Castillo de Nakijin",
-          "desc": "Ruinas del reino de Ryukyu · Patrimonio de la Humanidad",
-          "q": "Nakijin Castle Ruins Okinawa"
-        },
-        {
-          "name": "Playa de Kouri",
-          "desc": "Se llega por un puente sobre agua turquesa · la carretera es el atractivo",
-          "q": "Kouri Island Okinawa"
+          "name": "Bahía de Shioya",
+          "desc": "Paisaje rural y vistas de la costa norte",
+          "q": "Shioya Bay Ogimi Okinawa"
         }
       ],
       "food": [
         {
-          "name": "Kishimoto Shokudo (Motobu)",
-          "desc": "Soba de Okinawa desde 1905, cerca del acuario · suele haber cola",
-          "q": "Kishimoto Shokudo Motobu"
-        },
-        {
-          "name": "Café Kurukuma",
-          "desc": "Curry tailandés con vista al mar, en el sur de la isla",
-          "q": "Cafe Kurukuma Okinawa"
+          "name": "Emi no Mise",
+          "desc": "Cocina local; confirmar servicio y reservar antes de ir",
+          "q": "Emi no Mise Ogimi Okinawa"
         }
       ],
-      "note": "Día de coche desde Naha y vuelta a Naha: la ruta al norte es larga. Priorizad Churaumi y una sola parada adicional si hay que devolverlo esa tarde.",
-      "tip": "Consultad los horarios de Churaumi y de la oficina de alquiler para 2027. La sucursal ORIX Loisir publica actualmente 08:00–19:00, pero hay que verificarlo al reservar y dejar margen para tráfico y combustible.",
-      "indoor": "Acuario Churaumi (todo cubierto y con aire) · Museo del reino de Ryukyu"
+      "note": "La prioridad es Ogimi y conocer su cultura rural con respeto. No hay ninguna visita que garantice conocer a personas centenarias. Se puede consultar a la asociación turística si organiza experiencias comunitarias.",
+      "tip": "Contactad antes con <a href=\"https://ogimi-tourism.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Ogimi Tourism Association</a> y con Emi no Mise. El horario de ORIX obliga a salir con margen; si el trayecto se alarga, recortad paradas en vez de apurar la devolución.",
+      "indoor": "Centro de bashōfu, si está abierto · restaurante reservado",
+      "warn": "El plan de una jornada desde Naha es intenso. Confirmad permiso internacional, seguro, horario de devolución y condiciones de carretera."
     },
     {
       "id": 18,
@@ -1405,47 +1384,38 @@
       "sleepDetail": "5 noches en Seúl (21–25 ago). Zona recomendada: Myeongdong (céntrico), Insadong (tradicional) o Hongdae (ambiente joven).",
       "activities": [
         {
-          "text": "Mañana libre según la hora del vuelo: último baño, o el castillo de Shuri en Naha (en reconstrucción desde el incendio de 2019, se puede visitar la obra)"
-        },
-        {
-          "text": "Barrio de Tsuboya: cerámica de Okinawa y los leones shisa de los tejados, buen recuerdo para llevar"
-        },
-        {
-          "text": "Ir al aeropuerto de Naha en taxi o monorraíl según equipaje y hora del vuelo; el coche de un día ya se habría devuelto en la ciudad",
+          "text": "Desayuno y traslado al aeropuerto de Naha con margen según la hora del vuelo",
           "highlight": true
         },
         {
-          "text": "Vuelo Naha → Seúl Incheon pendiente de comprar. Comprobad la ruta directa para este día (ver pestaña Vuelos)",
+          "text": "El coche de Ogimi debería estar devuelto desde el viernes; no depender de trámites de alquiler hoy"
+        },
+        {
+          "text": "Vuelo Naha → Seúl Incheon pendiente de comprar. Comprobad horario, equipaje y conexión",
           "highlight": true
         },
         {
-          "text": "Llegada a Corea: inmigración con K-ETA, tarjeta T-money y AREX o autobús limusina a la ciudad",
+          "text": "Llegada a Corea: revisar requisitos de entrada, tarjeta T-money y transporte al hotel",
           "highlight": true
         },
         {
-          "text": "Check-in y primera cena coreana: pollo frito y cerveza, el chimaek 🍗",
-          "highlight": true
+          "text": "Check-in y primera cena coreana"
         }
       ],
       "places": [
         {
-          "name": "Castillo de Shuri",
-          "desc": "Palacio del reino de Ryukyu · en reconstrucción, visitable",
-          "q": "Shuri Castle Naha"
-        },
-        {
-          "name": "Calle de la cerámica de Tsuboya",
-          "desc": "Talleres de cerámica y leones shisa",
-          "q": "Tsuboya Pottery Street Naha"
+          "name": "Aeropuerto de Naha",
+          "desc": "Salida hacia Seúl",
+          "q": "Naha Airport Okinawa"
         },
         {
           "name": "Aeropuerto de Incheon",
-          "desc": "AREX express al centro en 43 min",
+          "desc": "Llegada a Corea",
           "q": "Incheon International Airport"
         },
         {
           "name": "Myeongdong",
-          "desc": "Zona céntrica de tiendas y comida de calle",
+          "desc": "Primera tarde o noche en Seúl según el vuelo",
           "q": "Myeongdong Seoul"
         }
       ],
@@ -1461,7 +1431,7 @@
           "q": "Kyochon Chicken Myeongdong"
         }
       ],
-      "note": "Cambio de país y de idioma. Corea es más barata que Japón en comida y transporte, y bastante más caótica y ruidosa. Va a sentar muy bien tras tres semanas de orden japonés.",
+      "note": "La hora del vuelo interno aún no está confirmada. Reservad un traslado a Seúl que deje margen suficiente para la vuelta internacional del 26.",
       "tip": "⚠️ Google Maps no funciona bien en Corea: la ley restringe los datos cartográficos y no da indicaciones a pie ni en transporte. Descargad Naver Map o Kakao Map ANTES de llegar, y Kakao T para los taxis. Es el primer consejo práctico de Corea y el que más se agradece.",
       "indoor": "Aeropuertos · centros comerciales de Myeongdong",
       "warn": "Este es el punto más frágil del itinerario. Comprobad ya si hay vuelo Naha → Incheon el 21 de agosto de 2027. Si no existe, buscad una conexión vía Fukuoka o Tokio y ajustad el día según los horarios reales."
@@ -2060,8 +2030,12 @@
       "country": "jp",
       "items": [
         {
+          "ic": "🏖️",
+          "text": "<b>Tokashiki</b> — El jueves 19, barco desde Tomari a la playa Aharen. Reservad cuando abra el calendario de 2027 y comprobad el mar antes de salir."
+        },
+        {
           "ic": "🚗",
-          "text": "<b>Coche para explorar</b> — Preved al menos un día desde Naha para Churaumi y la costa oeste. Hay oficinas de ORIX en Nishi; comprobad precio y disponibilidad para el 20 de agosto antes de cerrar la ruta."
+          "text": "<b>Coche para Ogimi</b> — Un día desde Naha el viernes 20. Reservad con antelación y confirmad apertura de la oficina, seguro y permiso internacional."
         },
         {
           "ic": "🪪",
@@ -2069,7 +2043,7 @@
         },
         {
           "ic": "🏨",
-          "text": "<b>Base en Naha</b> — Permite llegar del aeropuerto, recoger un coche de un día en la ciudad y devolverlo antes del vuelo a Seúl. Para la costa oeste, salid temprano."
+          "text": "<b>Base en Naha</b> — Tres noches (18–20 ago): historia de Ryūkyū, barco a Tokashiki y excursión en coche a Ogimi sin cambiar de hotel."
         },
         {
           "ic": "🍍",
@@ -2081,11 +2055,15 @@
         },
         {
           "ic": "⏳",
-          "text": "<b>Mi sugerencia</b> — 2 noches es poco para lo que cuesta el vuelo. Con 3 noches entra el sur de la isla (los acantilados de Cape Kyan, las cuevas de Gyokusendo) sin correr. Es el cambio que más recomiendo de todo el itinerario."
+          "text": "<b>Tres noches decididas</b> — Llegada a Naha el 18, playa Aharen el 19 y Ogimi el 20. Shuri depende de la hora del vuelo; barco y coche siguen pendientes de reservar."
         },
         {
           "ic": "🐠",
-          "text": "<b>Churaumi</b> — A la apertura (8:30) o después de las 16:00, cuando se van los grupos. Los pases de delfines son gratis y cada pocas horas: mirad el horario al entrar."
+          "text": "<b>Churaumi</b> — Queda fuera del plan principal: en tres noches habéis priorizado playa en Tokashiki y cultura rural en Ogimi. Solo reconsiderarlo si cambiáis una de esas jornadas."
+        },
+        {
+          "ic": "🌿",
+          "text": "<b>Ogimi</b> — El viernes 20, priorizad bashōfu, cocina local y paisaje de Yanbaru. Concertad experiencias comunitarias; no se garantiza conocer a vecinos centenarios."
         }
       ]
     },
@@ -2176,11 +2154,11 @@
       {
         "leg": "Itami → Okinawa",
         "route": "ITM → OKA",
-        "date": "Jue 19 ago",
-        "detail": "Pendiente de comprar. Itami (ITM), en el área de Osaka y próximo a Kioto, es el aeropuerto preferido para ir a Naha (OKA).",
+        "date": "Mié 18 ago",
+        "detail": "Pendiente de comprar para llegar a Naha el 18 de agosto. Itami (ITM) es una opción desde Kansai; elegid horario que deje margen para Shuri o simplificad la tarde.",
         "options": "Kansai (KIX) queda como alternativa si sus horarios o el precio total con equipaje encajan mejor.",
         "verify": true,
-        "verifyNote": "Comprobad disponibilidad, aeropuerto y equipaje antes de comprar.",
+        "verifyNote": "Comprobad aeropuerto, horario, equipaje y llegada a Naha el 18 antes de reservar visitas de tarde.",
         "booked": false
       },
       {
@@ -2241,7 +2219,7 @@
       },
       {
         "id": "okinawa",
-        "title": "Naha → norte de Okinawa → Naha",
+        "title": "Naha → Ogimi → Naha",
         "date": "2027-08-20",
         "dayId": 17,
         "days": 1,
@@ -2257,9 +2235,9 @@
         "pickup": "En Naha por la mañana; horario publicado 08:00, confirmar para 2027",
         "dropoff": "Misma oficina por la tarde; horario publicado hasta 19:00, confirmar para 2027",
         "routeOrigin": "ORIX Rent a Car Loisir Hotel Counter Naha",
-        "routeDestination": "Okinawa Churaumi Aquarium",
-        "plan": "Día largo al norte: Churaumi como objetivo y una parada de costa si sobra tiempo.",
-        "note": "La oficina propuesta está en Nishi, la zona del hotel androoms Naha Port (Nishi 2-23-1). La ficha oficial de ORIX permite consultar esta sucursal; disponibilidad y condiciones de 2027 aún no confirmadas. Podéis ampliar el alquiler si decidís recorrer más isla."
+        "routeDestination": "Ogimi Village Okinawa",
+        "plan": "Salida temprana hacia Ogimi: bashōfu, cocina local y paisaje de Yanbaru. Regreso con margen para devolver el coche el viernes.",
+        "note": "ORIX Loisir Hotel Counter, en Nishi, publica 08:00–19:00. Confirmad horario y disponibilidad de 2027; recoger a las 07:00 no es un supuesto seguro. Emi no Mise y las visitas requieren comprobación previa."
       }
     ]
   },
@@ -2300,19 +2278,19 @@
       },
       {
         "city": "Osaka",
-        "nights": "17–18 ago",
-        "count": 2,
+        "nights": "17 ago",
+        "count": 1,
         "zone": "Namba o Umeda",
         "price": "170–250 €/noche",
-        "note": "Dos noches en Namba o Umeda. Primera tarde por Dotonbori; segundo día flexible entre la bahía, Shinsekai y compras."
+        "note": "La noche anterior al vuelo a Naha del 18. El resto de reservas de Kansai todavía debe cotejarse con el itinerario."
       },
       {
         "city": "Okinawa",
-        "nights": "19–20 ago",
-        "count": 2,
+        "nights": "18–20 ago",
+        "count": 3,
         "zone": "Naha · Nishi / zona del puerto",
         "price": "150–280 €/noche",
-        "note": "Base en Naha para llegar y salir en avión. Un día de coche permite recorrer el norte y la costa oeste sin cambiar de alojamiento."
+        "note": "Tres noches en Naha: historia de Ryūkyū el 18, Tokashiki el 19 y Ogimi en coche el 20."
       },
       {
         "city": "Seúl",
@@ -2325,7 +2303,7 @@
     ],
     "bookings": {},
     "tips": [
-      "<b>22 noches en total</b> — 21 en alojamiento y 1 en el avión. El estado documentado de cada reserva se muestra en Alojamientos.",
+      "<b>22 noches en total</b> — 21 en alojamiento y 1 en el avión. Okinawa son tres noches (18–20 ago); comprobad las demás reservas de Kansai contra este calendario.",
       "<b>Habitación para 3 en Japón</b> — Filtrad por habitación triple o apartamento y comprobad la ocupación máxima antes de reservar. Los aparthoteles pueden ser buena opción para tres.",
       "<b>Impuesto de alojamiento</b> — Tokio, Kioto y Osaka cobran una tasa por persona y noche, que se paga en el hotel y no viene en el precio online. Son unos pocos euros, pero con 3 personas y 21 noches suma.",
       "<b>Cancelación gratuita</b> — Mientras el itinerario esté sin cerrar, reservad siempre con cancelación gratuita. Cuesta un poco más y os deja rehacer el viaje sin perder dinero.",
@@ -2373,9 +2351,15 @@
         "alt": "Comprobad las atracciones incluidas y el precio de 2027 antes de comprarlo."
       },
       {
+        "name": "Barco a Tokashiki",
+        "where": "19 ago · desde Tomari",
+        "detail": "Excursión a Aharen sin coche. Reservad ida y vuelta cuando abra el calendario de 2027 y comprobad el estado de navegación por viento o tifón.",
+        "verdict": "pendiente de reservar y verificar horarios"
+      },
+      {
         "name": "Coche de alquiler en Okinawa",
         "where": "20 ago · desde Naha",
-        "detail": "Un día para Churaumi y costa oeste, con recogida y devolución en la ciudad. Comprobad horario, seguro, peajes y silla o alzador si corresponde. Se conduce por la izquierda y hay que confirmar el permiso internacional.",
+        "detail": "Un día desde Naha para Ogimi el 20 de agosto; recogida y devolución en la ciudad. Comprobad horario, seguro, combustible, peajes y permiso internacional.",
         "verdict": "pendiente de reservar"
       },
       {
@@ -2393,7 +2377,7 @@
         "verdict": "según el equipaje"
       }
     ],
-    "total": "Estimación anterior para tres: <b>650–1.000 €</b> en trenes, coche de Okinawa y transporte urbano. <b>No incluye el nuevo coche de Nikko</b>; revisad el presupuesto al recibir precios. Vuelos aparte.",
+    "total": "Estimación anterior para tres: <b>650–1.000 €</b> sin el coche de Nikko ni el barco a Tokashiki. Recalculad el transporte al tener tarifas de 2027; vuelos aparte.",
     "tips": [
       "<b>Reserva de asiento en shinkansen</b> — Gratis con pase, pero hay que hacerla. Con 3 maletas grandes, pedid el vagón con <b>zona de equipaje grande</b> (obligatorio reservarla en los Nozomi y Hikari para maletas de más de 160 cm de suma de dimensiones).",
       "<b>Nozomi y Mizuho</b> — Son los trenes más rápidos y <b>no están incluidos</b> en el Japan Rail Pass básico (sí en los pases regionales de JR West en su zona). Con el Hikari se tarda 20 min más y ya está.",
@@ -2435,7 +2419,7 @@
         "status": "⚠️ verificar · necesario para Nikko y Okinawa",
         "detail": "Para alquilar coche en Japón hace falta confirmar el permiso internacional de conducir además del español y del pasaporte. Japón acepta los permisos internacionales expedidos según el <b>Convenio de Ginebra de 1949</b>; verificad que el emitido por la DGT sea válido para el conductor y las fechas del viaje.",
         "verify": true,
-      "verifyNote": "CONFIRMADLO EXPRESAMENTE con la DGT y con ambas empresas de alquiler antes de reservar. Japón rechaza los permisos de algunos países europeos que solo son del Convenio de Viena de 1968 (Alemania, Francia, Bélgica, Suiza), y esos necesitan una traducción oficial al japonés. No vayáis con suposiciones: sin un permiso aceptado no podréis recoger ninguno de los coches."
+        "verifyNote": "CONFIRMADLO EXPRESAMENTE con la DGT y con ambas empresas de alquiler antes de reservar. Japón rechaza los permisos de algunos países europeos que solo son del Convenio de Viena de 1968 (Alemania, Francia, Bélgica, Suiza), y esos necesitan una traducción oficial al japonés. No vayáis con suposiciones: sin un permiso aceptado no podréis recoger ninguno de los coches."
       },
       {
         "name": "Seguro de viaje",
@@ -2555,10 +2539,10 @@
       },
       {
         "concept": "Transporte interno",
-        "detail": "Trenes, coche de Okinawa, metro y autobuses para tres; el nuevo coche de Nikko aún no está presupuestado",
+        "detail": "Trenes, coche de Okinawa, metro y autobuses para tres; faltan coche de Nikko y barco a Tokashiki",
         "min": 650,
         "max": 1000,
-        "note": "Ver Transporte y Coches. Esta horquilla debe actualizarse cuando se coticen ambos alquileres."
+        "note": "Horquilla antigua incompleta: recalcular al cotizar ambos coches, el ferry y los vuelos internos."
       },
       {
         "concept": "Comida",
@@ -2853,7 +2837,7 @@
       "id": "vuelo-oka-icn",
       "text": "⚠️ Verificar el vuelo Okinawa → Seúl del 21 de agosto de 2027",
       "when": "cuanto antes",
-      "why": "Es el tramo más frágil de la ruta. Si no existe, el día 18 cambia de forma.",
+      "why": "Es el tramo más frágil de la ruta. Si no existe, habrá que ajustar el día de salida de Okinawa.",
       "due": "2026-12-31",
       "priority": "urgente"
     },
@@ -2891,7 +2875,7 @@
     },
     {
       "id": "coche-okinawa",
-      "text": "Reservar al menos un día de coche desde Naha para recorrer Okinawa",
+      "text": "Reservar un coche en Naha para Ogimi el viernes 20 de agosto",
       "when": "6 meses antes",
       "why": "Agosto es temporada alta en la isla y puede haber menos disponibilidad.",
       "due": "2027-02-04",
@@ -2969,6 +2953,32 @@
       "why": "Con eso re-planifico el viaje a vuestra medida. Ver content/README.md para el formato.",
       "due": null,
       "priority": "baja"
+    },
+    {
+      "id": "tokashiki-barco",
+      "text": "Consultar y reservar el barco de ida y vuelta a Tokashiki para el 19 de agosto",
+      "when": "cuando abra el calendario",
+      "why": "Las salidas de verano pueden llenarse y dependen del estado del mar.",
+      "due": "2027-06-19",
+      "dueLabel": "aprox. junio de 2027; confirmar apertura de reservas",
+      "priority": "alta"
+    },
+    {
+      "id": "shuri-interior",
+      "text": "Comprobar apertura y reserva de interiores del Castillo de Shuri para el 18 de agosto",
+      "when": "al publicarse el calendario de 2027",
+      "why": "La visita solo cabe si el vuelo a Naha llega temprano.",
+      "due": "2027-06-01",
+      "dueLabel": "junio de 2027; fecha de apertura por confirmar",
+      "priority": "media"
+    },
+    {
+      "id": "ogimi-contacto",
+      "text": "Consultar experiencia comunitaria en Ogimi y reservar Emi no Mise si abre el 20 de agosto",
+      "when": "con antelación",
+      "why": "La visita cultural y la comida dependen de disponibilidad y horarios reales.",
+      "due": "2027-06-01",
+      "priority": "media"
     }
   ],
   "backlog": {
@@ -3003,12 +3013,6 @@
         "why": "La vista clásica del Fuji con la pagoda Chureito, y los cinco lagos.",
         "reason": "En agosto el Fuji está tapado por nubes la mayoría de los días. Ir expresamente y no verlo es una decepción cara. Hakone da la misma oportunidad de verlo sin dedicarle un día entero.",
         "cost": "1 día"
-      },
-      {
-        "name": "Tercera noche en Okinawa",
-        "why": "Con 3 noches entra el sur de la isla: los acantilados de Cape Kyan, las cuevas de Gyokusendo, el memorial de la batalla de Okinawa, y un día de playa sin correr.",
-        "reason": "Añadirla exigiría quitar una noche de otra etapa; por ahora mantenemos dos noches en Okinawa.",
-        "cost": "1 noche · recomendado"
       },
       {
         "name": "Busan (Corea)",
@@ -3054,12 +3058,6 @@
       "emoji": "🧭",
       "text": "Quitamos las dos noches de Hiroshima y la excursión a Miyajima. Una noche pasa a Tokio para Kamakura y otra a Kioto para ir con más calma. Se conserva la duración total del viaje.",
       "impact": "ruta"
-    },
-    {
-      "title": "Okinawa pide una noche más",
-      "emoji": "🏝️",
-      "text": "Es mi principal recomendación de cambio. Con 2 noches, Okinawa se queda en el acuario y una tarde de playa, y el vuelo cuesta lo que cuesta. Con <b>3 noches</b> entra el sur de la isla (los acantilados de Cape Kyan, las cuevas de Gyokusendo, el memorial de la batalla) y un día de playa de verdad. Se sacaría de un día de Kansai o de Seúl. Decidme y lo reorganizo.",
-      "impact": "propuesta"
     },
     {
       "title": "La ruta no retrocede nunca",
