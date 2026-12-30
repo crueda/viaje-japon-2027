@@ -5,7 +5,7 @@
     "start": "2027-08-04",
     "end": "2027-08-26",
     "datesConfirmed": true,
-    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados; vuelos internos pendientes. Hay reservas de alojamiento comunicadas por Carlos que aún deben incorporarse a la app.",
+    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados y vuelos internos pendientes. La exportación de Booking documenta seis alojamientos; falta confirmar dónde se duerme el 10 de agosto en Tokio.",
     "travelers": [
       {
         "name": "Carlos",
@@ -74,6 +74,11 @@
         "date": "2026-12-30",
         "summary": "Tres noches en Okinawa: Naha, Tokashiki y Ogimi",
         "detail": "Se adelanta la llegada a Naha al 18 de agosto. El 19 queda para la playa Aharen en Tokashiki sin coche y el 20 para Ogimi con alquiler de un día desde Naha. Barco, vuelo, visitas y restaurante siguen pendientes de confirmar."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Alojamientos cotejados con la exportación de Booking",
+        "detail": "Se incorporan seis estancias del viaje, se ajustan las noches de Osaka y Kioto a las fechas registradas y se señala la noche del 10 de agosto sin hotel documentado. La exportación no incluye importes y solo permite fechar cuatro políticas flexibles de cancelación."
       }
     ]
   },
@@ -127,7 +132,7 @@
         "arrive"
       ],
       "sleep": "Tokio",
-      "sleepDetail": "6 noches en Tokio (5–10 ago). Zona recomendada: Shinjuku o Shinagawa (ver pestaña Info).",
+      "sleepDetail": "Tabist HOTEL UENO 39 reservado del 5 al 10 de agosto (5 noches). La noche del 10 sigue sin hotel documentado.",
       "activities": [
         {
           "text": "Llegada a Tokio · inmigración con el QR de Visit Japan Web",
@@ -524,7 +529,7 @@
         "train"
       ],
       "sleep": "Tokio",
-      "sleepDetail": "Sexta y última noche en Tokio. Se vuelve sin mover las maletas.",
+      "sleepDetail": "Noche en Tokio del 10 de agosto: la exportación no muestra ninguna reserva que la cubra. Confirmad el alojamiento antes de viajar.",
       "activities": [
         {
           "text": "Si os apetece la excursión, salid temprano de Tokio hacia Kamakura. Si necesitáis descanso tras Nikko, queda como día libre en Tokio.",
@@ -572,7 +577,7 @@
           "q": "Katase Nishihama Beach"
         }
       ],
-      "note": "Kamakura es una opción, no una reserva. Enoshima y la playa también lo son: elegid según el calor, la energía y el tiempo que haga ese día.",
+      "note": "La excursión a Kamakura es opcional. Antes de decidirla, comprobad dónde dormiréis esta noche: el hotel de Ueno tiene salida el 10 de agosto.",
       "tip": "Si vais a la playa, llevad bañador y toalla ligera. Comprobad las condiciones de baño y la zona vigilada ese día; en agosto puede haber mucha gente.",
       "indoor": "Cafés y tiendas de Komachi-dori · acuario de Enoshima si preferís aire acondicionado"
     },
@@ -580,7 +585,7 @@
       "id": 8,
       "date": "2027-08-11",
       "emoji": "♨️",
-      "title": "Tokio → Hakone · onsen y lago Ashi",
+      "title": "Tokio → Hakone · lago Ashi",
       "location": "Hakone",
       "country": "jp",
       "city": "hakone",
@@ -588,7 +593,7 @@
         "train"
       ],
       "sleep": "Hakone",
-      "sleepDetail": "1 noche en ryokan con onsen. Es la experiencia clave del viaje: tatami, yukata, baño termal y cena kaiseki.",
+      "sleepDetail": "Manten-no-Hoshi reservado para la noche del 11. La exportación indica habitación japonesa superior para tres; confirmad directamente si incluye onsen o cena.",
       "activities": [
         {
           "text": "Salida de Tokio con las maletas · Odakyu Romancecar desde Shinjuku a Hakone-Yumoto (~85 min)",
@@ -612,7 +617,7 @@
           "highlight": true
         },
         {
-          "text": "Vuelta al ryokan: onsen antes de cenar y cena kaiseki de varios platos",
+          "text": "Regreso a Manten-no-Hoshi; comprobad en la reserva qué servicios y comidas incluye la habitación.",
           "highlight": true
         }
       ],
@@ -658,125 +663,280 @@
       "note": "El monte Fuji está aquí al lado, pero en agosto se esconde detrás de las nubes la mayoría de los días. Si aparece, es un regalo; si no, Hakone merece la pena igual. No construyáis el día alrededor de verlo.",
       "tip": "El Hakone Free Pass de 2 días cubre el tren Tozan, el funicular, el teleférico, el barco y los autobuses de la zona: es la forma sensata de hacer el circuito. El Romancecar lleva suplemento de asiento reservado aparte, y merece la pena reservarlo con antelación por el equipaje.",
       "indoor": "Museo al aire libre (en parte) · Museo Pola · el propio onsen",
-      "warn": "En muchos onsen los tatuajes siguen siendo un problema. Si alguien tiene uno, buscad un ryokan con baño privado (kashikiri) o habitación con onsen propio, y confirmadlo al reservar."
+      "warn": "Si queréis onsen o cena en el alojamiento, comprobad que estén incluidos o disponibles. La exportación de Booking no lo especifica."
     },
     {
       "id": 9,
       "date": "2027-08-12",
       "emoji": "🚄",
-      "title": "Hakone → Kioto",
-      "location": "Kioto",
+      "title": "Hakone → Osaka · llegada a Umeda",
+      "location": "Osaka",
       "country": "jp",
-      "city": "kioto",
+      "city": "osaka",
       "type": [
         "train"
       ],
-      "sleep": "Kioto",
-      "sleepDetail": "5 noches en Kioto (12–16 ago). Zona recomendada: estación de Kioto o Karasuma/Shijo.",
+      "sleep": "Osaka",
+      "sleepDetail": "Primera de cuatro noches en Hotel Monterey Osaka (12–15 ago). La reserva figura como gestionada por un colaborador.",
       "activities": [
         {
-          "text": "Onsen de buena mañana antes del desayuno: el mejor momento, con el baño vacío",
+          "text": "Desayuno y salida de Manten-no-Hoshi; comprobad los servicios incluidos en la reserva."
+        },
+        {
+          "text": "Bajada a Odawara y shinkansen hacia Shin-Osaka. Reservad margen para el traslado hasta Umeda.",
           "highlight": true
         },
         {
-          "text": "Bajada a Odawara y Shinkansen Odawara → Kioto (~2 h 15)",
-          "highlight": true
+          "text": "Dejad las maletas en Hotel Monterey Osaka y descansad un rato."
         },
         {
-          "text": "Truco del shinkansen: asientos del lado E, a la derecha en dirección oeste, por si el Fuji se deja ver al salir de Odawara"
-        },
-        {
-          "text": "Llegada a Kioto y check-in · comida por la zona de la estación"
-        },
-        {
-          "text": "Tarde suave: mercado de Nishiki, la despensa de Kioto, que cierra sobre las 18:00 🥢"
-        },
-        {
-          "text": "Atardecer en Pontocho y paseo por la ribera del Kamo, con la gente sentada en la orilla",
-          "highlight": true
+          "text": "Si queda energía, paseo breve por Dotonbori y cena; las visitas largas quedan para mañana."
         }
       ],
       "places": [
         {
-          "name": "Mercado de Nishiki",
-          "desc": "400 m de puestos cubiertos · comida para picar",
-          "q": "Nishiki Market Kyoto"
+          "name": "Shinsaibashi-suji",
+          "desc": "Galería comercial cubierta",
+          "q": "Shinsaibashi-suji Shopping Street"
         },
         {
-          "name": "Pontocho",
-          "desc": "Callejón estrecho de restaurantes junto al río",
-          "q": "Pontocho Kyoto"
-        },
-        {
-          "name": "Ribera del río Kamo",
-          "desc": "El salón de Kioto al atardecer",
-          "q": "Kamo River Kyoto"
-        },
-        {
-          "name": "Estación de Kioto",
-          "desc": "Edificio brutalista con escalera monumental y mirador gratuito",
-          "q": "Kyoto Station Building"
-        },
-        {
-          "name": "Torre de Kioto",
-          "desc": "Vistas, y baño público en el sótano",
-          "q": "Kyoto Tower"
+          "name": "Dotonbori",
+          "desc": "Neones y cena junto al canal",
+          "q": "Dotonbori Osaka"
         }
       ],
       "food": [
         {
-          "name": "Nishiki Warai",
-          "desc": "Okonomiyaki en el mercado de Nishiki",
-          "q": "Nishiki Warai Kyoto"
+          "name": "Takoyaki Wanaka Sennichimae",
+          "desc": "Takoyaki en Osaka",
+          "q": "Takoyaki Wanaka Sennichimae"
         },
         {
-          "name": "Kyoto Ramen Koji",
-          "desc": "Planta 10 de la estación: nueve ramen de nueve regiones de Japón",
-          "q": "Kyoto Ramen Koji Kyoto Station"
+          "name": "Daruma Dotonbori",
+          "desc": "Kushikatsu en Dotonbori",
+          "q": "Kushikatsu Daruma Dotonbori"
         }
       ],
-      "note": "Día de traslado con maletas: no conviene programar nada exigente. La tarde de Nishiki y el Kamo es exactamente la carga adecuada.",
-      "tip": "El tramo Odawara → Kioto es en shinkansen de JR Central. Reservad asiento y comprobad horarios con margen: llegáis justo antes del periodo habitual de Obon.",
-      "indoor": "Estación de Kioto · Nishiki (cubierto) · grandes almacenes de Shijo"
+      "note": "El trayecto desde Hakone hasta Osaka ocupa buena parte del día. Mantened la tarde flexible.",
+      "tip": "Comprobad el estado de la reserva de colaborador y las condiciones de cancelación en la confirmación original.",
+      "indoor": "Tren · estación de Osaka · hotel"
     },
     {
       "id": 10,
       "date": "2027-08-13",
       "emoji": "🦊",
-      "title": "Kioto · Fushimi Inari y Higashiyama",
+      "title": "Osaka · castillo y Dotonbori",
+      "location": "Osaka",
+      "country": "jp",
+      "city": "osaka",
+      "type": [],
+      "sleep": "Osaka",
+      "sleepDetail": "Segunda noche en Hotel Monterey Osaka.",
+      "activities": [
+        {
+          "text": "Castillo de Osaka por la mañana; entrad al museo si hace mucho calor.",
+          "highlight": true
+        },
+        {
+          "text": "Comida y descanso a cubierto en la zona de Umeda o Namba."
+        },
+        {
+          "text": "Paseo por Kuromon y Shinsaibashi-suji al final de la tarde."
+        },
+        {
+          "text": "Cena y neones en Dotonbori.",
+          "highlight": true
+        }
+      ],
+      "places": [
+        {
+          "name": "Castillo de Osaka",
+          "desc": "Museo y parque; mejor evitar las horas de más calor fuera",
+          "q": "Osaka Castle"
+        },
+        {
+          "name": "Mercado de Kuromon",
+          "desc": "Comida callejera en una galería cubierta",
+          "q": "Kuromon Ichiba Market"
+        },
+        {
+          "name": "Shinsaibashi-suji",
+          "desc": "Galería comercial cubierta",
+          "q": "Shinsaibashi-suji Shopping Street"
+        },
+        {
+          "name": "Dotonbori",
+          "desc": "Neones y cena junto al canal",
+          "q": "Dotonbori Osaka"
+        },
+        {
+          "name": "Don Quijote Dotonbori",
+          "desc": "Una opción para la checklist de compras",
+          "q": "Don Quijote Dotonbori"
+        }
+      ],
+      "food": [
+        {
+          "name": "Takoyaki Wanaka Sennichimae",
+          "desc": "Takoyaki en Osaka",
+          "q": "Takoyaki Wanaka Sennichimae"
+        },
+        {
+          "name": "Daruma Dotonbori",
+          "desc": "Kushikatsu en Dotonbori",
+          "q": "Kushikatsu Daruma Dotonbori"
+        }
+      ],
+      "note": "Hotel Monterey Osaka queda en Umeda; agrupad las visitas por zonas para evitar traslados innecesarios.",
+      "tip": "En agosto conviene dejar las horas centrales para interiores.",
+      "indoor": "Museo del Castillo de Osaka · galerías de Shinsaibashi",
+      "warn": "Kiyomizu-dera y Sannenzaka a mediodía son un horno y un hervidero. Si no podéis madrugar, invertid el orden: Higashiyama al amanecer y Fushimi Inari al anochecer, iluminado y también vacío."
+    },
+    {
+      "id": 11,
+      "date": "2027-08-14",
+      "emoji": "🎋",
+      "title": "Osaka · día flexible (Himeji opcional)",
+      "location": "Osaka",
+      "country": "jp",
+      "city": "osaka",
+      "type": [],
+      "sleep": "Osaka",
+      "sleepDetail": "Tercera noche en Hotel Monterey Osaka.",
+      "activities": [
+        {
+          "text": "Mañana tranquila en Osaka o descanso tras los traslados."
+        },
+        {
+          "text": "Si os apetece Himeji, dedicad el día al castillo y Koko-en. No intentéis añadir otro plan grande.",
+          "highlight": true
+        },
+        {
+          "text": "Comida y horas centrales a cubierto; tarde libre en Osaka."
+        }
+      ],
+      "places": [
+        {
+          "name": "Castillo de Himeji",
+          "desc": "Solo si elegís la excursión opcional",
+          "q": "Himeji Castle"
+        },
+        {
+          "name": "Jardín Koko-en",
+          "desc": "Junto al castillo de Himeji, opcional",
+          "q": "Kokoen Garden Himeji"
+        }
+      ],
+      "food": [],
+      "note": "Himeji es opcional. También podéis aprovechar el día para descansar o explorar Osaka a vuestro ritmo.",
+      "tip": "La excursión a Himeji encaja mejor desde la base de Osaka que desde Kioto.",
+      "indoor": "Galerías y centros comerciales de Osaka · interior del castillo de Himeji"
+    },
+    {
+      "id": 12,
+      "date": "2027-08-15",
+      "emoji": "🦌",
+      "title": "Excursión a Nara",
+      "location": "Nara (desde Osaka)",
+      "country": "jp",
+      "city": "nara",
+      "type": [
+        "train"
+      ],
+      "sleep": "Osaka",
+      "sleepDetail": "Cuarta y última noche en Hotel Monterey Osaka. Mañana se cambia a Kioto.",
+      "activities": [
+        {
+          "text": "Tren de Osaka a Nara; elegid la línea según la ubicación del hotel.",
+          "highlight": true
+        },
+        {
+          "text": "Parque de Nara y Todai-ji por la mañana.",
+          "highlight": true
+        },
+        {
+          "text": "Comida en Naramachi y paseo hasta Kasuga Taisha si quedan fuerzas."
+        },
+        {
+          "text": "Regreso a Osaka para dormir. Dejad preparado el traslado a Kioto del día siguiente."
+        }
+      ],
+      "places": [
+        {
+          "name": "Parque de Nara",
+          "desc": "Ciervos sagrados · galletas shika senbei en los puestos",
+          "q": "Nara Park"
+        },
+        {
+          "name": "Todai-ji",
+          "desc": "El Gran Buda · abre a las 7:30 en verano",
+          "q": "Todaiji Temple Nara"
+        },
+        {
+          "name": "Kasuga Taisha",
+          "desc": "Farolillos de piedra y bosque primario",
+          "q": "Kasuga Taisha Nara"
+        },
+        {
+          "name": "Naramachi",
+          "desc": "Casas de mercader restauradas y cafés",
+          "q": "Naramachi Nara"
+        },
+        {
+          "name": "Jardín Isuien",
+          "desc": "Jardín con el Todai-ji integrado en el paisaje",
+          "q": "Isuien Garden Nara"
+        },
+        {
+          "name": "Byodo-in (Uji)",
+          "desc": "El templo del billete de 10 yenes · parada opcional de vuelta",
+          "q": "Byodoin Temple Uji"
+        }
+      ],
+      "food": [
+        {
+          "name": "Nakatanidou",
+          "desc": "Mochi de artemisa golpeado a mano a toda velocidad · espectáculo y merienda",
+          "q": "Nakatanidou Nara"
+        },
+        {
+          "name": "Kamameshi Shizuka",
+          "desc": "Arroz en cazuela de hierro, cocina tradicional de Nara",
+          "q": "Kamameshi Shizuka Nara"
+        }
+      ],
+      "note": "Nara se hace como excursión de ida y vuelta desde Osaka; no hay cambio de hotel hoy.",
+      "tip": "Todai-ji abre a las 7:30 en verano. Llegar a las 8:00 significa el Gran Buda casi para vosotros y los ciervos con hambre, antes de hartarse de galletas. A las 11:00 la escena es completamente distinta.",
+      "indoor": "Interior del Todai-ji · Museo Nacional de Nara · Museo del Todai-ji",
+      "warn": "Los ciervos muerden bolsas, mapas y cualquier papel. Guardad los folletos, y ojo con los pasaportes en bolsillos abiertos."
+    },
+    {
+      "id": 13,
+      "date": "2027-08-16",
+      "emoji": "🍵",
+      "title": "Osaka → Kioto · Fushimi Inari y Gion",
       "location": "Kioto",
       "country": "jp",
       "city": "kioto",
-      "type": [],
+      "type": [
+        "move"
+      ],
       "sleep": "Kioto",
-      "sleepDetail": "Misma base en Kioto.",
+      "sleepDetail": "Primera de dos noches en Kyoto Tower Hotel Annex (16–17 ago).",
       "activities": [
         {
-          "text": "Fushimi Inari al amanecer, sobre las 6:30: abre 24 h y a esa hora los túneles de toriis están vacíos ⭐⭐",
+          "text": "Tren de Osaka a Kioto; dejad las maletas en el hotel o en una consigna."
+        },
+        {
+          "text": "Fushimi Inari y sus torii por la mañana.",
           "highlight": true
         },
         {
-          "text": "Subir al menos al mirador de Yotsutsuji, unos 30 min: ahí se queda casi todo el mundo y más arriba se está solo"
+          "text": "Comida y descanso a cubierto en las horas de más calor."
         },
         {
-          "text": "Bajar a Tofuku-ji, a una parada de tren · jardines zen y puente de madera"
-        },
-        {
-          "text": "Comida y descanso en interior en las horas de más calor",
+          "text": "Kiyomizu-dera e Higashiyama al final de la tarde; cena por Gion si aún tenéis energía.",
           "highlight": true
-        },
-        {
-          "text": "Tarde: Kiyomizu-dera y su terraza de madera sobre el valle"
-        },
-        {
-          "text": "Bajar Sannenzaka y Ninenzaka, las calles de piedra más bonitas de Japón · pagoda Yasaka"
-        },
-        {
-          "text": "Anochecer en Gion: Hanamikoji y Shirakawa · hay posibilidad real de cruzarse con una geiko de camino al trabajo",
-          "highlight": true
-        },
-        {
-          "text": "Cena por Gion o Pontocho"
         }
       ],
       "places": [
@@ -816,6 +976,9 @@
           "q": "Yasaka Shrine Kyoto"
         }
       ],
+      "note": "El hotel permite pasar dos noches en Kioto. Si el traslado retrasa la mañana, recortad Higashiyama y dejad solo Gion.",
+      "warn": "Si elegís Himeji el 16 de agosto, verificad horarios y reservad los trenes que lo requieran: puede haber mucha demanda por Obon.",
+      "indoor": "Comida en interior · cafeterías y comercios de la estación de Kioto",
       "food": [
         {
           "name": "Okutan Kiyomizu",
@@ -828,49 +991,33 @@
           "q": "Gion Tanto Kyoto"
         }
       ],
-      "note": "El día más exigente de Kioto y el que mejor sale si se madruga de verdad. Fushimi Inari a las 6:30 y Fushimi Inari a las 11:00 son dos sitios distintos.",
-      "tip": "En las callejuelas privadas de Gion hay multas de 10.000 ¥ por fotografiar. En las calles principales (Hanamikoji, Shirakawa) se puede, pero nunca a una geiko sin permiso. Y si veis una, no la persigáis: va a trabajar.",
-      "indoor": "Museo Nacional de Kioto · grandes almacenes · cafés de Higashiyama",
-      "warn": "Kiyomizu-dera y Sannenzaka a mediodía son un horno y un hervidero. Si no podéis madrugar, invertid el orden: Higashiyama al amanecer y Fushimi Inari al anochecer, iluminado y también vacío."
+      "tip": "Confirmad el horario de entrada del Kyoto Tower Hotel Annex y la opción de guardar equipaje."
     },
     {
-      "id": 11,
-      "date": "2027-08-14",
-      "emoji": "🎋",
-      "title": "Kioto · Arashiyama y el Pabellón Dorado",
+      "id": 14,
+      "date": "2027-08-17",
+      "emoji": "🐙",
+      "title": "Kioto · Arashiyama y Pabellón Dorado",
       "location": "Kioto",
       "country": "jp",
       "city": "kioto",
       "type": [],
       "sleep": "Kioto",
-      "sleepDetail": "Misma base en Kioto.",
+      "sleepDetail": "Segunda y última noche en Kyoto Tower Hotel Annex. Mañana se sale hacia Naha.",
       "activities": [
         {
-          "text": "Arashiyama a primera hora: el bosque de bambú de Sagano sobre las 7:30, sin nadie ⭐",
+          "text": "Bosque de bambú de Arashiyama y Tenryu-ji a primera hora.",
           "highlight": true
         },
         {
-          "text": "Tenryu-ji y su jardín de estanque · el jardín es del siglo XIV y nunca se ha rediseñado"
+          "text": "Comida y descanso a cubierto en Arashiyama."
         },
         {
-          "text": "Puente Togetsukyo y el río Hozu"
-        },
-        {
-          "text": "Parque de los monos de Iwatayama: 20 min de subida, macacos sueltos y vistas de Kioto 🐒",
+          "text": "Kinkaku-ji por la tarde si el calor y el horario lo permiten.",
           "highlight": true
         },
         {
-          "text": "Comida en Arashiyama · vuelta al centro en las horas de calor"
-        },
-        {
-          "text": "Tarde: Kinkaku-ji, el Pabellón Dorado reflejado en el estanque",
-          "highlight": true
-        },
-        {
-          "text": "Opcional al lado: Ryoan-ji, el jardín seco de las 15 piedras, o el castillo Nijo con sus suelos de ruiseñor que chirrían al pisarlos"
-        },
-        {
-          "text": "Última hora: compras por Teramachi y Shinkyogoku, galerías cubiertas 🛍️"
+          "text": "Vuelta al hotel y preparación del equipaje para el vuelo del 18."
         }
       ],
       "places": [
@@ -927,232 +1074,15 @@
           "q": "% Arabica Kyoto Arashiyama"
         }
       ],
-      "note": "Arashiyama y Kinkaku-ji están en extremos opuestos del noroeste de Kioto. Se unen bien con el autobús 11, o con tren hasta Emmachi y autobús: contad unos 40 minutos entre los dos.",
-      "tip": "El tren panorámico Sagano Romantic Train (Torokko) recorre el desfiladero del Hozu con vagones abiertos. Es opcional y hay que reservar, pero con 18 años y una cámara es de lo que se recuerda.",
-      "indoor": "Teramachi y Shinkyogoku · interior del castillo Nijo · Museo del Manga de Kioto"
-    },
-    {
-      "id": 12,
-      "date": "2027-08-15",
-      "emoji": "🦌",
-      "title": "Excursión a Nara",
-      "location": "Nara (desde Kioto)",
-      "country": "jp",
-      "city": "nara",
-      "type": [
-        "train"
-      ],
-      "sleep": "Kioto",
-      "sleepDetail": "Misma base en Kioto. Mañana queda un día flexible antes de ir a Osaka.",
-      "activities": [
-        {
-          "text": "Tren de Kioto a Nara, unos 45 min en el Rapid de JR o en el expreso de Kintetsu",
-          "highlight": true
-        },
-        {
-          "text": "Parque de Nara: más de mil ciervos sueltos que hacen una reverencia para pedir galleta 🦌",
-          "highlight": true
-        },
-        {
-          "text": "Todai-ji: el Gran Buda de bronce de 15 m, dentro del edificio de madera más grande del mundo ⭐",
-          "highlight": true
-        },
-        {
-          "text": "El agujero de la columna del Todai-ji: según la tradición, quien pasa por él alcanza la iluminación. Probad si os apetece."
-        },
-        {
-          "text": "Kasuga Taisha: camino de 3.000 farolillos de piedra entre el bosque"
-        },
-        {
-          "text": "Comida en Naramachi, el barrio de casas de comerciantes"
-        },
-        {
-          "text": "Jardín Isuien, o subida a Nigatsu-do para las vistas del atardecer sobre Nara"
-        },
-        {
-          "text": "Opción de vuelta: parada en Uji, la ciudad del té matcha, con el Byodo-in del billete de 10 yenes 🍵",
-          "highlight": true
-        }
-      ],
-      "places": [
-        {
-          "name": "Parque de Nara",
-          "desc": "Ciervos sagrados · galletas shika senbei en los puestos",
-          "q": "Nara Park"
-        },
-        {
-          "name": "Todai-ji",
-          "desc": "El Gran Buda · abre a las 7:30 en verano",
-          "q": "Todaiji Temple Nara"
-        },
-        {
-          "name": "Kasuga Taisha",
-          "desc": "Farolillos de piedra y bosque primario",
-          "q": "Kasuga Taisha Nara"
-        },
-        {
-          "name": "Naramachi",
-          "desc": "Casas de mercader restauradas y cafés",
-          "q": "Naramachi Nara"
-        },
-        {
-          "name": "Jardín Isuien",
-          "desc": "Jardín con el Todai-ji integrado en el paisaje",
-          "q": "Isuien Garden Nara"
-        },
-        {
-          "name": "Byodo-in (Uji)",
-          "desc": "El templo del billete de 10 yenes · parada opcional de vuelta",
-          "q": "Byodoin Temple Uji"
-        }
-      ],
-      "food": [
-        {
-          "name": "Nakatanidou",
-          "desc": "Mochi de artemisa golpeado a mano a toda velocidad · espectáculo y merienda",
-          "q": "Nakatanidou Nara"
-        },
-        {
-          "name": "Kamameshi Shizuka",
-          "desc": "Arroz en cazuela de hierro, cocina tradicional de Nara",
-          "q": "Kamameshi Shizuka Nara"
-        }
-      ],
-      "note": "Nara se hace en medio día largo. Los ciervos son mansos pero insistentes: si lleváis la galleta a la vista os rodean. Guardadla y dádsela de una en una.",
-      "tip": "Todai-ji abre a las 7:30 en verano. Llegar a las 8:00 significa el Gran Buda casi para vosotros y los ciervos con hambre, antes de hartarse de galletas. A las 11:00 la escena es completamente distinta.",
-      "indoor": "Interior del Todai-ji · Museo Nacional de Nara · Museo del Todai-ji",
-      "warn": "Los ciervos muerden bolsas, mapas y cualquier papel. Guardad los folletos, y ojo con los pasaportes en bolsillos abiertos."
-    },
-    {
-      "id": 13,
-      "date": "2027-08-16",
-      "emoji": "🍵",
-      "title": "Kioto · día flexible (Himeji opcional)",
-      "location": "Kioto",
-      "country": "jp",
-      "city": "kioto",
-      "type": [],
-      "sleep": "Kioto",
-      "sleepDetail": "Quinta y última noche en Kioto. Mañana se sale con las maletas hacia Osaka.",
-      "activities": [
-        {
-          "text": "Mañana sin prisas: recuperad una visita de Kioto que haya quedado pendiente o descansad tras los días de Obon.",
-          "highlight": true
-        },
-        {
-          "text": "Si todavía os interesa Himeji, sustituid el día de Kioto por una excursión al castillo y al jardín Koko-en. No intentéis sumar los dos planes.",
-          "highlight": true
-        },
-        {
-          "text": "Comida y horas centrales a cubierto; dejad la tarde ligera."
-        },
-        {
-          "text": "Atardecer por Gion o la ribera del Kamo y cena por Pontocho."
-        }
-      ],
-      "places": [
-        {
-          "name": "Gion · Hanamikoji",
-          "desc": "Paseo de tarde si os quedáis en Kioto",
-          "q": "Hanamikoji Street Kyoto"
-        },
-        {
-          "name": "Ribera del río Kamo",
-          "desc": "Paseo al atardecer",
-          "q": "Kamo River Kyoto"
-        },
-        {
-          "name": "Castillo de Himeji",
-          "desc": "Solo si elegís la excursión opcional",
-          "q": "Himeji Castle"
-        },
-        {
-          "name": "Jardín Koko-en",
-          "desc": "Junto al castillo de Himeji, opcional",
-          "q": "Kokoen Garden Himeji"
-        }
-      ],
-      "note": "Este día amortigua el calor y las aglomeraciones habituales de Obon. Himeji deja de estar de camino: sería una excursión de ida y vuelta desde Kioto.",
-      "warn": "Si elegís Himeji el 16 de agosto, verificad horarios y reservad los trenes que lo requieran: puede haber mucha demanda por Obon.",
-      "indoor": "Cafés y grandes almacenes de Kioto · galerías de Teramachi y Shinkyogoku"
-    },
-    {
-      "id": 14,
-      "date": "2027-08-17",
-      "emoji": "🐙",
-      "title": "Kioto → Osaka · castillo y Dotonbori",
-      "location": "Kioto · Osaka",
-      "country": "jp",
-      "city": "osaka",
-      "type": [
-        "train"
-      ],
-      "sleep": "Osaka",
-      "sleepDetail": "Noche en Osaka antes del vuelo a Naha del 18. Las reservas de Kansai aún deben cotejarse con este calendario.",
-      "activities": [
-        {
-          "text": "Tren de Kioto a Osaka y maletas al hotel. Es un traslado corto; comprobad la mejor estación según el alojamiento.",
-          "highlight": true
-        },
-        {
-          "text": "Castillo de Osaka y su museo si os apetece; en las horas de calor, priorizad el interior o el mercado de Kuromon."
-        },
-        {
-          "text": "Paseo por Shinsaibashi-suji, galería comercial cubierta, y primeras compras en Donki."
-        },
-        {
-          "text": "Noche en Dotonbori: cartel de Glico, neones sobre el canal y cena de takoyaki u okonomiyaki.",
-          "highlight": true
-        }
-      ],
-      "places": [
-        {
-          "name": "Castillo de Osaka",
-          "desc": "Museo y parque; mejor evitar las horas de más calor fuera",
-          "q": "Osaka Castle"
-        },
-        {
-          "name": "Mercado de Kuromon",
-          "desc": "Comida callejera en una galería cubierta",
-          "q": "Kuromon Ichiba Market"
-        },
-        {
-          "name": "Shinsaibashi-suji",
-          "desc": "Galería comercial cubierta",
-          "q": "Shinsaibashi-suji Shopping Street"
-        },
-        {
-          "name": "Dotonbori",
-          "desc": "Neones y cena junto al canal",
-          "q": "Dotonbori Osaka"
-        },
-        {
-          "name": "Don Quijote Dotonbori",
-          "desc": "Una opción para la checklist de compras",
-          "q": "Don Quijote Dotonbori"
-        }
-      ],
-      "food": [
-        {
-          "name": "Takoyaki Wanaka Sennichimae",
-          "desc": "Takoyaki en Osaka",
-          "q": "Takoyaki Wanaka Sennichimae"
-        },
-        {
-          "name": "Daruma Dotonbori",
-          "desc": "Kushikatsu en Dotonbori",
-          "q": "Kushikatsu Daruma Dotonbori"
-        }
-      ],
-      "note": "Al quitar Hiroshima, el traslado a Osaka se vuelve corto. Aprovechad el día para conocer la ciudad sin encadenar otro viaje largo.",
-      "tip": "No hace falta un pase regional para este traslado. Comparad el billete suelto o el pago con tarjeta IC según la ruta concreta.",
-      "indoor": "Museo del castillo · mercado de Kuromon · galerías de Shinsaibashi"
+      "note": "Dejad margen para preparar el traslado al aeropuerto. El vuelo a Okinawa sigue pendiente de comprar.",
+      "tip": "Comprobad si os conviene Itami o Kansai según el horario, equipaje y traslado desde Kioto.",
+      "indoor": "Tenryu-ji · cafeterías de Arashiyama · estación de Kioto"
     },
     {
       "id": 15,
       "date": "2027-08-18",
       "emoji": "🏝️",
-      "title": "Kansai → Naha · historia de Ryūkyū",
+      "title": "Kioto → Naha · historia de Ryūkyū",
       "location": "Naha",
       "country": "jp",
       "city": "okinawa",
@@ -1163,7 +1093,7 @@
       "sleepDetail": "Primera de tres noches en Naha (18–20 ago). El plan de la tarde depende de la hora del vuelo desde Kansai.",
       "activities": [
         {
-          "text": "Vuelo de Kansai a Naha pendiente de comprar: elegid una llegada que deje margen para el traslado y el hotel",
+          "text": "Traslado desde Kioto al aeropuerto elegido y vuelo a Naha pendiente de comprar; dejad margen para el check-in.",
           "highlight": true
         },
         {
@@ -1381,7 +1311,7 @@
         "fly"
       ],
       "sleep": "Seúl",
-      "sleepDetail": "5 noches en Seúl (21–25 ago). Zona recomendada: Myeongdong (céntrico), Insadong (tradicional) o Hongdae (ambiente joven).",
+      "sleepDetail": "Primera de cinco noches en The garden hotel (21–25 ago).",
       "activities": [
         {
           "text": "Desayuno y traslado al aeropuerto de Naha con margen según la hora del vuelo",
@@ -1923,7 +1853,7 @@
         },
         {
           "ic": "🛏️",
-          "text": "<b>Ryokan</b> — Reservad uno con cena kaiseki incluida y onsen. Precio para 3: 300–500 €/noche con media pensión. Es caro y vale cada euro: es la noche que se recuerda del viaje."
+          "text": "<b>Manten-no-Hoshi</b> — Habitación japonesa superior reservada para tres el 11 de agosto. La exportación no confirma onsen ni cena: revisad la confirmación antes de organizar la tarde."
         },
         {
           "ic": "🖼️",
@@ -1973,7 +1903,7 @@
       "items": [
         {
           "ic": "🚆",
-          "text": "<b>Cómo llegar</b> — Desde Kioto: JR Nara Line Rapid (~45 min, cubierto por el pase de JR West) o Kintetsu Limited Express (~35 min, deja más cerca del parque)."
+          "text": "<b>Cómo llegar</b> — El 15 de agosto salís de Osaka y regresáis allí para dormir. Comparad JR y Kintetsu según el punto de partida y la estación que os convenga en Nara."
         },
         {
           "ic": "🚶",
@@ -2155,7 +2085,7 @@
         "leg": "Itami → Okinawa",
         "route": "ITM → OKA",
         "date": "Mié 18 ago",
-        "detail": "Pendiente de comprar para llegar a Naha el 18 de agosto. Itami (ITM) es una opción desde Kansai; elegid horario que deje margen para Shuri o simplificad la tarde.",
+        "detail": "Pendiente de comprar para llegar a Naha el 18 de agosto. La última noche en Kansai se duerme en Kioto; comparad Itami y Kansai según horario, traslado y equipaje.",
         "options": "Kansai (KIX) queda como alternativa si sus horarios o el precio total con equipaje encajan mejor.",
         "verify": true,
         "verifyNote": "Comprobad aeropuerto, horario, equipaje y llegada a Naha el 18 antes de reservar visitas de tarde.",
@@ -2242,7 +2172,7 @@
     ]
   },
   "lodging": {
-    "note": "Hay reservas de alojamiento comunicadas que se irán incorporando al comprobar sus capturas. Las zonas y precios son orientativos para las estancias aún sin documentar. El estado de cada reserva aparece en Alojamientos.",
+    "note": "Reservas cotejadas con la exportación de Booking del 30 de diciembre de 2026. La noche del 10 de agosto en Tokio no aparece cubierta. La exportación no incluye importes ni enlaces directos a las fichas públicas; los botones de Booking abren una búsqueda con las fechas de cada estancia.",
     "nights": [
       {
         "city": "En el avión",
@@ -2256,58 +2186,115 @@
         "city": "Tokio",
         "nights": "5–10 ago",
         "count": 6,
-        "zone": "Shinjuku o Shinagawa",
-        "price": "180–260 €/noche",
-        "note": "Seis noches en la misma base, con Nikko seguro y Kamakura/Enoshima como excursión opcional."
+        "zone": "Ueno",
+        "price": "Importe pendiente",
+        "note": "Tabist HOTEL UENO 39 cubre del 5 al 10 (5 noches). Falta documentar la noche del 10."
       },
       {
         "city": "Hakone",
         "nights": "11 ago",
         "count": 1,
-        "zone": "Hakone-Yumoto o Gora",
-        "price": "300–500 €/noche",
-        "note": "⭐ Ryokan con onsen y cena kaiseki. Es la noche especial del viaje: reservad con meses de antelación y confirmad la política de tatuajes."
-      },
-      {
-        "city": "Kioto",
-        "nights": "12–16 ago",
-        "count": 5,
-        "zone": "Estación de Kioto o Karasuma/Shijo",
-        "price": "200–300 €/noche",
-        "note": "Cinco noches, incluida una jornada flexible. Parte de la estancia coincide con el periodo habitual de Obon."
+        "zone": "Hakone",
+        "price": "Importe pendiente",
+        "note": "Manten-no-Hoshi reservado para una noche; confirmar si hay onsen y cena incluidos."
       },
       {
         "city": "Osaka",
-        "nights": "17 ago",
-        "count": 1,
-        "zone": "Namba o Umeda",
-        "price": "170–250 €/noche",
-        "note": "La noche anterior al vuelo a Naha del 18. El resto de reservas de Kansai todavía debe cotejarse con el itinerario."
+        "nights": "12–15 ago",
+        "count": 4,
+        "zone": "Umeda",
+        "price": "Importe pendiente",
+        "note": "Hotel Monterey Osaka registrado como reserva de un colaborador. Confirmar sus condiciones en la reserva original."
+      },
+      {
+        "city": "Kioto",
+        "nights": "16–17 ago",
+        "count": 2,
+        "zone": "Estación de Kioto",
+        "price": "Importe pendiente",
+        "note": "Kyoto Tower Hotel Annex; salida el 18 de agosto hacia Okinawa."
       },
       {
         "city": "Okinawa",
         "nights": "18–20 ago",
         "count": 3,
-        "zone": "Naha · Nishi / zona del puerto",
-        "price": "150–280 €/noche",
-        "note": "Tres noches en Naha: historia de Ryūkyū el 18, Tokashiki el 19 y Ogimi en coche el 20."
+        "zone": "Naha",
+        "price": "Importe pendiente",
+        "note": "hotel androoms Naha Port: Tokashiki el 19 y Ogimi en coche el 20."
       },
       {
         "city": "Seúl",
         "nights": "21–25 ago",
         "count": 5,
-        "zone": "Myeongdong, Insadong o Hongdae",
-        "price": "100–160 €/noche",
-        "note": "Notablemente más barato que Japón. Buenos apartamentos familiares en Airbnb."
+        "zone": "Seúl",
+        "price": "Importe pendiente",
+        "note": "The garden hotel; salida hacia Madrid el 26 de agosto."
       }
     ],
-    "bookings": {},
+    "bookings": {
+      "Tokio": {
+        "booked": true,
+        "status": "Confirmada en Booking",
+        "name": "Tabist HOTEL UENO 39",
+        "checkIn": "2027-08-05",
+        "checkOut": "2027-08-10",
+        "cancelUntil": "2027-08-04",
+        "cancelUntilLabel": "antes del 4 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
+        "note": "Habitación registrada para 3 personas. No cubre la noche del 10 de agosto."
+      },
+      "Hakone": {
+        "booked": true,
+        "status": "Confirmada en Booking",
+        "name": "Manten-no-Hoshi",
+        "checkIn": "2027-08-11",
+        "checkOut": "2027-08-12",
+        "cancelUntil": "2027-08-06",
+        "cancelUntilLabel": "antes del 6 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
+        "note": "Habitación japonesa superior para 3 personas. La exportación no confirma onsen ni cena."
+      },
+      "Osaka": {
+        "booked": true,
+        "status": "Registrada; verificar colaborador",
+        "name": "Hotel Monterey Osaka",
+        "checkIn": "2027-08-12",
+        "checkOut": "2027-08-16",
+        "cancellationPolicy": "La exportación no incluye el plazo de cancelación de esta reserva de colaborador. Consultad la confirmación original.",
+        "note": "Reserva registrada en Booking mediante un colaborador; confirmad el estado final con el proveedor."
+      },
+      "Kioto": {
+        "booked": true,
+        "status": "Confirmada en Booking",
+        "name": "Kyoto Tower Hotel Annex",
+        "checkIn": "2027-08-16",
+        "checkOut": "2027-08-18",
+        "cancelUntil": "2027-08-14",
+        "cancelUntilLabel": "antes del 14 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
+        "note": "Habitación registrada para 3 personas."
+      },
+      "Okinawa": {
+        "booked": true,
+        "status": "Confirmada en Booking",
+        "name": "hotel androoms Naha Port",
+        "checkIn": "2027-08-18",
+        "checkOut": "2027-08-21",
+        "cancelUntil": "2027-08-17",
+        "cancelUntilLabel": "antes del 17 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
+        "note": "Habitación registrada para 3 personas."
+      },
+      "Seúl": {
+        "booked": true,
+        "status": "Confirmada en Booking",
+        "name": "The garden hotel",
+        "checkIn": "2027-08-21",
+        "checkOut": "2027-08-26",
+        "cancellationPolicy": "La exportación marca la política como desconocida y no permite fijar un plazo de cancelación. Consultad la confirmación en Booking.",
+        "note": "Habitación registrada para 3 personas."
+      }
+    },
     "tips": [
-      "<b>22 noches en total</b> — 21 en alojamiento y 1 en el avión. Okinawa son tres noches (18–20 ago); comprobad las demás reservas de Kansai contra este calendario.",
-      "<b>Habitación para 3 en Japón</b> — Filtrad por habitación triple o apartamento y comprobad la ocupación máxima antes de reservar. Los aparthoteles pueden ser buena opción para tres.",
-      "<b>Impuesto de alojamiento</b> — Tokio, Kioto y Osaka cobran una tasa por persona y noche, que se paga en el hotel y no viene en el precio online. Son unos pocos euros, pero con 3 personas y 21 noches suma.",
-      "<b>Cancelación gratuita</b> — Mientras el itinerario esté sin cerrar, reservad siempre con cancelación gratuita. Cuesta un poco más y os deja rehacer el viaje sin perder dinero.",
-      "<b>Cuándo reservar</b> — Cotizad cuanto antes Tokio, el ryokan de Hakone, Kioto y Osaka. Las fechas incluyen el periodo habitual de Obon; comprobad disponibilidad y cancelación."
+      "<b>22 noches en total</b> — 20 documentadas en seis alojamientos, una sin hotel documentado (Tokio, 10 ago) y una en el avión.",
+      "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
+      "<b>Importes</b> — El ZIP no incluye precios de los hoteles. Info → Gastos los sumará cuando consten los importes de cada reserva."
     ]
   },
   "transport": {
@@ -2851,17 +2838,17 @@
     },
     {
       "id": "ryokan",
-      "text": "Reservar el ryokan de Hakone (con onsen y cena kaiseki)",
+      "text": "Confirmar qué incluyen la habitación y la cena en Manten-no-Hoshi",
       "when": "cuanto antes",
-      "why": "Los buenos se agotan con muchísima antelación, y es la noche especial del viaje.",
+      "why": "La estancia está registrada, pero la exportación no confirma onsen ni comidas. Revisad la confirmación antes de organizar la tarde.",
       "due": "2026-12-31",
       "priority": "alta"
     },
     {
       "id": "hoteles-kansai",
-      "text": "Reservar Kioto y Osaka",
+      "text": "Verificar Hotel Monterey Osaka y las condiciones de los alojamientos",
       "when": "cuanto antes",
-      "why": "La estancia coincide con el periodo habitual de Obon; comprobad disponibilidad y cancelación gratuita.",
+      "why": "Osaka figura como reserva de colaborador. La exportación tampoco incluye su plazo de cancelación ni el de Seúl.",
       "due": "2026-12-31",
       "priority": "alta"
     },
@@ -2979,6 +2966,14 @@
       "why": "La visita cultural y la comida dependen de disponibilidad y horarios reales.",
       "due": "2027-06-01",
       "priority": "media"
+    },
+    {
+      "id": "hotel-tokio-10",
+      "text": "Confirmar alojamiento para la noche del 10 de agosto en Tokio",
+      "when": "cuanto antes",
+      "why": "Tabist HOTEL UENO 39 termina el 10 y Hakone empieza el 11; la exportación no muestra hotel para esa noche.",
+      "due": "2026-12-31",
+      "priority": "urgente"
     }
   ],
   "backlog": {
@@ -3035,16 +3030,16 @@
       {
         "name": "Himeji",
         "why": "Castillo original y jardín Koko-en.",
-        "reason": "Ya no queda de camino al quitar Hiroshima. Si os sigue apeteciendo, cabe como excursión opcional desde Kioto el día 13.",
+        "reason": "Ya no queda de camino al quitar Hiroshima. Si os sigue apeteciendo, cabe como excursión opcional desde Osaka el 14 de agosto.",
         "cost": "1 día · opcional"
       }
     ]
   },
   "suggestions": [
     {
-      "title": "Kioto era la pieza que faltaba",
+      "title": "Osaka y Kioto según las reservas",
       "emoji": "⛩️",
-      "text": "Cinco noches en Kioto (12–16 de agosto) permiten visitar Fushimi Inari, Higashiyama, Arashiyama y Nara sin pasar por Hiroshima. El último día queda flexible; Himeji sería una excursión opcional, no una parada de camino.",
+      "text": "Las reservas sitúan Osaka del 12 al 16 de agosto y Kioto del 16 al 18. Nara sale desde Osaka; Fushimi Inari, Higashiyama y Arashiyama quedan en los dos días de Kioto. Himeji es opcional desde Osaka.",
       "impact": "grande"
     },
     {
@@ -3056,13 +3051,13 @@
     {
       "title": "Sin Hiroshima ni Miyajima",
       "emoji": "🧭",
-      "text": "Quitamos las dos noches de Hiroshima y la excursión a Miyajima. Una noche pasa a Tokio para Kamakura y otra a Kioto para ir con más calma. Se conserva la duración total del viaje.",
+      "text": "Hiroshima y Miyajima quedan fuera. La ruta mantiene Kamakura como excursión opcional y las noches de Kansai se ajustan a los hoteles registrados: cuatro en Osaka y dos en Kioto.",
       "impact": "ruta"
     },
     {
       "title": "La ruta no retrocede nunca",
       "emoji": "🧭",
-      "text": "Madrid → Tokio (con Nikko y Kamakura/Enoshima opcional) → Hakone → Kioto (con Nara y quizá Himeji) → Osaka → Okinawa → Seúl → Madrid. Hiroshima y Miyajima salen del recorrido principal; los vuelos y las fechas de entrada y regreso siguen iguales.",
+      "text": "Madrid → Tokio (con Nikko y Kamakura/Enoshima opcional) → Hakone → Osaka (con Nara y quizá Himeji) → Kioto → Okinawa → Seúl → Madrid. Los vuelos internos siguen pendientes.",
       "impact": "estructura"
     },
     {
@@ -3074,7 +3069,7 @@
     {
       "title": "Lo que no ha entrado, y por qué",
       "emoji": "📋",
-      "text": "Hiroshima y Miyajima salen por vuestra preferencia actual. Himeji queda como excursión opcional desde Kioto. Las demás ideas siguen en la lista de reserva, con el motivo de cada descarte.",
+      "text": "Hiroshima y Miyajima salen por vuestra preferencia actual. Himeji queda como excursión opcional desde Osaka. Las demás ideas siguen en la lista de reserva, con el motivo de cada descarte.",
       "impact": "info"
     }
   ],

@@ -567,7 +567,9 @@ const APP_VERSION = '@@APP_VERSION@@';
   function hotelLinks(stay, booking) {
     if (!booking?.booked || !booking.name) return '';
     const bookingUrl = publicBookingUrl(booking.bookingUrl || booking.url);
-    const searchUrl = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(booking.name + ', ' + stay.city);
+    const dates = booking.checkIn && booking.checkOut
+      ? '&checkin=' + encodeURIComponent(booking.checkIn) + '&checkout=' + encodeURIComponent(booking.checkOut) : '';
+    const searchUrl = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(booking.name + ', ' + stay.city) + dates;
     const mapQuery = [booking.name, booking.address, stay.city].filter(Boolean).join(', ');
     const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
     return '<div class="wrap" style="margin-top:10px">' +
@@ -584,6 +586,11 @@ const APP_VERSION = '@@APP_VERSION@@';
     }
     if (booking.cancellationPolicy) return booking.cancellationPolicy;
     return 'Límite de cancelación pendiente de comprobar en la reserva.';
+  }
+
+  function bookingCoversNight(booking, date) {
+    return booking?.booked === true && (!booking.checkIn || date >= booking.checkIn) &&
+      (!booking.checkOut || date < booking.checkOut);
   }
 
   // ─────────────────────────────────────────────────────────── tema
@@ -821,7 +828,8 @@ const APP_VERSION = '@@APP_VERSION@@';
         continue;
       }
       const city = sleepCity(d);
-      const booking = bookings[city] || {};
+      const candidate = bookings[city] || {};
+      const booking = bookingCoversNight(candidate, iso) ? candidate : {};
       const name = booking.booked && booking.name ? booking.name : city;
       h += '<button type="button" class="calendar-day in-trip" style="--stay-color:' +
         (stayColors[city] || '#64748b') + '" data-calendar-day="' + d.id + '"' +
@@ -832,7 +840,8 @@ const APP_VERSION = '@@APP_VERSION@@';
     h += '</div></div>';
     const d = days.find(x => x.id === selected) || days[0];
     const city = sleepCity(d);
-    const booking = bookings[city] || {};
+    const candidate = bookings[city] || {};
+    const booking = bookingCoversNight(candidate, d.date) ? candidate : {};
     h += '<div class="card" id="calendar-detail"><div class="eyebrow">Día ' + d.id + ' · ' + esc(fmtLong(d.date)) + '</div>' +
       '<h2 style="font-size:18px">Esta noche: ' + esc(city === 'Casa' ? 'en casa' : city === 'En el avión' ? 'en el avión' : city) + '</h2>';
     if (city !== 'Casa' && city !== 'En el avión') {
@@ -1135,15 +1144,17 @@ const APP_VERSION = '@@APP_VERSION@@';
     const lo = TRIP.lodging || {};
     const stays = (lo.nights || []).filter(stay => stay.city !== 'En el avión');
     const bookings = lo.bookings || {};
-    const reserved = stays.filter(stay => bookings[stay.city]?.booked === true).length;
+    const stayDays = days.filter(d => sleepCity(d) !== 'En el avión' && sleepCity(d) !== 'Casa');
+    const covered = stayDays.filter(d => bookingCoversNight(bookings[sleepCity(d)], d.date)).length;
     let h = '<div class="card flat"><div class="eyebrow">Alojamientos</div>' +
-      '<h2 style="font-size:20px">' + reserved + ' de ' + stays.length + ' reservas documentadas</h2>' +
+      '<h2 style="font-size:20px">' + covered + ' de ' + stayDays.length + ' noches con reserva documentada</h2>' +
       '<div class="small muted" style="margin-top:7px">Cada ficha muestra el estado, el límite de cancelación y los enlaces del hotel cuando consten en la reserva.</div>' +
       (lo.note ? '<div class="tiny" style="margin-top:8px">' + esc(lo.note) + '</div>' : '') + '</div>';
     for (const stay of stays) {
       const booking = bookings[stay.city] || {};
       const booked = booking.booked === true;
       const stayDays = days.filter(d => sleepCity(d) === stay.city);
+      const uncoveredDays = stayDays.filter(d => !bookingCoversNight(booking, d.date));
       const firstDay = stayDays[0];
       const checkout = stayDays.length ? nextISO(stayDays[stayDays.length - 1].date) : null;
       h += '<div class="card"><div class="row wrap"><h2 style="flex:1;min-width:120px;font-size:17px">🏨 ' + esc(stay.city) + '</h2>' +
@@ -1160,10 +1171,8 @@ const APP_VERSION = '@@APP_VERSION@@';
           (Number.isFinite(booking.totalEur) ? '<div class="small" style="margin-top:8px"><b>Importe de la reserva:</b> ' + nf(booking.totalEur, 2) + ' €</div>' : '') +
           '<div class="small" style="margin-top:10px">' + esc(cancellationText(booking)) + '</div>' +
           hotelLinks(stay, booking);
-        if (booking.checkIn && booking.checkOut && firstDay && checkout &&
-            (booking.checkIn !== firstDay.date || booking.checkOut !== checkout)) {
-          h += '<div class="note" style="margin-top:10px">Las fechas de esta reserva no coinciden con las noches del itinerario. Revisadlas antes del viaje.</div>';
-        }
+        if (uncoveredDays.length) h += '<div class="note" style="margin-top:10px">Sin reserva documentada para: ' +
+          uncoveredDays.map(d => esc(fmtShort(d.date))).join(', ') + '. Confirmad dónde dormiréis.</div>';
       } else {
         h += '<div class="small muted" style="margin-top:10px">Reserva aún no documentada en la app.' +
           (stay.zone ? ' Zona sugerida: ' + esc(stay.zone) + '.' : '') + '</div>';
@@ -1256,6 +1265,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     const hotelBookings = (lo.nights || []).filter(stay => lo.bookings?.[stay.city]?.booked === true);
     const hotelsMissingAmount = hotelBookings.length - hotelItems.length;
     let h = '<div class="card flat"><div class="eyebrow">Gastos y reservas</div>' +
+      '<div class="tiny">Total con importe conocido</div>' +
       '<h2 style="font-size:23px">' + nf(total, 2) + ' €</h2>' +
       '<div class="small muted" style="margin-top:7px">Suma de importes documentados de reservas. No indica que se hayan pagado: el estado de pago se muestra solo si consta.</div>' +
       (hotelsMissingAmount ? '<div class="tiny" style="margin-top:8px">Falta el importe de ' + hotelsMissingAmount + ' ' + plural(hotelsMissingAmount, 'reserva de alojamiento', 'reservas de alojamiento') + '.</div>' : '') +
