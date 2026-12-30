@@ -79,6 +79,11 @@
         "date": "2026-12-30",
         "summary": "Alojamientos cotejados con la exportación de Booking",
         "detail": "Se incorporan seis estancias del viaje, se ajustan las noches de Osaka y Kioto a las fechas registradas y se señala la noche del 10 de agosto sin hotel documentado. La exportación no incluye importes y solo permite fechar cuatro políticas flexibles de cancelación."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Okinawa: ferry, cultura rural y logística",
+        "detail": "La nota de Carlos del 18 al 21 de agosto concreta la excursión sin coche a Aharen, el contacto comunitario respetuoso en Ogimi y las referencias de horarios y reservas. Se mantienen como pendientes de confirmar los servicios de 2027, los vuelos internos y el coche; el alojamiento de Naha ya figura reservado en Booking."
       }
     ]
   },
@@ -1090,14 +1095,14 @@
         "fly"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "Primera de tres noches en Naha (18–20 ago). El plan de la tarde depende de la hora del vuelo desde Kansai.",
+      "sleepDetail": "Primera de tres noches en hotel androoms Naha Port (18–20 ago). La visita a Shuri depende de la hora del vuelo desde Kansai.",
       "activities": [
         {
           "text": "Traslado desde Kioto al aeropuerto elegido y vuelo a Naha pendiente de comprar; dejad margen para el check-in.",
           "highlight": true
         },
         {
-          "text": "Si llegáis antes de media tarde: Castillo de Shuri y paseo por la calle empedrada de Shuri Kinjo-cho"
+          "text": "Si llegáis con 3–4 horas libres: Castillo de Shuri y paseo por la calle empedrada de Kinjo-cho; comprobad qué zonas del castillo están abiertas"
         },
         {
           "text": "Comprobar en la web oficial si el interior de Shuri requiere reserva para agosto de 2027"
@@ -1145,7 +1150,7 @@
         }
       ],
       "note": "Tres noches en Naha. Shuri solo cabe si el vuelo llega con margen; no se ha comprado todavía el trayecto a Okinawa.",
-      "tip": "Verificad horario, estado de apertura y posibles reservas en la <a href=\"https://oki-park.jp/shurijo/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de Shuri</a>. La fecha de apertura de reservas para 2027 no está confirmada.",
+      "tip": "Revisad entradas y posibles franjas horarias en la <a href=\"https://oki-park.jp/shurijo/en/ticket_guide/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de Shuri</a>. La nota sitúa una posible apertura de reservas el 1 de junio de 2027 a las 13:00 (Japón), pero no está confirmada.",
       "indoor": "Castillo de Shuri si está abierto · tiendas de Tsuboya",
       "warn": "No compréis una visita con hora fija hasta tener el vuelo a Naha."
     },
@@ -1164,11 +1169,11 @@
       "sleepDetail": "Segunda noche en Naha. Excursión sin coche desde el puerto de Tomari.",
       "activities": [
         {
-          "text": "Ir temprano al puerto de Tomari y recoger los billetes del barco a Tokashiki",
+          "text": "Comprobar el estado de navegación antes de salir; suele actualizarse por la mañana. Ir a Tomari con margen, billetes y algo de efectivo",
           "highlight": true
         },
         {
-          "text": "Barco rápido o ferry según horarios y plazas de agosto de 2027; aún no hay salida confirmada",
+          "text": "Barco rápido o ferry hasta Tokashiki y autobús local a Aharen (unos 10–15 min); horarios y plazas de 2027 pendientes",
           "highlight": true
         },
         {
@@ -1221,7 +1226,7 @@
         }
       ],
       "note": "Día prioritario de playa paradisíaca. Los horarios de barco del verano de 2027 y las plazas aún deben confirmarse; no se alquila coche.",
-      "tip": "Consultad y reservad el barco en la <a href=\"https://www.vill.tokashiki.okinawa.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de Tokashiki</a>. La referencia de abrir reservas unos dos meses antes apunta al 19 de junio, pero comprobad el plazo real. El estado del mar manda.",
+      "tip": "Consultad la <a href=\"https://www.vill.tokashiki.okinawa.jp/sempakujoho/3027.html\" target=\"_blank\" rel=\"noopener noreferrer\">información oficial del barco</a> y la <a href=\"https://tokashiki-ferry.jp/Senpaku/portal\" target=\"_blank\" rel=\"noopener noreferrer\">reserva oficial</a>. Referencias actuales, no horarios de 2027: rápido 09:00→09:40 y 16:30→17:10; ferry 10:00→11:10 y 16:00→17:10. Intentad reservar hacia el 19 de junio si el calendario lo permite.",
       "indoor": "Descanso en Naha si se cancela la navegación",
       "warn": "Viento fuerte o tifón pueden cancelar los barcos. Si el mar está peligroso, no forcéis otra excursión marítima."
     },
@@ -1237,28 +1242,28 @@
         "drive"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "Tercera y última noche en Naha. Se devuelve el coche en la ciudad antes del vuelo del día siguiente.",
+      "sleepDetail": "Tercera y última noche en hotel androoms Naha Port. Devolved el coche en Naha el viernes para dejar libre el traslado al vuelo del sábado.",
       "activities": [
         {
           "text": "Recoger el coche en Naha al abrir la oficina; la sucursal ORIX Loisir publica 08:00, verificar horario de 2027",
           "highlight": true
         },
         {
-          "text": "Conducir hacia Ogimi con margen para tráfico: la llegada antes de las 10:00 no está garantizada"
+          "text": "Conducir hacia Ogimi (unos 90 km y 1 h 40 min por trayecto como referencia); con recogida a las 08:00, no contéis con llegar a las 09:15"
         },
         {
           "text": "Parada breve en el monumento de la declaración de longevidad de Ogimi"
         },
         {
-          "text": "Visitar el centro de bashōfu de Kijoka si abre y admite visitas ese día",
+          "text": "Visitar el centro de bashōfu de Kijoka si abre y admite visitas; el horario de 10:00–17:00 es orientativo",
           "highlight": true
         },
         {
-          "text": "Comer en Emi no Mise solo si se confirma apertura y reserva para el viernes 20",
+          "text": "Comer en Emi no Mise hacia mediodía solo si se confirma apertura y reserva para el viernes 20",
           "highlight": true
         },
         {
-          "text": "Pasar por Michi-no-Eki Ogimi y recorrer con calma la zona rural y Shioya Bay"
+          "text": "Pasar por Michi-no-Eki Ogimi y el centro de visitantes de Yanbaru; después, pueblos rurales y Shioya Bay sin prisas"
         },
         {
           "text": "Iniciar el regreso con margen para repostar y devolver el coche en Naha antes del cierre",
@@ -1278,7 +1283,7 @@
         },
         {
           "name": "Michi-no-Eki Ogimi",
-          "desc": "Productos locales e información de Yanbaru",
+          "desc": "Productos locales e información del centro de visitantes de Yanbaru",
           "q": "Michi no Eki Ogimi Okinawa"
         },
         {
@@ -1294,8 +1299,8 @@
           "q": "Emi no Mise Ogimi Okinawa"
         }
       ],
-      "note": "La prioridad es Ogimi y conocer su cultura rural con respeto. No hay ninguna visita que garantice conocer a personas centenarias. Se puede consultar a la asociación turística si organiza experiencias comunitarias.",
-      "tip": "Contactad antes con <a href=\"https://ogimi-tourism.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Ogimi Tourism Association</a> y con Emi no Mise. El horario de ORIX obliga a salir con margen; si el trayecto se alarga, recortad paradas en vez de apurar la devolución.",
+      "note": "La prioridad es conocer la vida y cultura rural con respeto. Preguntad a la asociación turística por visitas guiadas, cocina, agricultura o artesanía; cualquier encuentro con residentes debe estar organizado y contar con su consentimiento. No se garantiza conocer a personas centenarias.",
+      "tip": "Contactad antes con <a href=\"https://ogimi-tourism.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Ogimi Tourism Association</a> y con Emi no Mise. ORIX publica 08:00–19:00: comenzad el regreso hacia las 16:00 y recortad paradas si hay tráfico. Consultad la <a href=\"https://visitokinawajapan.com/plan-your-trip/getting-around-okinawa/rental-vehicles-in-okinawa/\" target=\"_blank\" rel=\"noopener noreferrer\">guía oficial para conducir en Okinawa</a>.",
       "indoor": "Centro de bashōfu, si está abierto · restaurante reservado",
       "warn": "El plan de una jornada desde Naha es intenso. Confirmad permiso internacional, seguro, horario de devolución y condiciones de carretera."
     },
@@ -2167,7 +2172,7 @@
         "routeOrigin": "ORIX Rent a Car Loisir Hotel Counter Naha",
         "routeDestination": "Ogimi Village Okinawa",
         "plan": "Salida temprana hacia Ogimi: bashōfu, cocina local y paisaje de Yanbaru. Regreso con margen para devolver el coche el viernes.",
-        "note": "ORIX Loisir Hotel Counter, en Nishi, publica 08:00–19:00. Confirmad horario y disponibilidad de 2027; recoger a las 07:00 no es un supuesto seguro. Emi no Mise y las visitas requieren comprobación previa."
+        "note": "ORIX Loisir Hotel Counter, en Nishi, publica 08:00–19:00. Confirmad horario y disponibilidad de 2027; recoger a las 07:00 no es un supuesto seguro. El coche se necesita para Ogimi, no para Naha ni Tokashiki. Devolvedlo el viernes; verificad con la DGT y la empresa el permiso internacional de 1949, el carné español y el pasaporte."
       }
     ]
   },
@@ -2945,7 +2950,7 @@
       "id": "tokashiki-barco",
       "text": "Consultar y reservar el barco de ida y vuelta a Tokashiki para el 19 de agosto",
       "when": "cuando abra el calendario",
-      "why": "Las salidas de verano pueden llenarse y dependen del estado del mar.",
+      "why": "Consultad horarios y reserva oficial; las salidas de verano pueden llenarse. Revisad esa mañana el estado de navegación antes de ir a Tomari.",
       "due": "2027-06-19",
       "dueLabel": "aprox. junio de 2027; confirmar apertura de reservas",
       "priority": "alta"
@@ -2954,7 +2959,7 @@
       "id": "shuri-interior",
       "text": "Comprobar apertura y reserva de interiores del Castillo de Shuri para el 18 de agosto",
       "when": "al publicarse el calendario de 2027",
-      "why": "La visita solo cabe si el vuelo a Naha llega temprano.",
+      "why": "La visita completa necesita unas 3–4 horas y solo cabe si el vuelo a Naha llega temprano. La fecha orientativa de apertura de reservas del 1 de junio a las 13:00 (Japón) debe verificarse.",
       "due": "2027-06-01",
       "dueLabel": "junio de 2027; fecha de apertura por confirmar",
       "priority": "media"
@@ -2963,7 +2968,7 @@
       "id": "ogimi-contacto",
       "text": "Consultar experiencia comunitaria en Ogimi y reservar Emi no Mise si abre el 20 de agosto",
       "when": "con antelación",
-      "why": "La visita cultural y la comida dependen de disponibilidad y horarios reales.",
+      "why": "Preguntad por guía local, cocina, agricultura o artesanía con consentimiento de los residentes. Confirmad también apertura y mesa en Emi no Mise.",
       "due": "2027-06-01",
       "priority": "media"
     },
