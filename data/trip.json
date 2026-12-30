@@ -5,7 +5,7 @@
     "start": "2027-08-04",
     "end": "2027-08-26",
     "datesConfirmed": true,
-    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados; vuelos internos y alojamientos pendientes.",
+    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados; vuelos internos pendientes. Hay reservas de alojamiento comunicadas por Carlos que aún deben incorporarse a la app.",
     "travelers": [
       {
         "name": "Carlos",
@@ -54,6 +54,11 @@
         "date": "2026-12-30",
         "summary": "Sección de vuelos y datos de reserva",
         "detail": "Nueva pestaña con los horarios, aeropuertos, duración, escalas e importe total de los dos trayectos internacionales reservados, según el resumen facilitado por Carlos. Se prioriza Itami para Okinawa; los dos vuelos internos siguen pendientes."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Calendario de noches y alojamientos",
+        "detail": "El calendario colorea cada noche por ciudad y abre la ficha del hotel. Alojamientos pasa al menú principal para mostrar estado, cancelación y enlaces. Las reservas se marcarán como confirmadas cuando se cotejen las capturas."
       }
     ]
   },
@@ -2200,7 +2205,7 @@
     ]
   },
   "lodging": {
-    "note": "Zonas y precios orientativos; cotizad alojamientos para tres personas del 5 al 25 de agosto. En torno a Obon puede haber más demanda y tarifas altas. El estado de cada reserva aparece en Info → Alojamientos.",
+    "note": "Hay reservas de alojamiento comunicadas que se irán incorporando al comprobar sus capturas. Las zonas y precios son orientativos para las estancias aún sin documentar. El estado de cada reserva aparece en Alojamientos.",
     "nights": [
       {
         "city": "En el avión",
@@ -2261,7 +2266,7 @@
     ],
     "bookings": {},
     "tips": [
-      "<b>22 noches en total</b> — 21 en alojamiento y 1 en el avión. El estado de las reservas se muestra en Info → Alojamientos.",
+      "<b>22 noches en total</b> — 21 en alojamiento y 1 en el avión. El estado documentado de cada reserva se muestra en Alojamientos.",
       "<b>Habitación para 3 en Japón</b> — Filtrad por habitación triple o apartamento y comprobad la ocupación máxima antes de reservar. Los aparthoteles pueden ser buena opción para tres.",
       "<b>Impuesto de alojamiento</b> — Tokio, Kioto y Osaka cobran una tasa por persona y noche, que se paga en el hotel y no viene en el precio online. Son unos pocos euros, pero con 3 personas y 21 noches suma.",
       "<b>Cancelación gratuita</b> — Mientras el itinerario esté sin cerrar, reservad siempre con cancelación gratuita. Cuesta un poco más y os deja rehacer el viaje sin perder dinero.",

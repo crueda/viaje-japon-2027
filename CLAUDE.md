@@ -69,9 +69,13 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
 - Cualquier elemento con **`booked: true`** (ya reservado): no se cambia su fecha
   ni su hora. Si un deseo nuevo choca con él, se propone una alternativa.
 - Los hoteles confirmados van en `lodging.bookings`, usando como clave la ciudad
-  de `lodging.nights` y los campos `booked`, `name`, `address`, `phone`, `url` y
-  `note`. Marcar `booked: true` solo cuando Carlos confirme la reserva. No
-  incluir localizadores ni datos de pago en el repositorio público.
+  de `lodging.nights`. La ficha admite `booked`, `status`, `name`, `address`,
+  `phone`, `bookingUrl` (ficha pública del hotel), `cancelUntil` (fecha ISO),
+  `cancelUntilLabel` (plazo exacto con hora y zona, si consta),
+  `cancellationPolicy` (si no hay plazo de cancelación), `checkIn`, `checkOut`
+  y `note`. Marcar `booked: true` solo cuando Carlos confirme la
+  reserva y se hayan cotejado las fechas. No incluir localizadores, enlaces de
+  gestión de reservas ni datos de pago en el repositorio público.
 - Cualquier elemento con **`locked: true`** (Carlos lo ha decidido y punto): se
   mantiene intacto y el resto se reorganiza a su alrededor.
 - El periodo habitual de **Obon en agosto** puede elevar la demanda de trenes y

@@ -7,7 +7,7 @@ de terceros.
 **La app:** <https://crueda.github.io/viaje-japon-2027/>
 
 Carlos, Angelica y Sara · 23 días · del 4 al 26 de agosto de 2027
-(vuelos internacionales reservados; vuelos internos y alojamientos pendientes).
+(vuelos internacionales reservados; vuelos internos pendientes; reservas de alojamiento por incorporar).
 
 Ruta actual: Tokio (Nikko seguro; Kamakura y Enoshima opcionales) → Hakone →
 Kioto (Nara; Himeji opcional) → Osaka → Okinawa → Seúl. Hiroshima y Miyajima
@@ -69,14 +69,11 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 
 ## La app
 
-Cinco pestañas principales: **Días** (los 23, uno a uno, con el día actual
-destacado), **Ruta** (la línea del viaje con la ficha de cada ciudad),
-**Vuelos** (los cuatro trayectos, su reserva y enlaces para consultar el estado),
-**Cambio** (EUR ↔ JPY ↔ KRW) e **Info**. La cuenta atrás aparece en la cabecera.
-Dentro de Info hay cuatro apartados:
-**Viaje** (preparativos, transporte y otros datos),
-**Alojamientos** (las seis estancias y el estado de cada reserva),
-**Compras** (checklist) y **Salud** (urgencias, asistencia y datos del seguro).
+Siete pestañas principales: **Días** (los 23, uno a uno), **Calendario** (cada
+noche coloreada por ciudad, con el hotel del día), **Ruta**, **Vuelos**,
+**Alojamientos** (reservas, cancelación, Booking y Maps), **Cambio** e **Info**.
+La cuenta atrás aparece en la cabecera. Dentro de Info están **Viaje**
+(preparativos, transporte y otros datos), **Compras** y **Salud**.
 
 Detalles que importan sobre el terreno:
 
@@ -101,10 +98,12 @@ Detalles que importan sobre el terreno:
 - **Compras personales.** En Info → Compras se pueden añadir y quitar artículos
   propios, además de marcarlos en la checklist. Se guardan solo en el navegador
   donde se escriben; no aparecen en los demás móviles.
-- **Alojamientos del viaje.** Info → Alojamientos muestra las seis estancias con su estado.
-  Las reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`,
-  con hotel, dirección y notas. Los localizadores de reserva se guardan aparte
-  de la web pública.
+- **Alojamientos del viaje.** La pestaña Alojamientos muestra las seis estancias
+  con el estado documentado y el límite de cancelación cuando conste. Las
+  reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`, con
+  hotel, dirección, fechas, enlace público de Booking y condiciones de cancelación.
+  El calendario muestra la ciudad donde se duerme cada noche y enlaza al hotel
+  de la reserva. Los localizadores se guardan aparte de la web pública.
 
 ## Publicación
 
@@ -116,7 +115,7 @@ app consulta sin usar caché para detectar actualizaciones.
 
 ## Pendiente de Carlos
 
-- Reservar los vuelos internos y los alojamientos; los vuelos internacionales ya están reservados.
+- Reservar los vuelos internos y facilitar los datos de las reservas de alojamiento ya hechas; los vuelos internacionales ya están reservados.
 - Volcar en Drive los Markdown por ciudad para la primera re-planificación.
 - Decidir sobre las sugerencias abiertas (Kamakura/Enoshima, Himeji, tercera
   noche en Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.

@@ -37,7 +37,7 @@
   --warn-bg: #fdf6e7;
   --shadow: 0 1px 2px rgba(24,20,14,.06), 0 6px 20px rgba(24,20,14,.05);
   --radius: 16px;
-  --nav-h: 60px;
+  --nav-h: 104px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-theme="dark"] {
@@ -216,6 +216,24 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
 .flight-times span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
 .flight-arrow { color: var(--accent); font-size: 20px; text-align: center; padding-top: 2px; }
 
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.calendar-weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-3); padding: 3px 0; }
+.calendar-day { min-width: 0; min-height: 78px; padding: 5px; text-align: left; border: 1px solid var(--line);
+  border-radius: 9px; background: var(--card); display: flex; flex-direction: column; }
+.calendar-day.in-trip { background: color-mix(in srgb, var(--stay-color) 20%, var(--card));
+  border-color: color-mix(in srgb, var(--stay-color) 60%, var(--line)); }
+.calendar-day[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calendar-day:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calendar-day .day-number { font-size: 14px; font-weight: 700; line-height: 1.1; }
+.calendar-day .sleep-city { font-size: 10px; font-weight: 700; line-height: 1.2;
+  margin-top: 7px; overflow-wrap: anywhere; }
+.calendar-day .hotel-mark { font-size: 10px; margin-top: auto; }
+.calendar-day.outside-trip { color: var(--ink-3); background: var(--bg-soft); box-shadow: none; }
+@media (min-width: 480px) {
+  .calendar-day { min-height: 94px; padding: 7px; }
+  .calendar-day .sleep-city { font-size: 11px; }
+}
+
 /* ─────────────────────────────── Ruta ─────────────────────────────── */
 .tl { position: relative; padding-left: 26px; }
 .tl::before {
@@ -349,14 +367,14 @@ ul.plain li { margin: 5px 0; }
 /* ─────────────────────────── navegación / modal ───────────────────── */
 nav.bottom {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: flex; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: saturate(1.6) blur(14px);
   border-top: 1px solid var(--line);
 }
 nav.bottom button {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 1 0 25%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; font-size: 10.5px; color: var(--ink-3); font-weight: 600;
 }
 nav.bottom button .em { font-size: 19px; line-height: 1; filter: grayscale(1) opacity(.65); }
@@ -393,7 +411,12 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 .city-item .ic { font-size: 17px; flex: none; width: 22px; text-align: center; }
 .city-item b { color: var(--ink); }
 
-@media (min-width: 640px) { main { padding-left: 20px; padding-right: 20px; } }
+@media (min-width: 640px) {
+  :root { --nav-h: 60px; }
+  main { padding-left: 20px; padding-right: 20px; }
+  nav.bottom { flex-wrap: nowrap; }
+  nav.bottom button { flex: 1 1 0; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -409,8 +432,10 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 
 <main>
   <section id="tab-dias" class="tab" hidden></section>
+  <section id="tab-calendario" class="tab" hidden></section>
   <section id="tab-ruta" class="tab" hidden></section>
   <section id="tab-vuelos" class="tab" hidden></section>
+  <section id="tab-alojamientos" class="tab" hidden></section>
   <section id="tab-cambio" class="tab" hidden></section>
   <section id="tab-info" class="tab" hidden></section>
 </main>
@@ -519,6 +544,43 @@ const APP_VERSION = '@@APP_VERSION@@';
 
   const days = TRIP.days || [];
   const meta = TRIP.meta || {};
+  const stayColors = {
+    'En el avión': '#64748b', Tokio: '#2563eb', Hakone: '#059669',
+    Kioto: '#d97706', Osaka: '#db2777', Okinawa: '#0891b2', Seúl: '#7c3aed',
+    Casa: '#64748b'
+  };
+  const sleepCity = (d) => d.sleep === '— en casa' ? 'Casa' : (d.sleep || 'Sin asignar');
+  const nextISO = (iso) => new Date(Date.parse(iso + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
+
+  function publicBookingUrl(raw) {
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== 'https:' || !/(^|\.)booking\.com$/i.test(url.hostname) || !url.pathname.startsWith('/hotel/')) return null;
+      return url.origin + url.pathname;
+    } catch (_) { return null; }
+  }
+
+  function hotelLinks(stay, booking) {
+    if (!booking?.booked || !booking.name) return '';
+    const bookingUrl = publicBookingUrl(booking.bookingUrl || booking.url);
+    const searchUrl = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(booking.name + ', ' + stay.city);
+    const mapQuery = [booking.name, booking.address, stay.city].filter(Boolean).join(', ');
+    const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
+    return '<div class="wrap" style="margin-top:10px">' +
+      '<a class="map-btn" href="' + esc(bookingUrl || searchUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      (bookingUrl ? 'Ver en Booking ↗' : 'Buscar en Booking ↗') + '</a>' +
+      '<a class="map-btn" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer">Ver en Maps ↗</a></div>';
+  }
+
+  function cancellationText(booking) {
+    if (!booking?.booked) return 'Sin reserva todavía.';
+    if (booking.cancelUntilLabel) return 'Límite de cancelación: ' + booking.cancelUntilLabel;
+    if (booking.cancelUntil && /^\d{4}-\d{2}-\d{2}$/.test(booking.cancelUntil)) {
+      return 'Límite de cancelación: ' + fmtLong(booking.cancelUntil) + ' de ' + booking.cancelUntil.slice(0, 4) + '.';
+    }
+    if (booking.cancellationPolicy) return booking.cancellationPolicy;
+    return 'Límite de cancelación pendiente de comprobar en la reserva.';
+  }
 
   // ─────────────────────────────────────────────────────────── tema
 
@@ -543,8 +605,10 @@ const APP_VERSION = '@@APP_VERSION@@';
 
   const TABS = [
     { id: 'dias', em: '📅', label: 'Días' },
+    { id: 'calendario', em: '🗓️', label: 'Calendario' },
     { id: 'ruta', em: '🗺️', label: 'Ruta' },
     { id: 'vuelos', em: '✈️', label: 'Vuelos' },
+    { id: 'alojamientos', em: '🏨', label: 'Alojamientos' },
     { id: 'cambio', em: '💱', label: 'Cambio' },
     { id: 'info', em: 'ℹ️', label: 'Info' },
   ];
@@ -707,6 +771,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     selected = id;
     store.set(K.day, id);
     renderDias();
+    renderCalendar();
     toTop();
   }
 
@@ -729,6 +794,64 @@ const APP_VERSION = '@@APP_VERSION@@';
   }
 
   // ─────────────────────────────────────────────────────── pestaña Ruta
+
+  function renderCalendar() {
+    const first = parseISO(meta.start);
+    const year = first.getFullYear(), month = first.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDate = first.getDate() - (first.getDay() + 6) % 7;
+    const last = parseISO(meta.end);
+    const lastDate = Math.min(daysInMonth, last.getDate() + 6 - (last.getDay() + 6) % 7);
+    const byDate = new Map(days.map(d => [d.date, d]));
+    const bookings = TRIP.lodging?.bookings || {};
+    let h = '<div class="card flat"><div class="eyebrow">Calendario de noches</div>' +
+      '<h2 style="font-size:20px">' + MONTHS[month][0].toUpperCase() + MONTHS[month].slice(1) + ' ' + year + '</h2>' +
+      '<div class="small muted" style="margin-top:7px">Cada color indica dónde dormís esa noche. Tocad un día para ver el hotel y sus enlaces.</div></div>' +
+      '<div class="card"><div class="calendar-grid">' +
+      ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map(x => '<div class="calendar-weekday">' + x + '</div>').join('');
+    for (let date = firstDate; date <= lastDate; date++) {
+      const iso = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(date).padStart(2, '0');
+      const d = byDate.get(iso);
+      if (!d) {
+        h += '<div class="calendar-day outside-trip"><span class="day-number">' + date + '</span></div>';
+        continue;
+      }
+      const city = sleepCity(d);
+      const booking = bookings[city] || {};
+      const name = booking.booked && booking.name ? booking.name : city;
+      h += '<button type="button" class="calendar-day in-trip" style="--stay-color:' +
+        (stayColors[city] || '#64748b') + '" data-calendar-day="' + d.id + '"' +
+        ' aria-pressed="' + (d.id === selected) + '" aria-label="' + esc(fmtLong(iso) + ': dormís en ' + name) + '">' +
+        '<span class="day-number">' + date + '</span><span class="sleep-city">' + esc(city) + '</span>' +
+        (booking.booked ? '<span class="hotel-mark" aria-hidden="true">🏨</span>' : '') + '</button>';
+    }
+    h += '</div></div>';
+    const d = days.find(x => x.id === selected) || days[0];
+    const city = sleepCity(d);
+    const booking = bookings[city] || {};
+    h += '<div class="card" id="calendar-detail"><div class="eyebrow">Día ' + d.id + ' · ' + esc(fmtLong(d.date)) + '</div>' +
+      '<h2 style="font-size:18px">Esta noche: ' + esc(city === 'Casa' ? 'en casa' : city === 'En el avión' ? 'en el avión' : city) + '</h2>';
+    if (city !== 'Casa' && city !== 'En el avión') {
+      h += '<div class="small" style="margin-top:8px">' +
+        (booking.booked ? '<b>' + esc(booking.name || 'Reserva confirmada') + '</b>' +
+          (booking.address ? '<br>' + esc(booking.address) : '') : 'Alojamiento sin reserva documentada en la app.') + '</div>';
+      if (booking.booked) h += '<div class="tiny" style="margin-top:7px">' + esc(cancellationText(booking)) + '</div>' +
+        hotelLinks({ city }, booking);
+    }
+    h += '<div class="wrap" style="margin-top:12px"><button type="button" class="map-btn" data-calendar-itinerary>Ver plan del día</button>' +
+      (city !== 'Casa' && city !== 'En el avión' ? '<button type="button" class="map-btn" data-calendar-stays>Ver alojamientos</button>' : '') +
+      '</div></div>';
+    const root = $('#tab-calendario');
+    root.innerHTML = h;
+    root.querySelectorAll('[data-calendar-day]').forEach(button => button.addEventListener('click', () => {
+      selected = Number(button.dataset.calendarDay);
+      store.set(K.day, selected);
+      renderCalendar();
+      try { $('#calendar-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }));
+    root.querySelector('[data-calendar-itinerary]').addEventListener('click', () => { renderDias(); show('dias'); });
+    root.querySelector('[data-calendar-stays]')?.addEventListener('click', () => show('alojamientos'));
+  }
 
   function renderRuta() {
     // Días consecutivos en la misma ciudad = un tramo.
@@ -945,7 +1068,6 @@ const APP_VERSION = '@@APP_VERSION@@';
   let medicalState = store.get(K.medical, {});
   const INFO_VIEWS = [
     { id: 'general', label: 'Viaje' },
-    { id: 'lodging', label: 'Alojamientos' },
     { id: 'shopping', label: 'Compras' },
     { id: 'medical', label: 'Salud' },
   ];
@@ -1003,6 +1125,57 @@ const APP_VERSION = '@@APP_VERSION@@';
     $('#tab-vuelos').innerHTML = h;
   }
 
+  function renderAlojamientos() {
+    const lo = TRIP.lodging || {};
+    const stays = (lo.nights || []).filter(stay => stay.city !== 'En el avión');
+    const bookings = lo.bookings || {};
+    const reserved = stays.filter(stay => bookings[stay.city]?.booked === true).length;
+    let h = '<div class="card flat"><div class="eyebrow">Alojamientos</div>' +
+      '<h2 style="font-size:20px">' + reserved + ' de ' + stays.length + ' reservas documentadas</h2>' +
+      '<div class="small muted" style="margin-top:7px">Cada ficha muestra el estado, el límite de cancelación y los enlaces del hotel cuando consten en la reserva.</div>' +
+      (lo.note ? '<div class="tiny" style="margin-top:8px">' + esc(lo.note) + '</div>' : '') + '</div>';
+    for (const stay of stays) {
+      const booking = bookings[stay.city] || {};
+      const booked = booking.booked === true;
+      const stayDays = days.filter(d => sleepCity(d) === stay.city);
+      const firstDay = stayDays[0];
+      const checkout = stayDays.length ? nextISO(stayDays[stayDays.length - 1].date) : null;
+      h += '<div class="card"><div class="row wrap"><h2 style="flex:1;min-width:120px;font-size:17px">🏨 ' + esc(stay.city) + '</h2>' +
+        '<span class="chip"' + (booked ? ' style="color:var(--ok)"' : '') + '>' +
+        esc(booked ? (booking.status || 'Reserva confirmada') : 'Sin datos de reserva') + '</span></div>' +
+        '<div class="tiny" style="margin-top:7px">' + esc(stay.nights) + ' · ' +
+        esc(stay.count) + ' ' + plural(stay.count, 'noche', 'noches') +
+        (firstDay && checkout ? ' · entrada ' + esc(fmtShort(firstDay.date)) + ', salida ' + esc(fmtShort(checkout)) : '') + '</div>';
+      if (booked) {
+        h += '<div class="small" style="margin-top:10px"><b>' + esc(booking.name || 'Nombre del alojamiento pendiente') + '</b>' +
+          (booking.address ? '<br>' + esc(booking.address) : '') +
+          (booking.phone ? '<br>☎ ' + esc(booking.phone) : '') +
+          (booking.note ? '<br>' + esc(booking.note) : '') + '</div>' +
+          '<div class="small" style="margin-top:10px">' + esc(cancellationText(booking)) + '</div>' +
+          hotelLinks(stay, booking);
+        if (booking.checkIn && booking.checkOut && firstDay && checkout &&
+            (booking.checkIn !== firstDay.date || booking.checkOut !== checkout)) {
+          h += '<div class="note" style="margin-top:10px">Las fechas de esta reserva no coinciden con las noches del itinerario. Revisadlas antes del viaje.</div>';
+        }
+      } else {
+        h += '<div class="small muted" style="margin-top:10px">Reserva aún no documentada en la app.' +
+          (stay.zone ? ' Zona sugerida: ' + esc(stay.zone) + '.' : '') + '</div>';
+      }
+      if (firstDay) h += '<button type="button" class="map-btn" style="margin-top:11px" data-stay-day="' + firstDay.id + '">Ver noches en el calendario</button>';
+      h += '</div>';
+    }
+    if (lo.tips?.length) h += '<div class="card flat"><div class="eyebrow">Consejos</div><ul class="plain">' +
+      lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul></div>';
+    const root = $('#tab-alojamientos');
+    root.innerHTML = h;
+    root.querySelectorAll('[data-stay-day]').forEach(button => button.addEventListener('click', () => {
+      selected = Number(button.dataset.stayDay);
+      store.set(K.day, selected);
+      renderCalendar();
+      show('calendario');
+    }));
+  }
+
   function renderInfo() {
     let h = '<div class="card flat"><div class="row"><div style="flex:1;min-width:0">' +
       '<b class="small">Actualizaciones</b><div class="tiny">La app te avisará si hay una versión nueva.</div></div>' +
@@ -1039,37 +1212,6 @@ const APP_VERSION = '@@APP_VERSION@@';
       '<textarea data-medical="instructions" placeholder="Qué hacer, a qué número llamar y qué documentación piden">' + esc(medicalState.instructions || '') + '</textarea></label>' +
       '<div class="tiny" id="medical-save-note" style="margin-top:8px">' +
       (store.available ? 'Guardad también una copia de la póliza fuera de esta app.' : 'Este navegador no permite guardar los datos al cerrarlo. Guardad la póliza en otro lugar.') + '</div>';
-    // ── Alojamientos reservados
-    const lo = TRIP.lodging || {};
-    const stays = (lo.nights || []).filter(n => n.city !== 'En el avión');
-    const bookings = lo.bookings || {};
-    const reserved = stays.filter(n => bookings[n.city]?.booked === true).length;
-    let bookedHotels = '<div class="tiny" style="margin-bottom:10px">' + reserved + ' de ' + stays.length + ' estancias reservadas</div>';
-    for (const stay of stays) {
-      const booking = bookings[stay.city] || {};
-      const booked = booking.booked === true;
-      bookedHotels += '<div class="kv"><div class="k">🏨 ' + esc(stay.city) +
-        ' <span class="chip">' + esc(stay.nights) + '</span>' +
-        (stay.count ? ' <span class="chip">' + stay.count + ' ' + plural(stay.count, 'noche', 'noches') + '</span>' : '') +
-        ' <span class="chip"' + (booked ? ' style="color:var(--ok)"' : '') + '>' +
-        (booked ? 'reservado' : 'pendiente') + '</span></div>';
-      if (booked && (booking.name || booking.address || booking.phone || booking.note || booking.url)) {
-        bookedHotels += '<div class="v">' + (booking.name ? '<b>' + esc(booking.name) + '</b><br>' : '') +
-          (booking.address ? esc(booking.address) + '<br>' : '') +
-          (booking.phone ? '☎ ' + esc(booking.phone) + '<br>' : '') +
-          (booking.note ? esc(booking.note) + '<br>' : '');
-        if (typeof booking.url === 'string' && /^https?:\/\//i.test(booking.url)) {
-          bookedHotels += '<a href="' + esc(booking.url) + '" target="_blank" rel="noopener noreferrer">Ver alojamiento</a>';
-        }
-        bookedHotels += '</div>';
-      } else if (booked) {
-        bookedHotels += '<div class="v">Reserva confirmada. Datos del alojamiento por añadir.</div>';
-      } else {
-        bookedHotels += '<div class="v">Alojamiento por confirmar.' + (stay.zone ? ' Zona sugerida: ' + esc(stay.zone) + '.' : '') + '</div>';
-      }
-      bookedHotels += '</div>';
-    }
-
     // ── Preparativos
     const done = PREP.filter(x => prepState[x.id]).length;
     let prep = '<div class="tiny" style="margin-bottom:10px">' + done + ' de ' + PREP.length + ' hechos · por fecha objetivo y prioridad</div>';
@@ -1109,18 +1251,6 @@ const APP_VERSION = '@@APP_VERSION@@';
         (x.note ? '<br>' + esc(x.note) : '') + '</div></div>';
       if (custom) buys += '<button type="button" data-shopping-remove="' + esc(x.id) + '" aria-label="Quitar ' + esc(x.text) + '">Quitar</button></div>';
     }
-    // ── Alojamiento
-    let loh = lo.note ? '<div class="note" style="margin-bottom:12px">' + rich(lo.note) + '</div>' : '';
-    for (const n of lo.nights || []) {
-      loh += '<div class="kv"><div class="k">🛏️ ' + esc(n.city) +
-        ' <span class="chip">' + esc(n.nights) + '</span>' +
-        (n.count ? ' <span class="chip">' + n.count + ' ' + plural(n.count, 'noche', 'noches') + '</span>' : '') + '</div>' +
-        '<div class="v">' + (n.zone ? '<b>Zona:</b> ' + rich(n.zone) + '<br>' : '') +
-        (n.price ? '<b>Orientativo:</b> ' + rich(n.price) + ' ' + verifyBadge('Precios de referencia 2026') + '<br>' : '') +
-        (n.note ? rich(n.note) : '') + '</div></div>';
-    }
-    if (lo.tips && lo.tips.length) loh += '<div class="sep"></div><ul class="plain">' + lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
-
     // ── Transporte
     const tr = TRIP.transport || {};
     let trh = tr.note ? '<div class="note" style="margin-bottom:12px">' + rich(tr.note) + '</div>' : '';
@@ -1230,9 +1360,6 @@ const APP_VERSION = '@@APP_VERSION@@';
         '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
       '</div>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-lodging" aria-labelledby="info-tab-lodging" tabindex="0">' +
-        '<h2 class="info-heading">🏨 Alojamientos</h2><div class="card">' + bookedHotels + '</div>' +
-        acc('🛏️', 'Zonas y precios orientativos', loh) + '</section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
         '<h2 class="info-heading">🛍️ Compras</h2><div class="card">' + buys + '</div></section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-medical" aria-labelledby="info-tab-medical" tabindex="0">' +
@@ -1376,8 +1503,10 @@ const APP_VERSION = '@@APP_VERSION@@';
 
   renderTripStatus();
   renderDias();
+  renderCalendar();
   renderRuta();
   renderVuelos();
+  renderAlojamientos();
   renderCambio();
   renderInfo();
   $('#check-update').addEventListener('click', () => checkForUpdate(true));
