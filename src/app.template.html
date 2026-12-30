@@ -301,7 +301,11 @@ table.ref td:last-child { text-align: right; font-weight: 700; }
   font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .info-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .info-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (min-width: 520px) { .info-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.info-tabs button:last-child:nth-child(odd) { grid-column: span 2; }
+@media (min-width: 520px) {
+  .info-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .info-tabs button:last-child:nth-child(odd) { grid-column: auto; }
+}
 .info-heading { font-size: 19px; margin: 0 0 12px; }
 details.acc { background: var(--card); border: 1px solid var(--line);
   border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
@@ -1068,6 +1072,7 @@ const APP_VERSION = '@@APP_VERSION@@';
   let medicalState = store.get(K.medical, {});
   const INFO_VIEWS = [
     { id: 'general', label: 'Viaje' },
+    { id: 'cars', label: 'Coches' },
     { id: 'expenses', label: 'Gastos' },
     { id: 'shopping', label: 'Compras' },
     { id: 'medical', label: 'Salud' },
@@ -1178,6 +1183,53 @@ const APP_VERSION = '@@APP_VERSION@@';
     }));
   }
 
+  function renderCarRentals() {
+    const rentals = TRIP.carRentals || {};
+    const items = rentals.items || [];
+    const booked = items.filter(item => item.booked === true).length;
+    let h = '<div class="card flat"><div class="eyebrow">Reservas de coche</div>' +
+      '<h2 style="font-size:20px">' + booked + ' de ' + items.length + ' alquileres reservados</h2>' +
+      '<div class="small muted" style="margin-top:7px">Fechas y oficinas propuestas. El precio y las condiciones aparecerán cuando conste la reserva.</div>' +
+      (rentals.note ? '<div class="tiny" style="margin-top:8px">' + esc(rentals.note) + '</div>' : '') + '</div>';
+    for (const item of items) {
+      const officeMap = mapsUrl({ q: item.mapQuery || item.office });
+      const routeUrl = item.routeOrigin && item.routeDestination
+        ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(item.routeOrigin) +
+          '&destination=' + encodeURIComponent(item.routeDestination) + '&travelmode=driving' : null;
+      h += '<div class="card"><div class="row wrap"><h3 style="flex:1;min-width:180px;font-size:17px">🚗 ' + esc(item.title) + '</h3>' +
+        '<span class="chip"' + (item.booked ? ' style="color:var(--ok)"' : '') + '>' +
+        esc(item.status || (item.booked ? 'Reserva confirmada' : 'Pendiente de reservar')) + '</span></div>' +
+        '<div class="tiny" style="margin-top:7px">' + esc(fmtLong(item.date)) + ' · ' +
+        esc(item.days) + ' ' + plural(item.days, 'día', 'días') + '</div>' +
+        '<div class="kv"><div class="k">Oficina propuesta</div><div class="v"><b>' + esc(item.office) + '</b>' +
+        (item.officeAddress ? ' · ' + esc(item.officeAddress) : '') + '</div></div>' +
+        '<div class="kv"><div class="k">Recogida</div><div class="v">' + esc(item.pickup) + '</div></div>' +
+        '<div class="kv"><div class="k">Devolución</div><div class="v">' + esc(item.dropoff) + '</div></div>' +
+        '<div class="small" style="margin-top:11px">' + esc(item.plan) + '</div>';
+      if (item.note) h += '<div class="tiny" style="margin-top:8px">' + esc(item.note) + '</div>';
+      if (item.booked) h += (Number.isFinite(item.totalEur) ?
+        '<div class="small" style="margin-top:10px"><b>Importe:</b> ' + nf(item.totalEur, 2) + ' €' +
+        (item.paymentStatus ? ' · ' + esc(item.paymentStatus) : '') + '</div>' : '') +
+        '<div class="small" style="margin-top:7px">' + esc(cancellationText(item)) + '</div>';
+      h += '<div class="wrap" style="margin-top:11px">' +
+        (item.officeUrl && /^https:\/\//i.test(item.officeUrl) ? '<a class="map-btn" href="' + esc(item.officeUrl) +
+          '" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a>' : '') +
+        '<a class="map-btn" href="' + esc(officeMap) + '" target="_blank" rel="noopener noreferrer">Oficina en Maps ↗</a>' +
+        (routeUrl ? '<a class="map-btn" href="' + esc(routeUrl) + '" target="_blank" rel="noopener noreferrer">Ruta en coche ↗</a>' : '') +
+        (item.dayId ? '<button type="button" class="map-btn" data-car-day="' + esc(item.dayId) + '">Ver día ' + esc(item.dayId) + '</button>' : '') +
+        '</div>';
+      if (item.alternateOffice) {
+        h += '<div class="tiny" style="margin-top:12px"><b>Alternativa:</b> ' + esc(item.alternateOffice) +
+          (item.alternateOfficeUrl && /^https:\/\//i.test(item.alternateOfficeUrl) ? ' · <a href="' + esc(item.alternateOfficeUrl) +
+            '" target="_blank" rel="noopener noreferrer">ficha oficial ↗</a>' : '') +
+          (item.alternateMapQuery ? ' · <a href="' + esc(mapsUrl({ q: item.alternateMapQuery })) +
+            '" target="_blank" rel="noopener noreferrer">Maps ↗</a>' : '') + '</div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+
   function renderExpenses() {
     const fl = TRIP.flights || {};
     const lo = TRIP.lodging || {};
@@ -1192,12 +1244,15 @@ const APP_VERSION = '@@APP_VERSION@@';
     const flightItems = Number.isFinite(fl.bookedTotalEur)
       ? [{ label: 'Vuelos internacionales', detail: (fl.passengerCount ? fl.passengerCount + ' pasajeros · ' : '') + 'ida y vuelta',
         amount: fl.bookedTotalEur, status: 'Reserva confirmada' }] : [];
+    const carItems = (TRIP.carRentals?.items || []).filter(item => item.booked === true && Number.isFinite(item.totalEur))
+      .map(item => ({ label: item.title, detail: item.date + ' · ' + item.days + ' ' + plural(item.days, 'día', 'días'), amount: item.totalEur,
+        status: item.paymentStatus || 'Reserva confirmada' }));
     const otherItems = (TRIP.expenses?.items || []).filter(item => Number.isFinite(item.amountEur)).map(item => ({
       label: item.label, detail: item.detail || item.category || '', amount: item.amountEur,
       status: item.status || 'Registrado'
     }));
-    const groups = [['Vuelos', flightItems], ['Alojamientos', hotelItems], ['Otros', otherItems]];
-    const total = [...flightItems, ...hotelItems, ...otherItems].reduce((sum, item) => sum + item.amount, 0);
+    const groups = [['Vuelos', flightItems], ['Alojamientos', hotelItems], ['Coches', carItems], ['Otros', otherItems]];
+    const total = [...flightItems, ...hotelItems, ...carItems, ...otherItems].reduce((sum, item) => sum + item.amount, 0);
     const hotelBookings = (lo.nights || []).filter(stay => lo.bookings?.[stay.city]?.booked === true);
     const hotelsMissingAmount = hotelBookings.length - hotelItems.length;
     let h = '<div class="card flat"><div class="eyebrow">Gastos y reservas</div>' +
@@ -1402,6 +1457,8 @@ const APP_VERSION = '@@APP_VERSION@@';
         '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
       '</div>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-cars" aria-labelledby="info-tab-cars" tabindex="0">' +
+        '<h2 class="info-heading">🚗 Coches</h2>' + renderCarRentals() + '</section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-expenses" aria-labelledby="info-tab-expenses" tabindex="0">' +
         '<h2 class="info-heading">💶 Gastos</h2>' + renderExpenses() + '</section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
@@ -1438,6 +1495,11 @@ const APP_VERSION = '@@APP_VERSION@@';
       });
     });
     selectInfoView(infoView, false);
+
+    info.querySelectorAll('[data-car-day]').forEach(button => button.addEventListener('click', () => {
+      selectDay(Number(button.dataset.carDay));
+      show('dias');
+    }));
 
     $('#tab-info').querySelectorAll('[data-prep]').forEach(cb => {
       cb.addEventListener('change', () => {

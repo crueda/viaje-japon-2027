@@ -64,6 +64,11 @@
         "date": "2026-12-30",
         "summary": "Gastos de reservas",
         "detail": "Info incorpora un apartado de Gastos que suma los importes documentados de vuelos, alojamientos y otros conceptos. Distingue el importe reservado del estado de pago."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Alquileres de coche pendientes",
+        "detail": "Se prevé un coche de un día desde Ueno para Nikko el 9 de agosto y otro desde Naha para recorrer Okinawa el 20. Info incorpora sus oficinas, estado y enlaces públicos; ninguno está reservado."
       }
     ]
   },
@@ -421,14 +426,17 @@
       "country": "jp",
       "city": "nikko",
       "type": [
-        "train"
+        "drive"
       ],
       "sleep": "Tokio",
       "sleepDetail": "Se vuelve a dormir a Tokio: hoy no hay que mover las maletas.",
       "activities": [
         {
-          "text": "Madrugón: tren desde Asakusa sobre las 7:00–7:30 (Tobu Limited Express, ~2 h)",
+          "text": "Recoger el coche en la oficina junto a Ueno y salir temprano hacia Nikko; confirmar antes el horario de apertura y devolución",
           "highlight": true
+        },
+        {
+          "text": "Trayecto por autopista: dejar margen para tráfico, peajes y aparcamiento"
         },
         {
           "text": "Puente Shinkyo, laca roja sobre el río Daiya · la foto de entrada a Nikko"
@@ -444,11 +452,11 @@
           "text": "Rinnoji y Futarasan · si vais bien de tiempo, Taiyuinbyo, mucho menos concurrido"
         },
         {
-          "text": "Opción de tarde: autobús por las 48 curvas de Irohazaka al lago Chuzenji y la cascada Kegon, de 100 m 💧",
+          "text": "Si el tiempo y el tráfico lo permiten, subir en coche por Irohazaka al lago Chuzenji y la cascada Kegon 💧",
           "highlight": true
         },
         {
-          "text": "Vuelta a Tokio · llegada sobre las 20:00–21:00"
+          "text": "Regresar a Ueno y devolver el coche antes del cierre de la oficina"
         }
       ],
       "places": [
@@ -478,9 +486,9 @@
           "q": "Lake Chuzenji"
         },
         {
-          "name": "Estación de Tobu-Nikko",
-          "desc": "Llegada del tren y salida de los autobuses",
-          "q": "Tobu Nikko Station"
+          "name": "Aparcamiento del recinto de Toshogu",
+          "desc": "Comprobar plazas, horario y tarifa antes de viajar",
+          "q": "Toshogu Shrine parking Nikko"
         }
       ],
       "food": [
@@ -495,8 +503,8 @@
           "q": "Meiji no Yakata Nikko"
         }
       ],
-      "note": "Nikko está a 1.200 m en la zona de los lagos: es el sitio más fresco de todo el bloque japonés. Un regalo en agosto.",
-      "tip": "Comprad el Nikko All Area Pass en la estación de Asakusa: cubre el tren de ida y vuelta y todos los autobuses, incluidos los de Chuzenji. Si solo vais a los santuarios, el World Heritage Area Pass es más barato. El suplemento del Limited Express se paga aparte y merece la pena por el asiento reservado.",
+      "note": "El lago Chuzenji está a unos 1.200 m y es más fresco que Tokio. Con coche de un día, priorizad los santuarios y dejad el lago como ampliación si sobra tiempo.",
+      "tip": "Reservad el coche de Ueno con margen para ir y volver en el día. Comprobad peajes, aparcamiento, hora límite de devolución y el permiso internacional antes de pagar. El Nikko All Area Pass no hace falta si vais en coche.",
       "indoor": "Museos del recinto de Toshogu · Museo de Nikko"
     },
     {
@@ -1229,25 +1237,25 @@
         "fly"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "2 noches en Okinawa (19–20 ago). Recomendación: zona de Onna o Chatan, en la costa oeste, por las playas. Naha solo si preferís logística sobre playa.",
+      "sleepDetail": "2 noches en Okinawa (19–20 ago). Base prevista en Naha; el coche de un día se usaría el 20 para recorrer la isla.",
       "activities": [
         {
           "text": "Vuelo Itami (ITM) → Naha (OKA) pendiente de comprar; Kansai (KIX) es la alternativa. Elegid uno temprano para no perder el día",
           "highlight": true
         },
         {
-          "text": "Recoger el coche de alquiler en Naha ⚠️ imprescindible: sin coche, Okinawa se queda en Naha y Naha es lo menos interesante de la isla",
+          "text": "Traslado del aeropuerto al alojamiento en Naha; el coche de un día se recogería mañana en la ciudad",
           "highlight": true
         },
         {
-          "text": "Subir por la autopista hacia la costa oeste, sobre 1 h hasta la zona de Onna"
+          "text": "Dejar las maletas y pasear por Naha sin preocuparse por aparcamiento ni devolución de coche"
         },
         {
-          "text": "Check-in y primera tarde de playa: agua a 28 °C, arena blanca y coral 🏖️",
+          "text": "Check-in y tarde tranquila en la playa de Naminoue o por la zona del puerto 🏖️",
           "highlight": true
         },
         {
-          "text": "Atardecer en el Cabo Manzamo, un acantilado con forma de trompa de elefante",
+          "text": "Atardecer junto al mar en Naha; el cabo Manzamo queda para el día de coche si hay tiempo",
           "highlight": true
         },
         {
@@ -1257,27 +1265,27 @@
       "places": [
         {
           "name": "Aeropuerto de Naha",
-          "desc": "Oficinas de alquiler de coches con lanzadera",
+          "desc": "Llegada a la isla y traslado al alojamiento en la ciudad",
           "q": "Naha Airport Okinawa"
         },
         {
-          "name": "Cabo Manzamo",
-          "desc": "Acantilado sobre el mar · gratis, y el mejor atardecer de la isla",
-          "q": "Cape Manzamo Okinawa"
+          "name": "Playa de Naminoue",
+          "desc": "Playa urbana para una tarde ligera de llegada",
+          "q": "Naminoue Beach Naha"
         },
         {
-          "name": "Playa de Manza",
-          "desc": "Playa tranquila de la zona de Onna",
-          "q": "Manza Beach Okinawa"
+          "name": "Santuario Naminoue",
+          "desc": "Sobre un acantilado junto a la playa",
+          "q": "Naminoue Shrine Naha"
         },
         {
-          "name": "American Village (Chatan)",
-          "desc": "Centro comercial de aire californiano · noria y atardecer",
-          "q": "American Village Chatan Okinawa"
+          "name": "Jardín Fukushuen",
+          "desc": "Jardín cercano a la zona del puerto",
+          "q": "Fukushuen Garden Naha"
         },
         {
           "name": "Kokusai-dori (Naha)",
-          "desc": "La calle comercial de Naha, si dormís allí",
+          "desc": "La calle comercial principal de Naha",
           "q": "Kokusai Dori Naha"
         }
       ],
@@ -1286,16 +1294,11 @@
           "name": "Yunangi (Naha)",
           "desc": "Cocina tradicional de Okinawa · conviene reservar",
           "q": "Yunangi Naha"
-        },
-        {
-          "name": "Nakamurasoba (Onna)",
-          "desc": "Soba de Okinawa, plato local por excelencia",
-          "q": "Nakamura Soba Onna"
         }
       ],
       "note": "Okinawa no es Japón continental: fue el reino independiente de Ryukyu, tiene su propia cocina, su música y su ritmo. Merecería 3 noches en lugar de 2 para el coste del vuelo, y esa es mi principal sugerencia de cambio en todo el viaje.",
-      "tip": "El coche se reserva con mucha antelación en agosto, y con silla o alzador si hiciera falta. Se conduce por la izquierda, como en Japón continental. Necesitáis el permiso internacional de conducir además del español: mirad la sección de Documentos, que tiene matices importantes.",
-      "indoor": "American Village · centro comercial San-A · acuario (mañana)",
+      "tip": "Para un día de coche desde Naha, mirad la oficina ORIX del Loisir Hotel en Nishi, cerca de la zona del alojamiento. Reservad con antelación, confirmad horario y silla o alzador si corresponde. Se conduce por la izquierda y hace falta confirmar el permiso internacional.",
+      "indoor": "Tiendas de Kokusai-dori · Museo de la Prefectura de Okinawa",
       "warn": "Agosto es temporada de tifones en Okinawa. Es poco probable que os toque, pero si pasa se cancelan vuelos y ferris. Contratad seguro con cobertura de cancelación y no dejéis el vuelo a Seúl para el último minuto del día."
     },
     {
@@ -1313,7 +1316,11 @@
       "sleepDetail": "Última noche en Okinawa: mañana se vuela a Corea.",
       "activities": [
         {
-          "text": "Salida temprana hacia el norte · Acuario Churaumi, unos 90 min desde Onna",
+          "text": "Recoger el coche temprano en una oficina de Naha; confirmar el horario de devolución antes de salir",
+          "highlight": true
+        },
+        {
+          "text": "Salida temprana desde Naha hacia el norte · Acuario Churaumi como visita principal",
           "highlight": true
         },
         {
@@ -1327,11 +1334,14 @@
           "text": "Comida por la zona de Motobu"
         },
         {
-          "text": "Vuelta parando en la Cueva Azul (Cape Maeda): snorkel o buceo en una cueva de agua azul eléctrico 🤿 ⚠️ hay que reservar el tour",
-          "highlight": true
+          "text": "Si sobra tiempo, parada en Cape Maeda o en el cabo Manzamo; el snorkel de la Cueva Azul requiere reservar tour"
         },
         {
           "text": "Opción alternativa: ruinas del castillo de Nakijin, patrimonio del reino de Ryukyu, con vistas al mar"
+        },
+        {
+          "text": "Regresar a Naha y devolver el coche en la misma oficina antes del cierre",
+          "highlight": true
         },
         {
           "text": "Última cena en la isla y a preparar maletas"
@@ -1376,8 +1386,8 @@
           "q": "Cafe Kurukuma Okinawa"
         }
       ],
-      "note": "Día de coche: unos 200 km entre ida y vuelta, todo por autopista o carretera de costa fácil. Es cómodo, pero es el día que justifica el alquiler.",
-      "tip": "Churaumi tiene su mejor momento a la apertura (8:30) y después de las 16:00, cuando se van los grupos. Los pases de los delfines son cada pocas horas y son gratis: consultad el horario al entrar y organizad la visita alrededor.",
+      "note": "Día de coche desde Naha y vuelta a Naha: la ruta al norte es larga. Priorizad Churaumi y una sola parada adicional si hay que devolverlo esa tarde.",
+      "tip": "Consultad los horarios de Churaumi y de la oficina de alquiler para 2027. La sucursal ORIX Loisir publica actualmente 08:00–19:00, pero hay que verificarlo al reservar y dejar margen para tráfico y combustible.",
       "indoor": "Acuario Churaumi (todo cubierto y con aire) · Museo del reino de Ryukyu"
     },
     {
@@ -1401,7 +1411,7 @@
           "text": "Barrio de Tsuboya: cerámica de Okinawa y los leones shisa de los tejados, buen recuerdo para llevar"
         },
         {
-          "text": "Devolver el coche en el aeropuerto de Naha ⚠️ contad 45 min extra entre devolución y lanzadera",
+          "text": "Ir al aeropuerto de Naha en taxi o monorraíl según equipaje y hora del vuelo; el coche de un día ya se habría devuelto en la ciudad",
           "highlight": true
         },
         {
@@ -1903,24 +1913,24 @@
       "country": "jp",
       "items": [
         {
-          "ic": "🚆",
-          "text": "<b>Cómo llegar</b> — Tobu Limited Express desde <b>Asakusa</b> (~2 h). No es JR: el Japan Rail Pass no lo cubre."
+          "ic": "🚗",
+          "text": "<b>Cómo llegar</b> — Coche de un día desde una oficina junto a Ueno. Confirmad hora de apertura, devolución, peajes y aparcamiento."
         },
         {
-          "ic": "🎫",
-          "text": "<b>Pase</b> — <b>Nikko All Area Pass</b> (4 días) si vais al lago Chuzenji: cubre tren y todos los autobuses. Si solo veis los santuarios, el <b>World Heritage Area Pass</b> (2 días) es más barato. El suplemento de asiento del Limited Express se paga aparte."
+          "ic": "🅿️",
+          "text": "<b>Ruta</b> — Aparcad para ver Shinkyo y Toshogu. La subida al lago Chuzenji por Irohazaka queda como ampliación si el tráfico y la devolución lo permiten."
         },
         {
           "ic": "⏰",
-          "text": "<b>Horario</b> — Salir de Asakusa sobre las 7:00–7:30 y volver en el tren de las 17:00–18:00. Es un día largo pero se hace bien."
+          "text": "<b>Horario</b> — Salid de Ueno en cuanto abra la oficina y calculad el regreso para devolver el coche dentro del horario. No fijéis la visita al lago antes de conocer ese límite."
         },
         {
           "ic": "🌡️",
           "text": "<b>Temperatura</b> — A 600 m en los santuarios y 1.200 m en el lago: es el sitio más fresco del bloque japonés, entre 5 y 8 grados menos que Tokio."
         },
         {
-          "ic": "🚌",
-          "text": "<b>Irohazaka</b> — La carretera al lago Chuzenji sube por 48 curvas numeradas con las letras del silabario japonés. En autobús es un espectáculo; si alguien se marea, asiento delante."
+          "ic": "🛣️",
+          "text": "<b>Irohazaka</b> — La carretera al lago Chuzenji sube por 48 curvas. Conducid con calma y comprobad el estado de la vía antes de subir."
         }
       ]
     },
@@ -2051,7 +2061,7 @@
       "items": [
         {
           "ic": "🚗",
-          "text": "<b>Coche obligatorio</b> — Sin coche, Okinawa se reduce a Naha, que es lo menos interesante de la isla. Reservad con mucha antelación (agosto es temporada alta) y contad 60–90 €/día más autopista."
+          "text": "<b>Coche para explorar</b> — Preved al menos un día desde Naha para Churaumi y la costa oeste. Hay oficinas de ORIX en Nishi; comprobad precio y disponibilidad para el 20 de agosto antes de cerrar la ruta."
         },
         {
           "ic": "🪪",
@@ -2059,7 +2069,7 @@
         },
         {
           "ic": "🏨",
-          "text": "<b>Dónde dormir</b> — <b>Onna</b> o <b>Chatan</b> en la costa oeste, por las playas y por estar a medio camino del acuario. Naha solo si priorizáis la logística del vuelo sobre la playa."
+          "text": "<b>Base en Naha</b> — Permite llegar del aeropuerto, recoger un coche de un día en la ciudad y devolverlo antes del vuelo a Seúl. Para la costa oeste, salid temprano."
         },
         {
           "ic": "🍍",
@@ -2209,6 +2219,50 @@
       "<b>Equipaje</b> — Confirmad qué incluye cada vuelo internacional antes de comprar los internos: las compañías de bajo coste pueden cobrar por facturar. Y recordad que la vuelta sale de Seúl: lo que compréis en Japón viaja hasta allí."
     ]
   },
+  "carRentals": {
+    "note": "Dos alquileres previstos y todavía sin reservar. Las oficinas, los horarios y las condiciones deben comprobarse para agosto de 2027. No se guardan localizadores ni enlaces de gestión en esta web pública.",
+    "items": [
+      {
+        "id": "nikko",
+        "title": "Tokio → Nikko → Tokio",
+        "date": "2027-08-09",
+        "dayId": 6,
+        "days": 1,
+        "booked": false,
+        "status": "Pendiente de reservar",
+        "office": "Oficina frente a la estación de Ueno que ya conoces",
+        "mapQuery": "rent a car Ueno Station Tokyo",
+        "pickup": "Ueno por la mañana; confirmar apertura",
+        "dropoff": "Misma oficina el mismo día; confirmar hora límite",
+        "routeOrigin": "Ueno Station Tokyo",
+        "routeDestination": "Nikko Toshogu Shrine",
+        "plan": "Priorizar Shinkyo y Toshogu. Lago Chuzenji y Kegon solo si el tráfico y la devolución dejan margen.",
+        "note": "Falta identificar la empresa y la sucursal exacta de Ueno. Comparar alquiler, peajes, combustible, aparcamiento y seguro."
+      },
+      {
+        "id": "okinawa",
+        "title": "Naha → norte de Okinawa → Naha",
+        "date": "2027-08-20",
+        "dayId": 17,
+        "days": 1,
+        "booked": false,
+        "status": "Pendiente de reservar",
+        "office": "ORIX Rent a Car · Loisir Hotel Counter",
+        "officeAddress": "3-2-1 Nishi, Naha",
+        "officeUrl": "https://car.orix.co.jp/eng/shops/?md=view&shops_pk=867",
+        "mapQuery": "ORIX Rent a Car Loisir Hotel Counter 3-2-1 Nishi Naha",
+        "alternateOffice": "ORIX Asahibashi Station West",
+        "alternateOfficeUrl": "https://car.orix.co.jp/eng/shops/?md=view&shops_pk=780",
+        "alternateMapQuery": "ORIX Asahibashi Station West 2-3-1 Nishi Naha",
+        "pickup": "En Naha por la mañana; horario publicado 08:00, confirmar para 2027",
+        "dropoff": "Misma oficina por la tarde; horario publicado hasta 19:00, confirmar para 2027",
+        "routeOrigin": "ORIX Rent a Car Loisir Hotel Counter Naha",
+        "routeDestination": "Okinawa Churaumi Aquarium",
+        "plan": "Día largo al norte: Churaumi como objetivo y una parada de costa si sobra tiempo.",
+        "note": "La oficina propuesta está en Nishi, la zona del hotel androoms Naha Port (Nishi 2-23-1). La ficha oficial de ORIX permite consultar esta sucursal; disponibilidad y condiciones de 2027 aún no confirmadas. Podéis ampliar el alquiler si decidís recorrer más isla."
+      }
+    ]
+  },
   "lodging": {
     "note": "Hay reservas de alojamiento comunicadas que se irán incorporando al comprobar sus capturas. Las zonas y precios son orientativos para las estancias aún sin documentar. El estado de cada reserva aparece en Alojamientos.",
     "nights": [
@@ -2256,9 +2310,9 @@
         "city": "Okinawa",
         "nights": "19–20 ago",
         "count": 2,
-        "zone": "Onna o Chatan (costa oeste)",
+        "zone": "Naha · Nishi / zona del puerto",
         "price": "150–280 €/noche",
-        "note": "Con coche, merece la pena estar en la costa y no en Naha. Resorts con piscina a precios razonables fuera de los grandes."
+        "note": "Base en Naha para llegar y salir en avión. Un día de coche permite recorrer el norte y la costa oeste sin cambiar de alojamiento."
       },
       {
         "city": "Seúl",
@@ -2290,12 +2344,10 @@
         "verdict": "imprescindible"
       },
       {
-        "name": "Nikko All Area Pass (Tobu)",
+        "name": "Coche de alquiler Tokio → Nikko",
         "where": "Día 6 · Nikko",
-        "price": "~4.800 ¥ / 4 días",
-        "detail": "Tren Asakusa–Nikko ida y vuelta más todos los autobuses de la zona, incluidos los del lago Chuzenji y la cascada Kegon. El suplemento de asiento del Limited Express se paga aparte (~1.500 ¥).",
-        "verdict": "sí, si vais al lago",
-        "alt": "Si solo veis los santuarios: <b>World Heritage Area Pass</b>, ~2.200 ¥ / 2 días."
+        "detail": "Un día desde una oficina junto a Ueno. Comparad coste de coche, peajes, combustible y aparcamiento; el pase Tobu no haría falta.",
+        "verdict": "pendiente de reservar y presupuestar"
       },
       {
         "name": "Hakone Free Pass (Odakyu)",
@@ -2322,10 +2374,9 @@
       },
       {
         "name": "Coche de alquiler en Okinawa",
-        "where": "Días 16–18 · Okinawa",
-        "price": "60–90 €/día + autopista",
-        "detail": "⚠️ Imprescindible: sin coche no se sale de Naha. Se conduce por la izquierda. Hace falta el permiso internacional de conducir además del español (ver Documentos). Reservad con mucha antelación: agosto es temporada alta y se agota.",
-        "verdict": "imprescindible"
+        "where": "20 ago · desde Naha",
+        "detail": "Un día para Churaumi y costa oeste, con recogida y devolución en la ciudad. Comprobad horario, seguro, peajes y silla o alzador si corresponde. Se conduce por la izquierda y hay que confirmar el permiso internacional.",
+        "verdict": "pendiente de reservar"
       },
       {
         "name": "T-money",
@@ -2342,7 +2393,7 @@
         "verdict": "según el equipaje"
       }
     ],
-    "total": "Estimación provisional para tres: <b>650–1.000 €</b> en trenes, coche de Okinawa y transporte urbano. Verificad tarifas de 2027; vuelos aparte.",
+    "total": "Estimación anterior para tres: <b>650–1.000 €</b> en trenes, coche de Okinawa y transporte urbano. <b>No incluye el nuevo coche de Nikko</b>; revisad el presupuesto al recibir precios. Vuelos aparte.",
     "tips": [
       "<b>Reserva de asiento en shinkansen</b> — Gratis con pase, pero hay que hacerla. Con 3 maletas grandes, pedid el vagón con <b>zona de equipaje grande</b> (obligatorio reservarla en los Nozomi y Hikari para maletas de más de 160 cm de suma de dimensiones).",
       "<b>Nozomi y Mizuho</b> — Son los trenes más rápidos y <b>no están incluidos</b> en el Japan Rail Pass básico (sí en los pases regionales de JR West en su zona). Con el Hikari se tarda 20 min más y ya está.",
@@ -2381,10 +2432,10 @@
       },
       {
         "name": "Permiso internacional de conducir",
-        "status": "⚠️ verificar · necesario para Okinawa",
-        "detail": "Para alquilar coche en Okinawa hace falta el permiso internacional de conducir además del español y del pasaporte. Japón acepta los permisos internacionales expedidos según el <b>Convenio de Ginebra de 1949</b>, y España es parte de ese convenio, así que el permiso que expide la DGT debería servir.",
+        "status": "⚠️ verificar · necesario para Nikko y Okinawa",
+        "detail": "Para alquilar coche en Japón hace falta confirmar el permiso internacional de conducir además del español y del pasaporte. Japón acepta los permisos internacionales expedidos según el <b>Convenio de Ginebra de 1949</b>; verificad que el emitido por la DGT sea válido para el conductor y las fechas del viaje.",
         "verify": true,
-        "verifyNote": "CONFIRMADLO EXPRESAMENTE con la DGT y con la empresa de alquiler antes de reservar el coche. Japón rechaza los permisos de algunos países europeos que solo son del Convenio de Viena de 1968 (Alemania, Francia, Bélgica, Suiza), y esos necesitan una traducción oficial al japonés. España no está en ese grupo, pero es un asunto en el que no conviene ir con suposiciones: si el permiso no vale, no hay coche, y sin coche Okinawa no funciona."
+      "verifyNote": "CONFIRMADLO EXPRESAMENTE con la DGT y con ambas empresas de alquiler antes de reservar. Japón rechaza los permisos de algunos países europeos que solo son del Convenio de Viena de 1968 (Alemania, Francia, Bélgica, Suiza), y esos necesitan una traducción oficial al japonés. No vayáis con suposiciones: sin un permiso aceptado no podréis recoger ninguno de los coches."
       },
       {
         "name": "Seguro de viaje",
@@ -2504,10 +2555,10 @@
       },
       {
         "concept": "Transporte interno",
-        "detail": "Trenes, coche de Okinawa, metro y autobuses para tres; sin pase regional a Hiroshima",
+        "detail": "Trenes, coche de Okinawa, metro y autobuses para tres; el nuevo coche de Nikko aún no está presupuestado",
         "min": 650,
         "max": 1000,
-        "note": "Ver el desglose en la sección de Transporte."
+        "note": "Ver Transporte y Coches. Esta horquilla debe actualizarse cuando se coticen ambos alquileres."
       },
       {
         "concept": "Comida",
@@ -2840,9 +2891,17 @@
     },
     {
       "id": "coche-okinawa",
-      "text": "Reservar el coche de alquiler en Okinawa",
+      "text": "Reservar al menos un día de coche desde Naha para recorrer Okinawa",
       "when": "6 meses antes",
       "why": "Agosto es temporada alta en la isla y puede haber menos disponibilidad.",
+      "due": "2027-02-04",
+      "priority": "alta"
+    },
+    {
+      "id": "coche-nikko",
+      "text": "Identificar y reservar la oficina de Ueno para ir en coche a Nikko",
+      "when": "6 meses antes",
+      "why": "Confirmar recogida temprana y devolución el mismo día, además de peajes y aparcamiento.",
       "due": "2027-02-04",
       "priority": "alta"
     },
@@ -2858,7 +2917,7 @@
       "id": "permiso-int",
       "text": "⚠️ Confirmar con la DGT que el permiso internacional español sirve en Japón, y sacarlo",
       "when": "mayo o junio de 2027",
-      "why": "Sin él no hay coche, y sin coche Okinawa no funciona. Ver la sección de Documentos.",
+      "why": "Debe servir para recoger los coches de Nikko y Okinawa. Ver la sección de Documentos.",
       "due": "2027-05-01",
       "priority": "alta",
       "dueLabel": "mayo–junio de 2027"

@@ -12,6 +12,13 @@ const BOOKING_FIELDS = new Set([
   'cancelUntil', 'cancelUntilLabel', 'cancellationPolicy',
   'checkIn', 'checkOut', 'totalEur', 'paymentStatus', 'note',
 ]);
+const CAR_FIELDS = new Set([
+  'id', 'title', 'date', 'dayId', 'days', 'booked', 'status',
+  'office', 'officeAddress', 'officeUrl', 'mapQuery',
+  'alternateOffice', 'alternateOfficeUrl', 'alternateMapQuery',
+  'pickup', 'dropoff', 'routeOrigin', 'routeDestination', 'plan', 'note',
+  'totalEur', 'paymentStatus', 'cancelUntil', 'cancelUntilLabel', 'cancellationPolicy',
+]);
 
 function textProblems(text, at) {
   const problems = [];
@@ -59,6 +66,18 @@ function publicBookingUrlProblems(raw, at) {
   return [`${at}: debe ser la ficha pública https://www.booking.com/hotel/... sin parámetros ni fragmento.`];
 }
 
+function publicCarOfficeUrlProblems(raw, at) {
+  if (raw == null) return [];
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:' && url.hostname === 'car.orix.co.jp' &&
+        url.pathname === '/eng/shops/' && url.searchParams.get('md') === 'view' &&
+        /^\d+$/.test(url.searchParams.get('shops_pk') || '') && url.searchParams.size === 2 &&
+        !url.hash && !url.username && !url.password) return [];
+  } catch (_) { /* Se rechaza abajo. */ }
+  return [`${at}: debe ser una ficha pública de oficina de ORIX, sin datos de reserva.`];
+}
+
 function fileProblems(root, dir) {
   const problems = [];
   const full = join(root, dir);
@@ -93,6 +112,19 @@ export function validatePublicData(trip, wishlist, root) {
       if (!BOOKING_FIELDS.has(key)) problems.push(`${at}.${key}: campo no permitido en una reserva pública.`);
     }
     problems.push(...publicBookingUrlProblems(booking.bookingUrl, `${at}.bookingUrl`));
+  }
+  for (const [index, rental] of (trip.carRentals?.items || []).entries()) {
+    const at = `data/trip.json.carRentals.items[${index}]`;
+    if (!rental || typeof rental !== 'object' || Array.isArray(rental)) {
+      problems.push(`${at}: la ficha debe ser un objeto.`);
+      continue;
+    }
+    for (const key of Object.keys(rental)) {
+      if (!CAR_FIELDS.has(key)) problems.push(`${at}.${key}: campo no permitido en una reserva pública de coche.`);
+    }
+    for (const key of ['officeUrl', 'alternateOfficeUrl']) {
+      problems.push(...publicCarOfficeUrlProblems(rental[key], `${at}.${key}`));
+    }
   }
   for (const dir of ['.github', 'content', 'data', 'docs', 'openspec', 'scripts', 'sources', 'src']) {
     problems.push(...fileProblems(root, dir));

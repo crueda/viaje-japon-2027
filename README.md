@@ -73,7 +73,7 @@ Siete pestañas principales: **Días** (los 23, uno a uno), **Calendario** (cada
 noche coloreada por ciudad, con el hotel del día), **Ruta**, **Vuelos**,
 **Alojamientos** (reservas, cancelación, Booking y Maps), **Cambio** e **Info**.
 La cuenta atrás aparece en la cabecera. Dentro de Info están **Viaje**
-(preparativos, transporte y otros datos), **Gastos**, **Compras** y **Salud**.
+(preparativos, transporte y otros datos), **Coches**, **Gastos**, **Compras** y **Salud**.
 
 Detalles que importan sobre el terreno:
 
@@ -108,8 +108,13 @@ Detalles que importan sobre el terreno:
   historial de Git pueden consultarse en un repositorio público.
 - **Gastos documentados.** Info → Gastos suma el importe real de los vuelos
   internacionales desde `flights.bookedTotalEur`, el de cada hotel desde
-  `lodging.bookings[ciudad].totalEur` y otros gastos desde `expenses.items`.
+  `lodging.bookings[ciudad].totalEur`, el de los coches reservados desde
+  `carRentals.items[].totalEur` y otros gastos desde `expenses.items`.
   Un importe reservado no se presenta como pagado si no consta.
+- **Coches por reservar.** Info → Coches muestra el día de Nikko desde Ueno y
+  una jornada desde Naha, con el estado, las oficinas candidatas, mapas y la
+  ruta en coche. La sucursal de Ueno aún debe identificarse; en Naha se propone
+  ORIX Loisir Hotel Counter, cuya ficha oficial hay que comprobar para 2027.
 
 ## Publicación
 
@@ -121,7 +126,7 @@ app consulta sin usar caché para detectar actualizaciones.
 
 ## Pendiente de Carlos
 
-- Reservar los vuelos internos y facilitar los datos de las reservas de alojamiento ya hechas; los vuelos internacionales ya están reservados.
+- Reservar los vuelos internos y los dos coches, e incorporar los datos de las reservas de alojamiento ya hechas; los vuelos internacionales ya están reservados.
 - Volcar en Drive los Markdown por ciudad para la primera re-planificación.
 - Decidir sobre las sugerencias abiertas (Kamakura/Enoshima, Himeji, tercera
   noche en Okinawa, Takayama) — están en la app, en Info → Decisiones pendientes.

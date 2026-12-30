@@ -39,6 +39,12 @@ try {
   mkdirSync(join(root, 'content'));
   writeFileSync(join(root, 'content', 'confirmacion.png'), 'captura de ejemplo');
   assert.match(validatePublicData(trip, null, root).join(' '), /archivo no permitido/);
+  rmSync(join(root, 'content', 'confirmacion.png'));
+
+  trip.carRentals = { items: [{ id: 'ejemplo', officeUrl: 'https://car.orix.co.jp/eng/shops/?md=view&shops_pk=867' }] };
+  assert.deepEqual(validatePublicData(trip, null, root), []);
+  trip.carRentals.items[0].officeUrl = 'https://car.orix.co.jp/eng/mypage/';
+  assert.match(validatePublicData(trip, null, root).join(' '), /ficha pública de oficina/);
   console.log('Protección de datos públicos OK');
 } finally {
   rmSync(root, { recursive: true, force: true });

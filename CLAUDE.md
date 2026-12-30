@@ -81,6 +81,11 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
   gestión de reservas ni datos de pago en el repositorio público. El build
   comprueba también `data/`, `content/` y `sources/`; nunca versionar capturas
   de confirmación ni archivos privados aunque estén fuera de `docs/`.
+- Los coches previstos van en `carRentals.items`: Nikko desde Ueno y un día de
+  Okinawa desde Naha. Mantener `booked: false` hasta ver confirmación. Si se
+  reservan, añadir `totalEur` y las condiciones de cancelación para que Info →
+  Gastos y Coches las muestren. Guardar solo la ficha pública de la oficina,
+  nunca localizadores, PIN ni enlaces de gestión.
 - Cualquier elemento con **`locked: true`** (Carlos lo ha decidido y punto): se
   mantiene intacto y el resto se reorganiza a su alrededor.
 - El periodo habitual de **Obon en agosto** puede elevar la demanda de trenes y
