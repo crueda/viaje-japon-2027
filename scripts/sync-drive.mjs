@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CONTENT = join(ROOT, 'content');
-const FOLDER_URL = 'https://drive.google.com/drive/folders/1QnZPeC6-mnhWcsD86cPyP0xhw3UJPMUl';
+const FOLDER_URL = process.env.VIAJE_DRIVE_URL;
 
 const src = process.argv[2] || process.env.VIAJE_DRIVE_DIR || '';
 
@@ -49,7 +49,7 @@ function walk(dir) {
 function instructions(reason) {
   console.log(`\n${reason}\n`);
   console.log('Volcado manual (30 segundos):');
-  console.log(`  1. Abre ${FOLDER_URL}`);
+  console.log(`  1. Abre ${FOLDER_URL || 'la carpeta privada del viaje en Google Drive'}`);
   console.log('  2. Descarga los .md (o exporta los Google Docs como Markdown).');
   console.log('  3. Copia cada fichero de ciudad a   content/ciudades/<ciudad>.md');
   console.log('     y los transversales a            content/transversal/<tema>.md');

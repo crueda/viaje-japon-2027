@@ -1,8 +1,8 @@
 # Cómo escribir tus notas de viaje
 
-Esta carpeta es un **espejo** de la carpeta compartida de Google Drive:
-
-<https://drive.google.com/drive/folders/1QnZPeC6-mnhWcsD86cPyP0xhw3UJPMUl>
+Esta carpeta es un **espejo** de las notas del viaje en Google Drive. Solo se
+sincronizan notas que puedan ser públicas: evita códigos de reserva, PIN, datos
+de pago, documentos personales y enlaces para gestionar reservas.
 
 Tú escribes en Drive. `node scripts/sync-drive.mjs` lo trae aquí, y a partir de
 aquí se re-planifica el viaje. **No hace falta que sigas el formato al pie de la

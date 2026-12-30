@@ -39,8 +39,8 @@ node scripts/build.mjs        # genera docs/ y data/cobertura.md
 
 Para cambiar el viaje, edita `data/trip.json` y lanza `node scripts/build.mjs`.
 El build **valida antes de escribir**: si los días tienen huecos, las fechas no
-encajan o un lugar no tiene enlace a mapa, falla diciendo qué día lo rompe y no
-toca el `docs/index.html` anterior.
+encajan, un lugar no tiene enlace a mapa o detecta datos privados en los datos
+públicos, falla sin tocar el `docs/index.html` anterior.
 
 ## Qué hay en cada carpeta
 
@@ -53,12 +53,12 @@ toca el `docs/index.html` anterior.
 | `src/app.template.html` | La app: CSS, JS y funciones de render. Sin itinerario dentro |
 | `scripts/` | `sync-drive.mjs`, `ingest.mjs`, `build.mjs` |
 | `docs/` | **Generado.** Lo que sirve GitHub Pages. No editar |
-| `sources/` | El material de partida: la app de Italia 2026 y el conversor EUR/JPY original |
+| `sources/` | Material de partida sin reservas personales: el conversor EUR/JPY original |
 | `openspec/` | La propuesta, el diseño y las especificaciones del proyecto |
 
 ## Cómo se re-planifica el viaje
 
-Carlos escribe en la [carpeta de Drive](https://drive.google.com/drive/folders/1QnZPeC6-mnhWcsD86cPyP0xhw3UJPMUl)
+Carlos escribe en la carpeta privada de Drive
 lo que quiere ver en cada ciudad, y pide "rehazme el viaje con esos markdown".
 El ciclo está en [CLAUDE.md](CLAUDE.md).
 
@@ -103,7 +103,9 @@ Detalles que importan sobre el terreno:
   reservas confirmadas se añaden a `lodging.bookings` en `data/trip.json`, con
   hotel, dirección, fechas, enlace público de Booking y condiciones de cancelación.
   El calendario muestra la ciudad donde se duerme cada noche y enlaza al hotel
-  de la reserva. Los localizadores se guardan aparte de la web pública.
+  de la reserva. Los localizadores, PIN, enlaces de gestión y capturas completas
+  se guardan fuera del repositorio. Incluso los archivos fuera de `docs/` y el
+  historial de Git pueden consultarse en un repositorio público.
 - **Gastos documentados.** Info → Gastos suma el importe real de los vuelos
   internacionales desde `flights.bookedTotalEur`, el de cada hotel desde
   `lodging.bookings[ciudad].totalEur` y otros gastos desde `expenses.items`.

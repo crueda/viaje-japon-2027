@@ -9,13 +9,13 @@
 // El build es determinista: no mete relojes ni valores aleatorios en la salida.
 // Dos ejecuciones seguidas producen ficheros byte a byte idénticos.
 //
-// Falla (código 1) solo si el itinerario está roto: días con huecos, fechas que
-// no cuadran o lugares sin enlace. Todo lo demás son avisos.
+// Falla (código 1) si el itinerario está roto o hay datos privados publicables.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { validatePublicData } from './public-data-guard.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const p = (...s) => join(ROOT, ...s);
@@ -78,10 +78,12 @@ for (const c of [...cityKeys].sort()) {
   if (!citiesUsed.has(c) && c !== 'gion-matsuri') notices.push(`La ficha de ciudad "${c}" no la usa ningún día.`);
 }
 
+errors.push(...validatePublicData(trip, wishlist, ROOT));
+
 if (errors.length) {
-  console.error(`\nEl itinerario está roto (${errors.length}):\n`);
+  console.error(`\nBuild bloqueado (${errors.length} problema(s)):\n`);
   for (const e of errors) console.error('  · ' + e);
-  console.error('\nNo se ha generado nada. Arregla data/trip.json y vuelve a lanzar el build.\n');
+  console.error('\nNo se ha generado nada. Corrige los problemas indicados y vuelve a lanzar el build.\n');
   process.exit(1);
 }
 

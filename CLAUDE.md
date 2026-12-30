@@ -78,7 +78,9 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
   vuelos de `flights.bookedTotalEur` y los demás de `expenses.items`; no se
   duplican. Marcar `booked: true` solo cuando Carlos confirme la
   reserva y se hayan cotejado las fechas. No incluir localizadores, enlaces de
-  gestión de reservas ni datos de pago en el repositorio público.
+  gestión de reservas ni datos de pago en el repositorio público. El build
+  comprueba también `data/`, `content/` y `sources/`; nunca versionar capturas
+  de confirmación ni archivos privados aunque estén fuera de `docs/`.
 - Cualquier elemento con **`locked: true`** (Carlos lo ha decidido y punto): se
   mantiene intacto y el resto se reorganiza a su alrededor.
 - El periodo habitual de **Obon en agosto** puede elevar la demanda de trenes y

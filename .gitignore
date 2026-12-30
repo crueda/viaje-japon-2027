@@ -1,5 +1,18 @@
 # Borradores y pruebas: nada de aquí entra en el repo.
 scratch/
+private/
+
+# Las confirmaciones y capturas suelen incluir localizadores o PIN.
+*.pdf
+*.docx
+*.pptx
+*.xls
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
 
 # Nunca hay dependencias en runtime; si alguien instala algo para probar, fuera.
 node_modules/
