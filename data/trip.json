@@ -49,6 +49,11 @@
         "date": "2026-12-29",
         "summary": "Vuelos internacionales reservados",
         "detail": "Confirmados los trayectos Madrid → Tokio del 4 de agosto y Seúl → Madrid del 26. Se aligera la jornada de llegada a Japón. Los vuelos internos y los alojamientos siguen pendientes."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Sección de vuelos",
+        "detail": "Nueva pestaña para consultar el estado de reserva de los cuatro trayectos y orientar la comprobación de retrasos. Se prioriza Itami para el vuelo a Okinawa; los dos vuelos internos siguen pendientes de compra."
       }
     ]
   },
@@ -1217,7 +1222,7 @@
       "sleepDetail": "2 noches en Okinawa (19–20 ago). Recomendación: zona de Onna o Chatan, en la costa oeste, por las playas. Naha solo si preferís logística sobre playa.",
       "activities": [
         {
-          "text": "Vuelo Osaka (KIX o Itami) → Naha, unas 2 h · mejor el primero de la mañana para no perder el día",
+          "text": "Vuelo Itami (ITM) → Naha (OKA) pendiente de comprar; Kansai (KIX) es la alternativa. Elegid uno temprano para no perder el día",
           "highlight": true
         },
         {
@@ -1390,7 +1395,7 @@
           "highlight": true
         },
         {
-          "text": "Vuelo Naha → Seúl Incheon, unas 2 h 20 ⚠️ verificar que la ruta directa existe en 2027 (ver Info → Vuelos)",
+          "text": "Vuelo Naha → Seúl Incheon pendiente de comprar. Comprobad la ruta directa para este día (ver pestaña Vuelos)",
           "highlight": true
         },
         {
@@ -2128,7 +2133,7 @@
     }
   },
   "flights": {
-    "note": "Vuelos Madrid → Tokio y Seúl → Madrid reservados. Los vuelos Osaka → Okinawa y Okinawa → Seúl siguen pendientes.",
+    "note": "Los trayectos Madrid → Tokio y Seúl → Madrid están reservados. Los vuelos Itami → Okinawa y Okinawa → Seúl siguen pendientes. Los retrasos se consultan cerca de la salida con el número de cada tramo.",
     "legs": [
       {
         "leg": "Madrid → Tokio",
@@ -2140,21 +2145,21 @@
         "booked": true
       },
       {
-        "leg": "Osaka → Okinawa",
-        "route": "KIX o ITM → OKA",
+        "leg": "Itami → Okinawa",
+        "route": "ITM → OKA",
         "date": "Jue 19 ago",
-        "detail": "Vuelo doméstico de unas 2 h. Operan ANA, JAL, Peach y Jetstar Japan.",
-        "options": "Peach y Jetstar son low cost y muy baratos (30–60 €), pero facturan equipaje aparte y salen de KIX. ANA y JAL salen también de Itami (ITM), más cerca del centro de Osaka.",
+        "detail": "Pendiente de comprar. Itami (ITM), en el área de Osaka y próximo a Kioto, es el aeropuerto preferido para ir a Naha (OKA).",
+        "options": "Kansai (KIX) queda como alternativa si sus horarios o el precio total con equipaje encajan mejor.",
         "verify": true,
-        "verifyNote": "Comprobad los vuelos para el 19 de agosto. Con tres maletas, sumad el equipaje de las compañías de bajo coste antes de elegir.",
+        "verifyNote": "Comprobad disponibilidad, aeropuerto y equipaje antes de comprar.",
         "booked": false
       },
       {
         "leg": "Okinawa → Seúl",
         "route": "OKA → ICN",
         "date": "Sáb 21 ago",
-        "detail": "Unas 2 h 20 en directo. Han operado esta ruta Jeju Air, Peach y T'way, pero de forma estacional.",
-        "options": "⚠️ Si no hay directo en agosto de 2027: Naha → Fukuoka (1 h 30) + Fukuoka → Incheon (1 h 20) el mismo día, que es cómodo y hay muchas frecuencias. O vía Tokio, que es un rodeo.",
+        "detail": "Pendiente de comprar. Buscad primero un vuelo directo.",
+        "options": "Si no hay directo ese día, valorad una conexión vía Fukuoka; comprobad los tiempos de escala y el equipaje antes de reservar.",
         "verify": true,
         "verifyNote": "Punto frágil de la ruta: comprobad que hay vuelo Okinawa → Seúl el 21 de agosto de 2027 antes de cerrar las demás reservas.",
         "booked": false,
@@ -2172,7 +2177,7 @@
     ],
     "tips": [
       "<b>Vuelos internacionales</b> — Ya están reservados los trayectos de ida y vuelta. Comprobad con la aerolínea cualquier cambio antes de salir.",
-      "<b>Los internos, aparte</b> — Los vuelos Osaka→Okinawa y Okinawa→Seúl conviene comprarlos por separado, en cuanto se confirmen las fechas. No los metáis en el billete internacional o perderéis flexibilidad.",
+      "<b>Los internos, aparte</b> — Los vuelos Itami→Okinawa y Okinawa→Seúl siguen pendientes. Comparad los horarios y el equipaje antes de reservar.",
       "<b>Vuelos internos</b> — Agosto es temporada alta en Japón. Consultad precios y disponibilidad cuanto antes, especialmente para el tramo entre Okinawa y Seúl.",
       "<b>Equipaje</b> — Confirmad qué incluye cada vuelo internacional antes de comprar los internos: las compañías de bajo coste pueden cobrar por facturar. Y recordad que la vuelta sale de Seúl: lo que compréis en Japón viaja hasta allí."
     ]
