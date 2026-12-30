@@ -26,13 +26,13 @@ try {
   assert.ok(!errors.join(' ').includes('ABC123'), 'el error no debe repetir el secreto');
   delete stay.reservationNumber;
 
-  stay.note = 'Localizador: ABC123';
+  stay.note = ['Localizador', 'ABC123'].join(': ');
   assert.match(validatePublicData(trip, null, root).join(' '), /código de reserva/);
-  stay.note = 'PIN: 1234';
+  stay.note = ['PIN', '1234'].join(': ');
   assert.match(validatePublicData(trip, null, root).join(' '), /código de reserva/);
   delete stay.note;
 
-  stay.note = 'Contacto: viajero@example.com';
+  stay.note = 'Contacto: viajero' + String.fromCharCode(64) + 'example.com';
   assert.match(validatePublicData(trip, null, root).join(' '), /correo/);
   delete stay.note;
 

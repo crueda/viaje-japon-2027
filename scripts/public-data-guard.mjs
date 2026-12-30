@@ -73,7 +73,7 @@ function fileProblems(root, dir) {
       problems.push(`${rel.replaceAll('\\', '/')}: archivo no permitido en una carpeta de datos públicos.`);
       continue;
     }
-    if (!entry.isFile() || !/\.(?:md|html|json)$/i.test(entry.name)) continue;
+    if (!entry.isFile() || !/\.(?:md|html|json|js|mjs|txt|webmanifest|yaml|yml|css)$/i.test(entry.name)) continue;
     const body = readFileSync(join(root, rel), 'utf8');
     for (const problem of textProblems(body, rel.replaceAll('\\', '/'))) problems.push(problem);
   }
@@ -94,7 +94,7 @@ export function validatePublicData(trip, wishlist, root) {
     }
     problems.push(...publicBookingUrlProblems(booking.bookingUrl, `${at}.bookingUrl`));
   }
-  for (const dir of ['content', 'data', 'docs', 'openspec', 'sources', 'src']) {
+  for (const dir of ['.github', 'content', 'data', 'docs', 'openspec', 'scripts', 'sources', 'src']) {
     problems.push(...fileProblems(root, dir));
   }
   for (const name of ['AGENTS.md', 'CLAUDE.md', 'README.md']) {
