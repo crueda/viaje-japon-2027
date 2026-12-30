@@ -84,6 +84,11 @@
         "date": "2026-12-30",
         "summary": "Okinawa: ferry, cultura rural y logística",
         "detail": "La nota de Carlos del 18 al 21 de agosto concreta la excursión sin coche a Aharen, el contacto comunitario respetuoso en Ogimi y las referencias de horarios y reservas. Se mantienen como pendientes de confirmar los servicios de 2027, los vuelos internos y el coche; el alojamiento de Naha ya figura reservado en Booking."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Seúl: tradición, K-pop, Yongsan y barrios modernos",
+        "detail": "La nota de Carlos del 21 al 26 de agosto sustituye la DMZ por un día de K-pop en Hongdae, agrupa HYBE, Museo Nacional y Nodeul Island en Yongsan, y reserva el último día urbano para Seongsu y Gangnam. KATSEYE no tiene ningún evento confirmado para el viaje. Se mantienen el hotel registrado y el vuelo de regreso desde Incheon."
       }
     ]
   },
@@ -1308,7 +1313,7 @@
       "id": 18,
       "date": "2027-08-21",
       "emoji": "🛫",
-      "title": "Okinawa → Seúl",
+      "title": "Okinawa → Seúl · primera noche en Myeongdong",
       "location": "Okinawa · Seúl",
       "country": "kr",
       "city": "seul",
@@ -1319,63 +1324,57 @@
       "sleepDetail": "Primera de cinco noches en The garden hotel (21–25 ago).",
       "activities": [
         {
-          "text": "Desayuno y traslado al aeropuerto de Naha con margen según la hora del vuelo",
+          "text": "Desayuno y traslado a Naha Airport con margen; el vuelo a Seúl sigue pendiente de comprar.",
           "highlight": true
         },
         {
-          "text": "El coche de Ogimi debería estar devuelto desde el viernes; no depender de trámites de alquiler hoy"
+          "text": "El coche de Ogimi debe estar devuelto desde el viernes; no contéis con trámites de alquiler hoy."
         },
         {
-          "text": "Vuelo Naha → Seúl Incheon pendiente de comprar. Comprobad horario, equipaje y conexión",
+          "text": "Vuelo Naha → Seúl y traslado al hotel; comprobad horario, equipaje y requisitos de entrada.",
           "highlight": true
         },
         {
-          "text": "Llegada a Corea: revisar requisitos de entrada, tarjeta T-money y transporte al hotel",
-          "highlight": true
-        },
-        {
-          "text": "Check-in y primera cena coreana"
+          "text": "Check-in y descanso. Si queda energía, paseo breve por Myeongdong y cena en sus puestos callejeros."
         }
       ],
       "places": [
         {
           "name": "Aeropuerto de Naha",
-          "desc": "Salida hacia Seúl",
-          "q": "Naha Airport Okinawa"
+          "desc": "Salida de Okinawa; vuelo interno pendiente",
+          "q": "Naha Airport Okinawa",
+          "wish": "seul/aeropuerto-de-naha"
         },
         {
           "name": "Aeropuerto de Incheon",
-          "desc": "Llegada a Corea",
-          "q": "Incheon International Airport"
+          "desc": "Llegada prevista a Corea; confirmar el vuelo interno",
+          "q": "Incheon International Airport",
+          "wish": "seul/aeropuerto-de-incheon"
         },
         {
           "name": "Myeongdong",
-          "desc": "Primera tarde o noche en Seúl según el vuelo",
-          "q": "Myeongdong Seoul"
+          "desc": "Primer paseo, tiendas y comida callejera si el horario lo permite",
+          "q": "Myeongdong Seoul",
+          "wish": "seul/myeongdong"
         }
       ],
       "food": [
         {
-          "name": "Blue Seal (Okinawa)",
-          "desc": "El helado de Okinawa · el de sal marina y el de taro morado",
-          "q": "Blue Seal Ice Cream Okinawa"
-        },
-        {
-          "name": "Kyochon o BBQ Chicken",
-          "desc": "Pollo frito coreano para la primera noche · cadenas fiables por todas partes",
-          "q": "Kyochon Chicken Myeongdong"
+          "name": "Puestos de Myeongdong",
+          "desc": "Cena informal si llegáis con tiempo",
+          "q": "Myeongdong street food Seoul"
         }
       ],
-      "note": "La hora del vuelo interno aún no está confirmada. Reservad un traslado a Seúl que deje margen suficiente para la vuelta internacional del 26.",
+      "note": "El vuelo Naha → Seúl aún no está comprado. Mantened la tarde libre de reservas; The garden hotel está registrado del 21 al 26 de agosto.",
       "tip": "⚠️ Google Maps no funciona bien en Corea: la ley restringe los datos cartográficos y no da indicaciones a pie ni en transporte. Descargad Naver Map o Kakao Map ANTES de llegar, y Kakao T para los taxis. Es el primer consejo práctico de Corea y el que más se agradece.",
-      "indoor": "Aeropuertos · centros comerciales de Myeongdong",
+      "indoor": "Aeropuertos · hotel · tiendas de Myeongdong",
       "warn": "Este es el punto más frágil del itinerario. Comprobad ya si hay vuelo Naha → Incheon el 21 de agosto de 2027. Si no existe, buscad una conexión vía Fukuoka o Tokio y ajustad el día según los horarios reales."
     },
     {
       "id": 19,
       "date": "2027-08-22",
       "emoji": "👑",
-      "title": "Seúl · palacios, Bukchon e Insadong",
+      "title": "Seúl tradicional · Gyeongbokgung, Bukchon e Insadong",
       "location": "Seúl",
       "country": "kr",
       "city": "seul",
@@ -1384,87 +1383,62 @@
       "sleepDetail": "Misma base en Seúl.",
       "activities": [
         {
-          "text": "Alquilar hanbok por la mañana, unos 15.000 ₩ por 4 h ⭐ con hanbok la entrada a los palacios es GRATIS",
+          "text": "Gyeongbokgung por la mañana; verificad horario de apertura y cambio de guardia de 2027.",
           "highlight": true
         },
         {
-          "text": "Palacio Gyeongbokgung: el principal de la dinastía Joseon · cambio de guardia a las 10:00 y a las 14:00",
+          "text": "Paseo por Bukchon Hanok Village respetando las restricciones de acceso y el descanso de los residentes.",
           "highlight": true
         },
         {
-          "text": "Museo Nacional del Palacio y, dentro del recinto, el Museo Nacional del Folclore"
+          "text": "Comida, artesanía y casa de té en Insadong durante las horas de más calor."
         },
         {
-          "text": "Puerta Gwanghwamun y la avenida Sejong con las estatuas del rey Sejong y el almirante Yi Sun-sin"
-        },
-        {
-          "text": "Bukchon Hanok Village: casas tradicionales en cuesta con vistas a la ciudad moderna ⚠️ es un barrio habitado, hay horarios de silencio",
-          "highlight": true
-        },
-        {
-          "text": "Insadong: caligrafía, té, artesanía y el centro comercial en espiral Ssamziegil"
-        },
-        {
-          "text": "Cena en el mercado de Gwangjang: bindaetteok (tortita de judía mungo), mayak gimbap y tteokbokki 🥘",
-          "highlight": true
-        },
-        {
-          "text": "Paseo por el arroyo Cheonggyecheon, recuperado bajo una autopista demolida"
+          "text": "Paseo tranquilo por Cheonggyecheon al atardecer o por la noche."
         }
       ],
       "places": [
         {
           "name": "Palacio Gyeongbokgung",
-          "desc": "Gratis con hanbok · cierra los martes",
-          "q": "Gyeongbokgung Palace Seoul"
+          "desc": "Historia de la dinastía Joseon; confirmar horario de 2027",
+          "q": "Gyeongbokgung Palace Seoul",
+          "wish": "seul/gyeongbokgung"
         },
         {
           "name": "Bukchon Hanok Village",
-          "desc": "Barrio de casas tradicionales · respetar el silencio",
-          "q": "Bukchon Hanok Village"
-        },
-        {
-          "name": "Palacio Changdeokgung",
-          "desc": "El más bonito de los cinco · el Jardín Secreto se visita con guía",
-          "q": "Changdeokgung Palace"
+          "desc": "Barrio habitado; comprobar restricciones de acceso y guardar silencio",
+          "q": "Bukchon Hanok Village Seoul",
+          "wish": "seul/bukchon-hanok-village"
         },
         {
           "name": "Insadong",
-          "desc": "Arte, té y artesanía tradicional",
-          "q": "Insadong Seoul"
+          "desc": "Artesanía, galerías, tiendas y casas de té",
+          "q": "Insadong Seoul",
+          "wish": "seul/insadong"
         },
         {
-          "name": "Mercado de Gwangjang",
-          "desc": "Comida callejera en un mercado cubierto de 1905",
-          "q": "Gwangjang Market Seoul"
-        },
-        {
-          "name": "Arroyo Cheonggyecheon",
-          "desc": "11 km de paseo por el centro, varios grados más fresco",
-          "q": "Cheonggyecheon Stream"
+          "name": "Cheonggyecheon",
+          "desc": "Arroyo urbano para el paseo de última hora",
+          "q": "Cheonggyecheon Stream Seoul",
+          "wish": "seul/cheonggyecheon"
         }
       ],
       "food": [
         {
-          "name": "Mercado de Gwangjang",
-          "desc": "Puestos de bindaetteok y gimbap · señalad y sentaos",
-          "q": "Gwangjang Market Seoul"
-        },
-        {
-          "name": "Tosokchon Samgyetang",
-          "desc": "Sopa de pollo con ginseng, junto a Gyeongbokgung · un clásico",
-          "q": "Tosokchon Samgyetang Seoul"
+          "name": "Casa de té de Insadong",
+          "desc": "Parada tranquila a mediodía; elegid una abierta ese domingo",
+          "q": "Insadong traditional tea house Seoul"
         }
       ],
-      "note": "Hoy es domingo. Gyeongbokgung y Changdeokgung suelen abrir; confirmad horarios y posibles cierres especiales antes de ir. Con hanbok puede haber entrada gratuita.",
-      "tip": "El cambio de guardia de Gyeongbokgung es a las 10:00 y a las 14:00, dura unos 20 minutos y no se hace los martes. Llegad 15 minutos antes y colocaos en el lateral, no de frente: se ve mejor y sin cabezas.",
-      "indoor": "Museo Nacional del Palacio · Museo del Folclore · Ssamziegil"
+      "note": "Es domingo. Agrupad palacio, Bukchon e Insadong a pie; el paseo del arroyo puede quedar para después de cenar. Bukchon es un barrio residencial.",
+      "tip": "El hanbok puede dar acceso gratuito al palacio, pero comprobad las condiciones y horarios vigentes para agosto de 2027 antes de alquilarlo.",
+      "indoor": "Casas de té y galerías de Insadong · museos del entorno del palacio"
     },
     {
       "id": 20,
       "date": "2027-08-23",
       "emoji": "🪖",
-      "title": "Seúl · la DMZ y Hongdae",
+      "title": "Seúl · K-pop y Hongdae",
       "location": "Seúl · frontera",
       "country": "kr",
       "city": "seul",
@@ -1473,79 +1447,68 @@
       "sleepDetail": "Misma base en Seúl.",
       "activities": [
         {
-          "text": "Tour a la DMZ, medio día de unas 7 h ⚠️ hay que reservar con semanas de antelación y llevar el pasaporte físico",
+          "text": "Dedicar el día a Hongdae: tiendas de K-pop, música, moda y cafés, con tiempo para buscar KATSEYE.",
           "highlight": true
         },
         {
-          "text": "Tercer Túnel de Infiltración: 73 m bajo tierra, excavado por el Norte y descubierto en 1978",
-          "highlight": true
+          "text": "Mirar WITHMUU, POCA SPOT y K-POP SQUARE si siguen abiertos; comprobad horarios y stock antes de ir."
         },
         {
-          "text": "Observatorio de Dora: se ve Corea del Norte y la ciudad de propaganda de Kijong-dong con prismáticos ⭐",
-          "highlight": true
+          "text": "Comida y descanso en el barrio; evitad encadenar compras durante todo el día."
         },
         {
-          "text": "Estación de Dorasan: la estación de tren a Pyongyang que nunca ha tenido servicio regular. Se puede comprar un billete simbólico de andén"
-        },
-        {
-          "text": "Puente de la Libertad e Imjingak · cintas y mensajes de familias separadas"
-        },
-        {
-          "text": "Vuelta a Seúl a media tarde · descanso"
-        },
-        {
-          "text": "Noche en Hongdae: la zona universitaria. Músicos y bailarines en la calle, tiendas y ambiente hasta la madrugada 🎤",
+          "text": "Paseo por las calles de Hongdae al final de la tarde; puede haber actuaciones callejeras, sin horario garantizado.",
           "highlight": true
         }
       ],
       "places": [
         {
-          "name": "Tercer Túnel de Infiltración",
-          "desc": "Se baja con casco · no se permiten cámaras dentro",
-          "q": "Third Infiltration Tunnel DMZ"
-        },
-        {
-          "name": "Observatorio de Dora",
-          "desc": "Mirador sobre Corea del Norte",
-          "q": "Dora Observatory"
-        },
-        {
-          "name": "Estación de Dorasan",
-          "desc": "La última estación del sur, hacia Pyongyang",
-          "q": "Dorasan Station"
-        },
-        {
           "name": "Hongdae",
-          "desc": "Calle de músicos y tiendas · la zona más joven de Seúl",
-          "q": "Hongdae Seoul"
+          "desc": "Barrio juvenil con música, moda y cafés",
+          "q": "Hongdae Seoul",
+          "wish": "seul/hongdae"
         },
         {
-          "name": "Parque Gyeongui Line Forest",
-          "desc": "Vía de tren convertida en parque lineal, en Hongdae",
-          "q": "Gyeongui Line Forest Park"
+          "name": "WITHMUU Hongdae",
+          "desc": "Álbumes y merchandising; verificar tienda y existencias en 2027",
+          "q": "WITHMUU Hongdae Seoul",
+          "wish": "seul/withmuu-hongdae"
+        },
+        {
+          "name": "POCA SPOT Hongdae",
+          "desc": "Photocards; comprobar ubicación y stock",
+          "q": "POCA SPOT Hongdae Seoul",
+          "wish": "seul/poca-spot-hongdae"
+        },
+        {
+          "name": "K-POP SQUARE Hongdae",
+          "desc": "Posible parada de merchandising; verificar apertura",
+          "q": "K-POP SQUARE Hongdae Seoul",
+          "wish": "seul/k-pop-square-hongdae"
+        },
+        {
+          "name": "Gyeongui Line Forest Park",
+          "desc": "Paseo para descansar entre tiendas",
+          "q": "Gyeongui Line Forest Park Hongdae",
+          "wish": "seul/gyeongui-line-forest-park"
         }
       ],
       "food": [
         {
-          "name": "Yoogane (Hongdae)",
-          "desc": "Dakgalbi, pollo picante a la plancha en la mesa · se come en grupo",
-          "q": "Yoogane Hongdae"
-        },
-        {
-          "name": "Myeongryun Jinsa Galbi",
-          "desc": "Barbacoa coreana a buen precio, muy popular entre estudiantes",
-          "q": "Myeongryun Jinsa Galbi Hongdae"
+          "name": "Restaurantes de Hongdae",
+          "desc": "Comida flexible según la zona de tiendas",
+          "q": "Hongdae restaurants Seoul"
         }
       ],
-      "note": "El contraste del día es potentísimo: por la mañana la frontera más militarizada del mundo y por la noche la zona más gamberra de Seúl. Con 18 años, la DMZ deja huella.",
-      "tip": "⚠️ Dos avisos serios sobre la DMZ: hay que reservar con semanas de antelación (los cupos son limitados y los gestiona el ejército), hace falta pasaporte físico (no vale foto ni copia), y hay código de vestimenta (nada militar, nada de chanclas ni pantalón roto). Además, los tours se cancelan sin aviso si hay tensión en la frontera: no lo pongáis el último día.",
-      "indoor": "Los edificios del recorrido · centros comerciales de Hongdae"
+      "note": "KATSEYE es una prioridad para Sara. No hay concierto, fan meeting, pop-up ni producto concreto confirmado para agosto de 2027; dejad margen para adaptar el día si se anuncia algo oficial.",
+      "tip": "Seguid los anuncios en la <a href=\"https://www.katseye.world/\" target=\"_blank\" rel=\"noopener noreferrer\">web oficial de KATSEYE</a> y <a href=\"https://weverse.io/katseye\" target=\"_blank\" rel=\"noopener noreferrer\">Weverse</a>. Comprobad que cualquier venta de entradas o merchandising sea oficial antes de pagar.",
+      "indoor": "Tiendas y cafeterías de Hongdae"
     },
     {
       "id": 21,
       "date": "2027-08-24",
       "emoji": "🗼",
-      "title": "Seúl · Namsan, Myeongdong y Gangnam",
+      "title": "Seúl · HYBE, Museo Nacional y Nodeul Island",
       "location": "Seúl",
       "country": "kr",
       "city": "seul",
@@ -1554,87 +1517,56 @@
       "sleepDetail": "Misma base en Seúl.",
       "activities": [
         {
-          "text": "Subida a Namsan en teleférico · N Seoul Tower y los candados del amor ⭐",
+          "text": "Pasar por el exterior de la sede de HYBE en Yongsan; las oficinas no están abiertas al público.",
           "highlight": true
         },
         {
-          "text": "Bajada a pie por el parque de Namsan, entre sombra y muralla"
-        },
-        {
-          "text": "Myeongdong: cosmética coreana a precios que no existen en España, y muestras gratis en todas las tiendas 💄",
+          "text": "Visitar el Museo Nacional de Corea, cerca de Yongsan, para equilibrar música e historia.",
           "highlight": true
         },
         {
-          "text": "Comida rápida en los puestos de Myeongdong: tteokbokki, gyeranppang, brochetas de queso"
+          "text": "Comida y descanso a cubierto; comprobar si hay exposiciones o pop-ups oficiales de interés."
         },
         {
-          "text": "Mercado de Namdaemun, el más grande y antiguo de Corea"
-        },
-        {
-          "text": "Tarde en Gangnam: la Starfield Library de COEX y su pared de libros de 13 m 📚",
-          "highlight": true
-        },
-        {
-          "text": "Lotte World Tower: Seoul Sky, el mirador a 555 m, uno de los más altos del mundo",
-          "highlight": true
-        },
-        {
-          "text": "Alternativa para Sara: Lotte World, parque de atracciones con zona cubierta"
+          "text": "Paseo por Nodeul Island y el río Han al atardecer, si el tiempo acompaña."
         }
       ],
       "places": [
         {
-          "name": "N Seoul Tower",
-          "desc": "En Namsan · teleférico desde el centro",
-          "q": "N Seoul Tower"
+          "name": "HYBE Headquarters",
+          "desc": "Solo exterior; sin acceso libre a las oficinas",
+          "q": "HYBE Headquarters Yongsan Seoul",
+          "wish": "seul/hybe-headquarters"
         },
         {
-          "name": "Myeongdong",
-          "desc": "Cosmética y comida de calle · lo mejor a partir de las 17:00",
-          "q": "Myeongdong Shopping Street"
+          "name": "Museo Nacional de Corea",
+          "desc": "Historia de Corea; verificar horarios y exposiciones de 2027",
+          "q": "National Museum of Korea Seoul",
+          "wish": "seul/museo-nacional-de-corea"
         },
         {
-          "name": "Mercado de Namdaemun",
-          "desc": "Mercado tradicional enorme · abre de madrugada",
-          "q": "Namdaemun Market"
-        },
-        {
-          "name": "Starfield Library COEX",
-          "desc": "Gratis · biblioteca abierta dentro del centro comercial",
-          "q": "Starfield Library COEX Seoul"
-        },
-        {
-          "name": "Seoul Sky (Lotte World Tower)",
-          "desc": "555 m · con suelo de cristal",
-          "q": "Seoul Sky Lotte World Tower"
-        },
-        {
-          "name": "Lotte World",
-          "desc": "Alternativa · parque de atracciones con zona interior climatizada",
-          "q": "Lotte World Seoul"
+          "name": "Nodeul Island",
+          "desc": "Espacio cultural y paseo junto al río Han",
+          "q": "Nodeul Island Seoul",
+          "wish": "seul/nodeul-island"
         }
       ],
       "food": [
         {
-          "name": "Myeongdong Kyoja",
-          "desc": "Kalguksu y mandu · una sola cosa desde 1966, y perfecta",
-          "q": "Myeongdong Kyoja"
-        },
-        {
-          "name": "Gwangjang o Namdaemun",
-          "desc": "Comida de mercado si preferís picar",
-          "q": "Namdaemun Market food alley"
+          "name": "Restaurantes de Yongsan",
+          "desc": "Comida cerca del museo según el horario real",
+          "q": "Yongsan restaurants Seoul"
         }
       ],
-      "note": "Día de ciudad moderna, aire acondicionado y compras. Es un buen día para gastar los wones y para el capítulo de cosmética, que en Myeongdong es otro nivel.",
-      "tip": "La cosmética en Myeongdong se regatea sola: las tiendas compiten y regalan muestras a puñados. Comprad el último día o casi, para no cargar con ello. Y guardad los tickets: hay devolución de impuestos para compras superiores a 30.000 ₩ en tiendas con cartel de tax free.",
-      "indoor": "COEX · Lotte World Tower · Myeongdong (casi todo cubierto)"
+      "note": "KATSEYE surgió de HYBE y Geffen, pero no se presupone que haya actividad del grupo en la sede. Cambiad este día solo si aparece un evento oficial que os interese.",
+      "tip": "La colección permanente del <a href=\"https://www.museum.go.kr/ENG/main/index.do\" target=\"_blank\" rel=\"noopener noreferrer\">Museo Nacional de Corea</a> suele ser gratuita; consultad horario, exposiciones temporales y condiciones de entrada de 2027.",
+      "indoor": "Museo Nacional de Corea · espacios cubiertos de Yongsan"
     },
     {
       "id": 22,
       "date": "2027-08-25",
       "emoji": "🎡",
-      "title": "Seúl · último día a elegir",
+      "title": "Seúl · Seongsu, COEX y Bongeunsa",
       "location": "Seúl",
       "country": "kr",
       "city": "seul",
@@ -1643,84 +1575,54 @@
       "sleepDetail": "Última noche del viaje.",
       "activities": [
         {
-          "text": "Opción A · Everland: el mejor parque de atracciones de Corea, a 1 h de Seúl. Día completo 🎢",
+          "text": "Mañana en Seongsu-dong: cafés, diseño, moda y posibles tiendas temporales; dejad tiempo para descubrir el barrio.",
           "highlight": true
         },
         {
-          "text": "Opción B · Fortaleza de Hwaseong en Suwon: 5,7 km de muralla del siglo XVIII, Patrimonio de la Humanidad, más el Korean Folk Village",
+          "text": "Comida y metro hacia Gangnam; no añadáis otro barrio entre medias."
+        },
+        {
+          "text": "COEX y Starfield Library durante las horas de más calor.",
           "highlight": true
         },
         {
-          "text": "Opción C · Isla Nami y Jardín del Amanecer Tranquilo: la excursión bonita, avenidas de árboles y lago",
+          "text": "Bongeunsa, junto a COEX, antes de la cena de despedida.",
           "highlight": true
         },
         {
-          "text": "Opción D · Seúl con calma: pueblo mural de Ihwa, muralla de Naksan, Dongdaemun con el DDP de Zaha Hadid y Common Ground",
-          "highlight": true
-        },
-        {
-          "text": "En cualquier caso, por la tarde: jjimjilbang, el baño público coreano con saunas de temperaturas y suelo caliente ⭐ experiencia muy recomendable",
-          "highlight": true
-        },
-        {
-          "text": "Cena final: barbacoa coreana en mesa, con soju o cerveza 🥩",
-          "highlight": true
-        },
-        {
-          "text": "Picnic al atardecer en el río Han, con chimaek, si el cuerpo aún da: un buen cierre para el viaje"
-        },
-        {
-          "text": "Maletas y comprobar la hora de salida al aeropuerto",
-          "highlight": true
+          "text": "Cena coreana y equipaje preparado: el vuelo de mañana sale temprano de Incheon."
         }
       ],
       "places": [
         {
-          "name": "Everland",
-          "desc": "Opción A · el mayor parque de Corea, en Yongin",
-          "q": "Everland Yongin"
+          "name": "Seongsu-dong",
+          "desc": "Barrio creativo con cafés, diseño y tiendas temporales",
+          "q": "Seongsu-dong Seoul",
+          "wish": "seul/seongsu-dong"
         },
         {
-          "name": "Fortaleza de Hwaseong (Suwon)",
-          "desc": "Opción B · muralla recorrible, Patrimonio de la Humanidad",
-          "q": "Hwaseong Fortress Suwon"
+          "name": "Starfield Library COEX",
+          "desc": "Biblioteca y centro comercial en Gangnam",
+          "q": "Starfield Library COEX Seoul",
+          "wish": "seul/starfield-library-coex"
         },
         {
-          "name": "Isla Nami",
-          "desc": "Opción C · avenidas de árboles y lago, 1 h 30 de Seúl",
-          "q": "Nami Island"
-        },
-        {
-          "name": "Pueblo mural de Ihwa",
-          "desc": "Opción D · murales en las cuestas de Naksan",
-          "q": "Ihwa Mural Village Seoul"
-        },
-        {
-          "name": "Dongdaemun Design Plaza",
-          "desc": "Opción D · el edificio de Zaha Hadid · gratis por fuera y por dentro",
-          "q": "Dongdaemun Design Plaza"
-        },
-        {
-          "name": "Parque del río Han (Yeouido)",
-          "desc": "Picnic y bicis al atardecer",
-          "q": "Yeouido Hangang Park"
+          "name": "Bongeunsa",
+          "desc": "Templo budista junto a COEX",
+          "q": "Bongeunsa Temple Seoul",
+          "wish": "seul/bongeunsa"
         }
       ],
       "food": [
         {
-          "name": "Maple Tree House",
-          "desc": "Barbacoa coreana de calidad para la cena final · reservar",
-          "q": "Maple Tree House Samcheong Seoul"
-        },
-        {
-          "name": "Gwangjang Market",
-          "desc": "Última ronda de comida de mercado si preferís informal",
-          "q": "Gwangjang Market Seoul"
+          "name": "Cena coreana de despedida",
+          "desc": "Elegid un restaurante cercano al hotel para terminar sin prisas",
+          "q": "Korean restaurant Seoul"
         }
       ],
-      "note": "Este día está deliberadamente abierto: a estas alturas llevaréis 23 días de viaje y lo que apetezca no se puede decidir hoy. Mi apuesta si el cuerpo aguanta: opción B (Suwon) por la mañana y jjimjilbang por la tarde. Si los chicos mandan: Everland.",
-      "tip": "El jjimjilbang es una institución: se entra, se cambia uno por el pijama del sitio, y se va rotando por saunas y salas. Es mixto en las zonas comunes y separado por sexos en los baños desnudos. Barato, y después de tres semanas de andar es lo mejor que le podéis hacer a las piernas.",
-      "indoor": "DDP · Common Ground · jjimjilbang · zonas cubiertas de Everland"
+      "note": "Seongsu por la mañana y Gangnam por la tarde evitan ir y volver por la ciudad. Si hay un evento oficial de KATSEYE, este día conserva margen para adaptarlo.",
+      "tip": "El vuelo reservado a Madrid sale de Incheon a las 10:50 del día 26. Comprobad esta noche el trayecto al aeropuerto, la terminal y la hora límite de facturación.",
+      "indoor": "Cafeterías de Seongsu · COEX · Starfield Library"
     },
     {
       "id": 23,
@@ -1737,31 +1639,20 @@
       "sleepDetail": "",
       "activities": [
         {
-          "text": "Salir del hotel con margen para el traslado y los controles",
+          "text": "Salir de The garden hotel muy temprano hacia Incheon; confirmar terminal, transporte y equipaje la víspera.",
           "highlight": true
         },
         {
-          "text": "Elegid el traslado según el equipaje y la ubicación del hotel"
+          "text": "Llegar con margen a ICN para facturación, controles y posibles trámites de devolución de impuestos."
         },
         {
-          "text": "En el aeropuerto: devolución de impuestos (tax refund) antes de facturar · llevad los tickets a mano",
-          "highlight": true
-        },
-        {
-          "text": "Gastar los wones sueltos en el konbini del aeropuerto: los billetes se cambian, las monedas no"
-        },
-        {
-          "text": "Vuelo Seúl → Madrid reservado · llegada el mismo día ✈️",
-          "highlight": true
-        },
-        {
-          "text": "¡Fin del viaje! 23 días, 2 países y un montón de recuerdos 🎉",
+          "text": "Vuelo Seúl-Incheon → Madrid reservado: salida 10:50 y llegada prevista 21:00, horas locales.",
           "highlight": true
         }
       ],
       "places": [],
-      "note": "Día de viaje. Dejad libre la agenda y comprobad cualquier cambio comunicado por la aerolínea antes de salir.",
-      "tip": "Preparad el equipaje y las compras con antelación para salir del hotel sin prisas.",
+      "note": "Día de viaje sin visitas. El aeropuerto de salida de la reserva es Incheon (ICN), no Gimpo; comprobad cualquier cambio comunicado por la aerolínea.",
+      "tip": "Preparad el equipaje y las compras la noche anterior para salir del hotel sin prisas.",
       "indoor": "Todo el día"
     }
   ],
@@ -2017,7 +1908,7 @@
         },
         {
           "ic": "🏨",
-          "text": "<b>Dónde dormir</b> — <b>Myeongdong</b>: céntrico, comercial, bien conectado. <b>Insadong/Jongno</b>: junto a los palacios, más tradicional. <b>Hongdae</b>: joven y con vida nocturna. Cotizad habitaciones para tres; las tarifas de 2026 son solo orientativas."
+          "text": "<b>Alojamiento</b> — The garden hotel está registrado para las cinco noches del 21 al 26 de agosto. Consultad en Alojamientos su estado y el plazo de cancelación pendiente de verificar."
         },
         {
           "ic": "✈️",
@@ -2038,6 +1929,10 @@
         {
           "ic": "🌡️",
           "text": "<b>Agosto en Seúl</b> — Calor y humedad; pueden caer tormentas fuertes. Consultad la previsión y llevad un paraguas plegable."
+        },
+        {
+          "ic": "🎶",
+          "text": "<b>KATSEYE</b> — Buscad anuncios oficiales de conciertos, fan meetings, firmas, pop-ups y merchandising cerca del viaje. No hay evento confirmado para agosto de 2027; ajustad el plan solo si aparece uno real."
         }
       ]
     },
@@ -2513,11 +2408,11 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. El importe pagado por los vuelos internacionales figura en Vuelos; esta horquilla aún es orientativa. Ajustadla al reservar los vuelos internos y los alojamientos.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados; los seis hoteles figuran en Booking pero su exportación no incluye importes. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos.",
     "items": [
       {
         "concept": "Vuelos",
-        "detail": "Vuelos para tres: Madrid→Tokio, Osaka→Okinawa, Okinawa→Seúl y Seúl→Madrid",
+        "detail": "Vuelos para tres: Madrid→Tokio, Kansai→Okinawa, Okinawa→Seúl y Seúl→Madrid",
         "min": 3600,
         "max": 5100,
         "note": "Estimación general; no representa el importe de los vuelos internacionales ya reservados."
@@ -2545,7 +2440,7 @@
       },
       {
         "concept": "Entradas y actividades",
-        "detail": "Templos, Kaiyukan si os interesa, Namsan, DMZ y otras visitas para tres",
+        "detail": "Palacios, museos, actividades culturales y algún evento musical solo si se confirma",
         "min": 500,
         "max": 900,
         "note": "Presupuesto orientativo: ajustadlo cuando sepáis qué actividades de pago haréis."
@@ -2560,7 +2455,7 @@
     ],
     "totalMin": 10850,
     "totalMax": 16700,
-    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados (importe real en Vuelos). Faltan los vuelos internos y los alojamientos; el gasto real puede quedar fuera de esta estimación.",
+    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados y los hoteles figuran en Booking, pero faltan sus importes y los vuelos internos; el gasto real puede quedar fuera de esta estimación.",
     "verify": true
   },
   "expenses": {
@@ -2899,14 +2794,6 @@
       "dueLabel": "mayo–junio de 2027"
     },
     {
-      "id": "dmz",
-      "text": "Reservar el tour de la DMZ",
-      "when": "1–2 meses antes",
-      "why": "Cupos limitados gestionados por el ejército, y pasaporte físico obligatorio.",
-      "due": "2027-06-04",
-      "priority": "media"
-    },
-    {
       "id": "vjw",
       "text": "Rellenar Visit Japan Web y guardar los 3 QR",
       "when": "una semana antes",
@@ -2979,6 +2866,22 @@
       "why": "Tabist HOTEL UENO 39 termina el 10 y Hakone empieza el 11; la exportación no muestra hotel para esa noche.",
       "due": "2026-12-31",
       "priority": "urgente"
+    },
+    {
+      "id": "katseye-eventos",
+      "text": "Seguir anuncios oficiales de KATSEYE para los días de Seúl",
+      "when": "desde primavera y de nuevo al acercarse agosto",
+      "why": "Comprobad conciertos, fan meetings, pop-ups, firmas y venta oficial de entradas. No reservéis desplazamientos suponiendo que habrá un evento.",
+      "due": "2027-05-01",
+      "priority": "alta"
+    },
+    {
+      "id": "seul-horarios",
+      "text": "Comprobar horarios de palacio, museo y tiendas K-pop de Seúl",
+      "when": "un mes antes",
+      "why": "Verificad restricciones de Bukchon, apertura de las tiendas de Hongdae y horarios de Gyeongbokgung y Museo Nacional para agosto de 2027.",
+      "due": "2027-07-21",
+      "priority": "media"
     }
   ],
   "backlog": {
@@ -3037,6 +2940,12 @@
         "why": "Castillo original y jardín Koko-en.",
         "reason": "Ya no queda de camino al quitar Hiroshima. Si os sigue apeteciendo, cabe como excursión opcional desde Osaka el 14 de agosto.",
         "cost": "1 día · opcional"
+      },
+      {
+        "name": "DMZ desde Seúl",
+        "why": "Excursión histórica a la frontera, con disponibilidad condicionada por las autoridades.",
+        "reason": "La nueva prioridad es dedicar el 23 a Hongdae y KATSEYE. Requiere sustituir un día de Seúl y reservar con antelación si decidís recuperarla.",
+        "cost": "1 día · alternativa en Seúl"
       }
     ]
   },
