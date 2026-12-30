@@ -73,7 +73,10 @@ Si la sincronización con Drive falla o no hay red, **se sigue con lo que haya e
   `phone`, `bookingUrl` (ficha pública del hotel), `cancelUntil` (fecha ISO),
   `cancelUntilLabel` (plazo exacto con hora y zona, si consta),
   `cancellationPolicy` (si no hay plazo de cancelación), `checkIn`, `checkOut`
-  y `note`. Marcar `booked: true` solo cuando Carlos confirme la
+  `totalEur` (importe total de la reserva), `paymentStatus` (solo si consta)
+  y `note`. Info → Gastos toma el importe de los hoteles de `totalEur`, el de los
+  vuelos de `flights.bookedTotalEur` y los demás de `expenses.items`; no se
+  duplican. Marcar `booked: true` solo cuando Carlos confirme la
   reserva y se hayan cotejado las fechas. No incluir localizadores, enlaces de
   gestión de reservas ni datos de pago en el repositorio público.
 - Cualquier elemento con **`locked: true`** (Carlos lo ha decidido y punto): se

@@ -1068,6 +1068,7 @@ const APP_VERSION = '@@APP_VERSION@@';
   let medicalState = store.get(K.medical, {});
   const INFO_VIEWS = [
     { id: 'general', label: 'Viaje' },
+    { id: 'expenses', label: 'Gastos' },
     { id: 'shopping', label: 'Compras' },
     { id: 'medical', label: 'Salud' },
   ];
@@ -1151,6 +1152,7 @@ const APP_VERSION = '@@APP_VERSION@@';
           (booking.address ? '<br>' + esc(booking.address) : '') +
           (booking.phone ? '<br>☎ ' + esc(booking.phone) : '') +
           (booking.note ? '<br>' + esc(booking.note) : '') + '</div>' +
+          (Number.isFinite(booking.totalEur) ? '<div class="small" style="margin-top:8px"><b>Importe de la reserva:</b> ' + nf(booking.totalEur, 2) + ' €</div>' : '') +
           '<div class="small" style="margin-top:10px">' + esc(cancellationText(booking)) + '</div>' +
           hotelLinks(stay, booking);
         if (booking.checkIn && booking.checkOut && firstDay && checkout &&
@@ -1174,6 +1176,46 @@ const APP_VERSION = '@@APP_VERSION@@';
       renderCalendar();
       show('calendario');
     }));
+  }
+
+  function renderExpenses() {
+    const fl = TRIP.flights || {};
+    const lo = TRIP.lodging || {};
+    const hotelItems = (lo.nights || []).filter(stay => {
+      const booking = lo.bookings?.[stay.city];
+      return booking?.booked === true && Number.isFinite(booking.totalEur);
+    }).map(stay => {
+      const booking = lo.bookings[stay.city];
+      return { label: booking.name || stay.city, detail: stay.city + ' · ' + stay.nights,
+        amount: booking.totalEur, status: booking.paymentStatus || 'Reserva confirmada' };
+    });
+    const flightItems = Number.isFinite(fl.bookedTotalEur)
+      ? [{ label: 'Vuelos internacionales', detail: (fl.passengerCount ? fl.passengerCount + ' pasajeros · ' : '') + 'ida y vuelta',
+        amount: fl.bookedTotalEur, status: 'Reserva confirmada' }] : [];
+    const otherItems = (TRIP.expenses?.items || []).filter(item => Number.isFinite(item.amountEur)).map(item => ({
+      label: item.label, detail: item.detail || item.category || '', amount: item.amountEur,
+      status: item.status || 'Registrado'
+    }));
+    const groups = [['Vuelos', flightItems], ['Alojamientos', hotelItems], ['Otros', otherItems]];
+    const total = [...flightItems, ...hotelItems, ...otherItems].reduce((sum, item) => sum + item.amount, 0);
+    const hotelBookings = (lo.nights || []).filter(stay => lo.bookings?.[stay.city]?.booked === true);
+    const hotelsMissingAmount = hotelBookings.length - hotelItems.length;
+    let h = '<div class="card flat"><div class="eyebrow">Gastos y reservas</div>' +
+      '<h2 style="font-size:23px">' + nf(total, 2) + ' €</h2>' +
+      '<div class="small muted" style="margin-top:7px">Suma de importes documentados de reservas. No indica que se hayan pagado: el estado de pago se muestra solo si consta.</div>' +
+      (hotelsMissingAmount ? '<div class="tiny" style="margin-top:8px">Falta el importe de ' + hotelsMissingAmount + ' ' + plural(hotelsMissingAmount, 'reserva de alojamiento', 'reservas de alojamiento') + '.</div>' : '') +
+      '</div>';
+    for (const [title, items] of groups) {
+      const subtotal = items.reduce((sum, item) => sum + item.amount, 0);
+      h += '<div class="card"><div class="row"><h3 style="flex:1;font-size:16px">' + title + '</h3><b>' + nf(subtotal, 2) + ' €</b></div>';
+      if (!items.length) h += '<div class="tiny" style="margin-top:10px">Sin importes documentados todavía.</div>';
+      for (const item of items) {
+        h += '<div class="kv"><div class="k"><span style="flex:1">' + esc(item.label) + '</span><b>' + nf(item.amount, 2) + ' €</b></div>' +
+          '<div class="v">' + esc(item.detail) + (item.status ? ' · ' + esc(item.status) : '') + '</div></div>';
+      }
+      h += '</div>';
+    }
+    return h;
   }
 
   function renderInfo() {
@@ -1360,6 +1402,8 @@ const APP_VERSION = '@@APP_VERSION@@';
         '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
       '</div>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
+      '<section class="info-panel" role="tabpanel" id="info-panel-expenses" aria-labelledby="info-tab-expenses" tabindex="0">' +
+        '<h2 class="info-heading">💶 Gastos</h2>' + renderExpenses() + '</section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
         '<h2 class="info-heading">🛍️ Compras</h2><div class="card">' + buys + '</div></section>' +
       '<section class="info-panel" role="tabpanel" id="info-panel-medical" aria-labelledby="info-tab-medical" tabindex="0">' +

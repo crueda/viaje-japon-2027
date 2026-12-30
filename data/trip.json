@@ -59,6 +59,11 @@
         "date": "2026-12-30",
         "summary": "Calendario de noches y alojamientos",
         "detail": "El calendario colorea cada noche por ciudad y abre la ficha del hotel. Alojamientos pasa al menú principal para mostrar estado, cancelación y enlaces. Las reservas se marcarán como confirmadas cuando se cotejen las capturas."
+      },
+      {
+        "date": "2026-12-30",
+        "summary": "Gastos de reservas",
+        "detail": "Info incorpora un apartado de Gastos que suma los importes documentados de vuelos, alojamientos y otros conceptos. Distingue el importe reservado del estado de pago."
       }
     ]
   },
@@ -2530,6 +2535,9 @@
     "totalMax": 16700,
     "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados (importe real en Vuelos). Faltan los vuelos internos y los alojamientos; el gasto real puede quedar fuera de esta estimación.",
     "verify": true
+  },
+  "expenses": {
+    "items": []
   },
   "culture": [
     {

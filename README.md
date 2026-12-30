@@ -73,7 +73,7 @@ Siete pestañas principales: **Días** (los 23, uno a uno), **Calendario** (cada
 noche coloreada por ciudad, con el hotel del día), **Ruta**, **Vuelos**,
 **Alojamientos** (reservas, cancelación, Booking y Maps), **Cambio** e **Info**.
 La cuenta atrás aparece en la cabecera. Dentro de Info están **Viaje**
-(preparativos, transporte y otros datos), **Compras** y **Salud**.
+(preparativos, transporte y otros datos), **Gastos**, **Compras** y **Salud**.
 
 Detalles que importan sobre el terreno:
 
@@ -104,6 +104,10 @@ Detalles que importan sobre el terreno:
   hotel, dirección, fechas, enlace público de Booking y condiciones de cancelación.
   El calendario muestra la ciudad donde se duerme cada noche y enlaza al hotel
   de la reserva. Los localizadores se guardan aparte de la web pública.
+- **Gastos documentados.** Info → Gastos suma el importe real de los vuelos
+  internacionales desde `flights.bookedTotalEur`, el de cada hotel desde
+  `lodging.bookings[ciudad].totalEur` y otros gastos desde `expenses.items`.
+  Un importe reservado no se presenta como pagado si no consta.
 
 ## Publicación
 
