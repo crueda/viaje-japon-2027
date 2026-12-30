@@ -28,6 +28,8 @@ try {
 
   stay.note = 'Localizador: ABC123';
   assert.match(validatePublicData(trip, null, root).join(' '), /código de reserva/);
+  stay.note = 'PIN: 1234';
+  assert.match(validatePublicData(trip, null, root).join(' '), /código de reserva/);
   delete stay.note;
 
   stay.note = 'Contacto: viajero@example.com';

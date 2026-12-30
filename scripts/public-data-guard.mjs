@@ -3,10 +3,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PRIVATE_KEY = /^(?:localizador|locator|pnr|pin|password|passphrase|secret|token|accessToken|apiKey|cvv|cvc|cardNumber|passportNumber|policyNumber|insuranceNumber|email|guestEmail|manageUrl|privateUrl|reservation(?:Id|Number|Code|Reference)|booking(?:Id|Number|Code|Reference|Pin)|confirmation(?:Id|Number|Code))$/i;
+const PRIVATE_KEY = /^(?:localizador|locator|pnr|pin(?:Code|Number)?|password|passphrase|secret|token|accessToken|apiKey|cvv|cvc|securityCode|accessCode|card(?:Number|Last4|Expiry|Expiration|Cvv|Cvc)|creditCard|passport(?:Number|Id)|documentNumber|nationalId|policyNumber|insuranceNumber|email|guestEmail|manageUrl|privateUrl|reservation(?:Id|Number|Code|Reference)|booking(?:Id|Number|Code|Reference|Pin)|confirmation(?:Id|Number|Code)|ticketCode|voucherCode)$/i;
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
-const CODE_LABEL = /(?:localizador|n[uú]mero de reserva|c[oó]digo de reserva|booking reference|confirmation (?:code|number)|\bPNR\b|\bPIN\b|\bCVV\b)\s*(?::|#|=|\r?\n)\s*([A-Z0-9-]{5,})/gi;
-const PRIVATE_QUERY_KEY = /^(?:token|auth|authorization|pin|confirmation|reservation|booking|reference|locator|key|session|signature|code)$/i;
+const CODE_LABEL = /(?:localizador|n[uú]mero de reserva|c[oó]digo de reserva|booking reference|confirmation (?:code|number)|\bPNR\b|\bPIN\b|\bCVV\b)\s*(?::|#|=|\r?\n)\s*([A-Z0-9-]{3,})/gi;
+const PRIVATE_QUERY_KEY = /^(?:token|auth|authorization|key|session|signature|code|(?:pin|confirmation|reservation|booking|reference|locator|ticket|voucher|order)(?:[_-]?(?:id|code|number|ref))?)$/i;
 const BOOKING_FIELDS = new Set([
   'booked', 'status', 'name', 'address', 'phone', 'bookingUrl',
   'cancelUntil', 'cancelUntilLabel', 'cancellationPolicy',
@@ -26,7 +26,8 @@ function textProblems(text, at) {
   for (const match of text.matchAll(/https?:\/\/[^\s<>"'`]+/g)) {
     try {
       const url = new URL(match[0].replace(/[),.;]+$/, '').replaceAll('&amp;', '&'));
-      if (url.username || url.password || [...url.searchParams.keys()].some(key => PRIVATE_QUERY_KEY.test(key))) {
+      if (url.username || url.password || [...url.searchParams.keys()].some(key => PRIVATE_QUERY_KEY.test(key)) ||
+          (/^(?:www\.)?booking\.com$/i.test(url.hostname) && /\/(?:mybooking|manage|confirmation|reservation|orders)(?:\/|$)/i.test(url.pathname))) {
         problems.push(`${at}: enlace con credenciales o parámetros de reserva.`);
         break;
       }
