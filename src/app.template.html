@@ -37,6 +37,7 @@
   --warn-bg: #fdf6e7;
   --shadow: 0 1px 2px rgba(24,20,14,.06), 0 6px 20px rgba(24,20,14,.05);
   --radius: 16px;
+  --nav-h: 66px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-theme="dark"] {
@@ -67,7 +68,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.55 var(--font);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
@@ -273,11 +274,19 @@ table.ref tr:last-child td { border-bottom: 0; }
 table.ref td:last-child { text-align: right; font-weight: 700; }
 
 /* ─────────────────────────────── Info ─────────────────────────────── */
-.info-picker { display: block; margin-bottom: 14px; }
-.info-picker span { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
-.info-picker select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px;
-  background: var(--card); color: var(--ink); font: inherit; }
-.info-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.info-nav { position: relative; margin-bottom: 14px; }
+.info-menu-toggle { width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--card); text-align: left; font-weight: 700; }
+.info-menu-toggle .hamburger { font-size: 21px; line-height: 1; }
+.info-menu-toggle .current { flex: 1; }
+.info-menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 35;
+  max-height: min(60vh, 360px); overflow-y: auto; padding: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  box-shadow: 0 12px 32px rgba(0,0,0,.2); }
+.info-menu button { display: block; width: 100%; padding: 10px 12px; border-radius: 8px; text-align: left; }
+.info-menu button[aria-current="page"], .info-menu button:hover { background: var(--bg-soft); color: var(--accent); }
+.info-menu-toggle:focus-visible, .info-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .info-heading { font-size: 19px; margin: 0 0 12px; }
 details.acc { background: var(--card); border: 1px solid var(--line);
   border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
@@ -340,26 +349,37 @@ ul.plain li { margin: 5px 0; }
 .bar { height: 7px; border-radius: 99px; background: var(--bg-soft); margin-top: 5px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 
-/* ─────────────────────────── menús / modal ─────────────────────────── */
-.menu-panel, .share-panel {
+/* ───────────────────────── navegación / modal ─────────────────────── */
+nav.bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--line);
+}
+nav.bottom button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-size: 12px; color: var(--ink-3); font-weight: 700; }
+nav.bottom button .em { font-size: 21px; line-height: 1; filter: grayscale(1) opacity(.65); }
+nav.bottom button[aria-current="page"] { color: var(--accent); }
+nav.bottom button[aria-current="page"] .em { filter: none; }
+nav.bottom button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.share-panel {
   position: fixed; top: calc(env(safe-area-inset-top) + 60px); z-index: 55;
   width: min(280px, calc(100vw - 24px)); padding: 6px;
   border: 1px solid var(--line); border-radius: 14px;
   background: var(--card); box-shadow: 0 12px 32px rgba(0,0,0,.2);
+  right: 12px;
 }
-.menu-panel { left: 12px; }
-.share-panel { right: 12px; }
-.menu-panel button, .share-panel button, .share-panel a {
+.share-panel button, .share-panel a {
   display: block; width: 100%; padding: 11px 12px; border-radius: 9px;
   text-align: left; color: var(--ink); font-size: 14px;
 }
-.menu-panel button[aria-current="page"], .menu-panel button:hover,
 .share-panel button:hover, .share-panel a:hover { background: var(--bg-soft); color: var(--accent); }
-.menu-panel button:focus-visible, .share-panel button:focus-visible,
-.share-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-panel button:focus-visible, .share-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .update-banner {
   position: fixed; left: 12px; right: 12px;
-  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
   z-index: 49; max-width: 680px; margin: 0 auto;
   display: flex; align-items: center; gap: 10px;
   padding: 11px 12px; border: 1px solid var(--accent); border-radius: 14px;
@@ -396,7 +416,6 @@ ul.plain li { margin: 5px 0; }
 <body>
 
 <header class="top">
-  <button class="icon-btn" id="menu-btn" title="Abrir menú" aria-label="Abrir menú" aria-expanded="false" aria-controls="app-menu">☰</button>
   <div class="grow">
     <h1 id="app-title">Japón + Corea 2027</h1>
     <div class="sub" id="app-sub"></div>
@@ -405,11 +424,6 @@ ul.plain li { margin: 5px 0; }
   <button class="icon-btn" id="theme-btn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
 </header>
 
-<nav id="app-menu" class="menu-panel" aria-label="Menú principal" hidden>
-  <button type="button" data-tab="calendario">🗓️ Calendario y ruta</button>
-  <button type="button" data-tab="cambio">💱 Cambio</button>
-  <button type="button" data-tab="info">ℹ️ Info</button>
-</nav>
 <div id="share-panel" class="share-panel" hidden>
   <button type="button" id="share-native" hidden>Compartir enlace…</button>
   <button type="button" id="share-copy">Copiar enlace</button>
@@ -422,6 +436,12 @@ ul.plain li { margin: 5px 0; }
   <section id="tab-cambio" class="tab" hidden></section>
   <section id="tab-info" class="tab" hidden></section>
 </main>
+
+<nav class="bottom" id="nav" aria-label="Navegación principal">
+  <button type="button" data-tab="calendario"><span class="em" aria-hidden="true">🗓️</span><span>Calendario</span></button>
+  <button type="button" data-tab="cambio"><span class="em" aria-hidden="true">💱</span><span>Cambio</span></button>
+  <button type="button" data-tab="info"><span class="em" aria-hidden="true">ℹ️</span><span>Info</span></button>
+</nav>
 
 <div class="update-banner" id="update-banner" role="status" hidden>
   <span id="update-message">Hay una versión nueva de la app.</span>
@@ -601,7 +621,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     shareBtn.setAttribute('aria-expanded', 'false');
   }
   shareBtn.addEventListener('click', () => {
-    closeMenu();
+    closeInfoMenu();
     sharePanel.hidden = !sharePanel.hidden;
     shareBtn.setAttribute('aria-expanded', String(!sharePanel.hidden));
   });
@@ -632,26 +652,25 @@ const APP_VERSION = '@@APP_VERSION@@';
   const TABS = [
     { id: 'calendario' }, { id: 'cambio' }, { id: 'info' },
   ];
-  const nav = $('#app-menu');
-  const menuBtn = $('#menu-btn');
+  const nav = $('#nav');
   const previousTab = store.get(K.tab, null);
   const legacyInfoView = previousTab === 'vuelos' ? 'flights' : previousTab === 'alojamientos' ? 'stays' : null;
   let current = 'calendario';
 
-  function closeMenu() {
-    nav.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
+  function closeInfoMenu() {
+    const menu = $('#info-menu');
+    const button = $('#info-menu-btn');
+    if (!menu || !button) return;
+    menu.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
   }
-  menuBtn.addEventListener('click', () => {
-    closeSharePanel();
-    nav.hidden = !nav.hidden;
-    menuBtn.setAttribute('aria-expanded', String(!nav.hidden));
-  });
   nav.querySelectorAll('[data-tab]').forEach(button => {
     button.addEventListener('click', () => show(button.dataset.tab));
   });
   document.addEventListener('click', event => {
-    if (!nav.contains(event.target) && !menuBtn.contains(event.target)) closeMenu();
+    const menu = $('#info-menu');
+    const button = $('#info-menu-btn');
+    if (menu && button && !menu.contains(event.target) && !button.contains(event.target)) closeInfoMenu();
     if (!sharePanel.contains(event.target) && !shareBtn.contains(event.target)) closeSharePanel();
   });
 
@@ -665,7 +684,7 @@ const APP_VERSION = '@@APP_VERSION@@';
       if (t.id === id) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    closeMenu();
+    closeInfoMenu();
     closeSharePanel();
     toTop();
   }
@@ -687,7 +706,7 @@ const APP_VERSION = '@@APP_VERSION@@';
   }
   modal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeModal(); closeMenu(); closeSharePanel(); }
+    if (e.key === 'Escape') { closeModal(); closeInfoMenu(); closeSharePanel(); }
   });
 
   // ──────────────────────────────────────────── bloques reutilizables
@@ -1447,10 +1466,12 @@ const APP_VERSION = '@@APP_VERSION@@';
     h += acc('📌', 'El viaje y sus revisiones', mh);
 
     const info = $('#tab-info');
-    info.innerHTML = '<label class="info-picker" for="info-view-select"><span>Apartado de Info</span>' +
-      '<select id="info-view-select" aria-label="Apartado de Info">' +
-      INFO_VIEWS.map(view => '<option value="' + view.id + '">' + view.label + '</option>').join('') +
-      '</select></label>' +
+    info.innerHTML = '<div class="info-nav">' +
+      '<button type="button" class="info-menu-toggle" id="info-menu-btn" aria-expanded="false" aria-controls="info-menu">' +
+      '<span class="hamburger" aria-hidden="true">☰</span><span class="current" id="info-current-label"></span><span aria-hidden="true">▾</span></button>' +
+      '<div class="info-menu" id="info-menu" aria-label="Apartados de Info" hidden>' +
+      INFO_VIEWS.map(view => '<button type="button" data-info-view="' + view.id + '">' + view.label + '</button>').join('') +
+      '</div></div>' +
       '<section class="info-panel" id="info-panel-general">' + h + '</section>' +
       '<section class="info-panel" id="info-panel-flights"><h2 class="info-heading">✈️ Vuelos</h2>' +
         renderVuelos() + '</section>' +
@@ -1465,16 +1486,33 @@ const APP_VERSION = '@@APP_VERSION@@';
       '<section class="info-panel" id="info-panel-medical"><h2 class="info-heading">🏥 Salud y asistencia médica</h2><div class="card">' +
         medh + '</div></section>';
 
-    const infoSelect = $('#info-view-select');
+    const infoMenu = $('#info-menu');
+    const infoMenuBtn = $('#info-menu-btn');
     function selectInfoView(id) {
       infoView = id;
       store.set(K.infoView, id);
-      infoSelect.value = id;
+      const activeView = INFO_VIEWS.find(view => view.id === id);
+      $('#info-current-label').textContent = activeView.label;
+      infoMenuBtn.setAttribute('aria-label', 'Apartados de Info, actual: ' + activeView.label);
+      infoMenu.querySelectorAll('[data-info-view]').forEach(button => {
+        if (button.dataset.infoView === id) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
       for (const view of INFO_VIEWS) {
         info.querySelector('#info-panel-' + view.id).hidden = view.id !== id;
       }
+      closeInfoMenu();
     }
-    infoSelect.addEventListener('change', () => { selectInfoView(infoSelect.value); toTop(); });
+    infoMenuBtn.addEventListener('click', () => {
+      closeSharePanel();
+      infoMenu.hidden = !infoMenu.hidden;
+      infoMenuBtn.setAttribute('aria-expanded', String(!infoMenu.hidden));
+    });
+    infoMenu.querySelectorAll('[data-info-view]').forEach(button => button.addEventListener('click', () => {
+      selectInfoView(button.dataset.infoView);
+      infoMenuBtn.focus();
+      toTop();
+    }));
     selectInfoView(infoView);
 
     info.querySelectorAll('[data-car-day], [data-stay-day]').forEach(button => button.addEventListener('click', () => {
