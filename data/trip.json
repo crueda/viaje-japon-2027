@@ -94,6 +94,11 @@
         "date": "2026-12-31",
         "summary": "Kamakura con noche en Ofuna y acceso directo a Hakone",
         "detail": "Carlos confirma dos habitaciones para tres adultos en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi del 10 al 11 de agosto por 142 € en total. Kamakura deja de ser una excursión con regreso a Tokio: se sale de Ueno, se duerme en Ofuna y el día 11 se llega a Hakone por Odawara. Enoshima sigue como ampliación opcional. Se actualizan el itinerario, la logística de equipaje y el presupuesto de transporte orientativo."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Importe confirmado del alojamiento de Tokio",
+        "detail": "Carlos comunica que la reserva de Tabist HOTEL UENO 39, del 5 al 10 de agosto, cuesta 591 € en total. El importe se incorpora a Gastos sin asumir que ya se haya pagado."
       }
     ]
   },
@@ -2070,7 +2075,7 @@
     ]
   },
   "lodging": {
-    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Solo consta el importe del hotel de Ofuna: 142 € en total. Los botones de Booking de las demás estancias abren búsquedas por fecha.",
+    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €) y Ofuna (142 €); los otros cinco siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
     "nights": [
       {
         "city": "En el avión",
@@ -2085,7 +2090,7 @@
         "nights": "5–9 ago",
         "count": 5,
         "zone": "Ueno",
-        "price": "Importe pendiente",
+        "price": "591 € en total",
         "note": "Tabist HOTEL UENO 39 cubre del 5 al 10 de agosto (cinco noches)."
       },
       {
@@ -2144,6 +2149,7 @@
         "name": "Tabist HOTEL UENO 39",
         "checkIn": "2027-08-05",
         "checkOut": "2027-08-10",
+        "totalEur": 591,
         "cancelUntil": "2027-08-04",
         "cancelUntilLabel": "antes del 4 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
         "note": "Habitación registrada para 3 personas. Salida el 10 de agosto hacia la noche reservada en Ofuna."
@@ -2211,7 +2217,7 @@
     "tips": [
       "<b>22 noches en total</b> — 21 documentadas en siete alojamientos y una en el avión. La noche del 10 de agosto se duerme en Ofuna.",
       "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
-      "<b>Importes</b> — El hotel de Ofuna costó 142 € en total según Carlos; de los otros seis aún no constan importes. Info → Gastos suma únicamente los precios documentados."
+      "<b>Importes</b> — Tokio costó 591 € y Ofuna 142 € según Carlos: 733 € documentados entre ambos. De los otros cinco hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
     ]
   },
   "transport": {
@@ -2443,7 +2449,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados; solo consta el importe de Ofuna (142 € por dos habitaciones). Ajustad la horquilla al conocer precios de vuelos internos, coches y los demás hoteles.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €) y Ofuna (142 €) suman 733 €; faltan los importes de los otros cinco hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2457,7 +2463,7 @@
         "detail": "21 noches de alojamiento para tres, incluido el ryokan de Hakone",
         "min": 3500,
         "max": 5200,
-        "note": "La noche de Ofuna ya tiene un importe confirmado de 142 € por dos habitaciones; los otros seis hoteles siguen sin importe documentado."
+        "note": "Tokio (cinco noches) cuesta 591 € y Ofuna (dos habitaciones, una noche) 142 €: 733 € documentados. Los otros cinco hoteles siguen sin importe documentado."
       },
       {
         "concept": "Transporte interno",
