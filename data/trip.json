@@ -104,6 +104,11 @@
         "date": "2026-12-31",
         "summary": "Importe confirmado del alojamiento de Hakone",
         "detail": "Carlos comunica que la reserva de Manten-no-Hoshi para la noche del 11 de agosto cuesta 212 € en total. Se añade a Gastos sin asumir que ya se haya pagado."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Importe comunicado del alojamiento de Osaka",
+        "detail": "Carlos comunica que Hotel Monterey Osaka cuesta 566 € en total para las cuatro noches del 12 al 16 de agosto. Se añade a Gastos sin asumir el estado de pago ni cambiar el aviso de verificar la reserva gestionada por un colaborador."
       }
     ]
   },
@@ -695,7 +700,7 @@
         "train"
       ],
       "sleep": "Osaka",
-      "sleepDetail": "Primera de cuatro noches en Hotel Monterey Osaka (12–15 ago). La reserva figura como gestionada por un colaborador.",
+      "sleepDetail": "Primera de cuatro noches en Hotel Monterey Osaka (12–15 ago), por 566 € en total. La reserva figura como gestionada por un colaborador.",
       "activities": [
         {
           "text": "Desayuno y salida de Manten-no-Hoshi; comprobad los servicios incluidos en la reserva."
@@ -2080,7 +2085,7 @@
     ]
   },
   "lodging": {
-    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €), Ofuna (142 €) y Hakone (212 €); los otros cuatro siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
+    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €), Ofuna (142 €), Hakone (212 €) y Osaka (566 €); los otros tres siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
     "nights": [
       {
         "city": "En el avión",
@@ -2119,7 +2124,7 @@
         "nights": "12–15 ago",
         "count": 4,
         "zone": "Umeda",
-        "price": "Importe pendiente",
+        "price": "566 € en total",
         "note": "Hotel Monterey Osaka registrado como reserva de un colaborador. Confirmar sus condiciones en la reserva original."
       },
       {
@@ -2187,6 +2192,7 @@
         "name": "Hotel Monterey Osaka",
         "checkIn": "2027-08-12",
         "checkOut": "2027-08-16",
+        "totalEur": 566,
         "cancellationPolicy": "La exportación no incluye el plazo de cancelación de esta reserva de colaborador. Consultad la confirmación original.",
         "note": "Reserva registrada en Booking mediante un colaborador; confirmad el estado final con el proveedor."
       },
@@ -2223,7 +2229,7 @@
     "tips": [
       "<b>22 noches en total</b> — 21 documentadas en siete alojamientos y una en el avión. La noche del 10 de agosto se duerme en Ofuna.",
       "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
-      "<b>Importes</b> — Tokio costó 591 €, Ofuna 142 € y Hakone 212 € según Carlos: 945 € documentados entre los tres. De los otros cuatro hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
+      "<b>Importes</b> — Tokio costó 591 €, Ofuna 142 €, Hakone 212 € y Osaka 566 € según Carlos: 1.511 € documentados entre los cuatro. De los otros tres hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
     ]
   },
   "transport": {
@@ -2455,7 +2461,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €), Ofuna (142 €) y Hakone (212 €) suman 945 €; faltan los importes de los otros cuatro hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €), Ofuna (142 €), Hakone (212 €) y Osaka (566 €) suman 1.511 €; faltan los importes de los otros tres hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2469,7 +2475,7 @@
         "detail": "21 noches de alojamiento para tres, incluido el ryokan de Hakone",
         "min": 3500,
         "max": 5200,
-        "note": "Tokio (cinco noches) cuesta 591 €, Ofuna (dos habitaciones, una noche) 142 € y Hakone (una noche) 212 €: 945 € documentados. Los otros cuatro hoteles siguen sin importe documentado."
+        "note": "Tokio (cinco noches) cuesta 591 €, Ofuna (dos habitaciones, una noche) 142 €, Hakone (una noche) 212 € y Osaka (cuatro noches) 566 €: 1.511 € documentados. Los otros tres hoteles siguen sin importe documentado."
       },
       {
         "concept": "Transporte interno",
