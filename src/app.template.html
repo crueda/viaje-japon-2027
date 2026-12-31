@@ -37,7 +37,6 @@
   --warn-bg: #fdf6e7;
   --shadow: 0 1px 2px rgba(24,20,14,.06), 0 6px 20px rgba(24,20,14,.05);
   --radius: 16px;
-  --nav-h: 104px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-theme="dark"] {
@@ -68,7 +67,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.55 var(--font);
-  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
@@ -86,7 +85,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing:
   backdrop-filter: saturate(1.6) blur(12px);
   border-bottom: 1px solid var(--line-soft);
 }
-.top h1 { font-size: 16px; }
+.top h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .sub { color: var(--accent); font-size: 12.5px; font-weight: 600; margin-top: 1px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .grow { flex: 1; min-width: 0; }
@@ -96,6 +95,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; letter-spacing:
   border: 1px solid var(--line); border-radius: 11px;
   background: var(--card); font-size: 17px;
 }
+.icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ────────────────────────────── contenedores ────────────────────────── */
 main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
@@ -144,31 +145,7 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
   font-size: 13.5px; color: var(--ink-2);
 }
 
-/* ─────────────────────────────── Días ─────────────────────────────── */
-.strip-wrap { position: sticky; top: calc(env(safe-area-inset-top) + 61px); z-index: 30;
-  margin: -14px -14px 12px; padding: 10px 14px;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
-.strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-.strip::-webkit-scrollbar { display: none; }
-.pill {
-  flex: none; width: 58px; padding: 7px 0 8px; text-align: center;
-  border: 1px solid var(--line); border-radius: 13px; background: var(--card);
-  transition: transform .12s ease;
-}
-.pill .n { font-size: 15px; font-weight: 700; }
-.pill .d { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
-.pill .e { font-size: 14px; }
-.pill[aria-pressed="true"] {
-  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
-}
-.pill[aria-pressed="true"] .d { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
-.pill.is-today { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
-.pill.is-today::after {
-  content: 'HOY'; display: block; margin-top: 2px;
-  color: var(--ok); font-size: 9px; font-weight: 800; line-height: 1;
-}
-.pill.is-today[aria-pressed="true"]::after { color: var(--accent-ink); }
+/* ─────────────────────────────── Día elegido ──────────────────────── */
 .day-today { border-color: var(--ok); }
 .today-label { color: var(--ok); font-weight: 800; }
 .day-nav { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -229,6 +206,7 @@ main { padding: 14px 14px 24px; max-width: 720px; margin: 0 auto; }
   margin-top: 7px; overflow-wrap: anywhere; }
 .calendar-day .hotel-mark { font-size: 10px; margin-top: auto; }
 .calendar-day.outside-trip { color: var(--ink-3); background: var(--bg-soft); box-shadow: none; }
+#calendar-detail { scroll-margin-top: calc(env(safe-area-inset-top) + 72px); }
 @media (min-width: 480px) {
   .calendar-day { min-height: 94px; padding: 7px; }
   .calendar-day .sleep-city { font-size: 11px; }
@@ -295,17 +273,11 @@ table.ref tr:last-child td { border-bottom: 0; }
 table.ref td:last-child { text-align: right; font-weight: 700; }
 
 /* ─────────────────────────────── Info ─────────────────────────────── */
-.info-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 3px; margin-bottom: 14px;
-  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; }
-.info-tabs button { min-width: 0; padding: 9px 5px; border-radius: 9px;
-  font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.info-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
-.info-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.info-tabs button:last-child:nth-child(odd) { grid-column: span 2; }
-@media (min-width: 520px) {
-  .info-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .info-tabs button:last-child:nth-child(odd) { grid-column: auto; }
-}
+.info-picker { display: block; margin-bottom: 14px; }
+.info-picker span { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.info-picker select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--card); color: var(--ink); font: inherit; }
+.info-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .info-heading { font-size: 19px; margin: 0 0 12px; }
 details.acc { background: var(--card); border: 1px solid var(--line);
   border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
@@ -368,26 +340,26 @@ ul.plain li { margin: 5px 0; }
 .bar { height: 7px; border-radius: 99px; background: var(--bg-soft); margin-top: 5px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 
-/* ─────────────────────────── navegación / modal ───────────────────── */
-nav.bottom {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: flex; flex-wrap: wrap; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  border-top: 1px solid var(--line);
+/* ─────────────────────────── menús / modal ─────────────────────────── */
+.menu-panel, .share-panel {
+  position: fixed; top: calc(env(safe-area-inset-top) + 60px); z-index: 55;
+  width: min(280px, calc(100vw - 24px)); padding: 6px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card); box-shadow: 0 12px 32px rgba(0,0,0,.2);
 }
-nav.bottom button {
-  flex: 1 0 25%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; font-size: 10.5px; color: var(--ink-3); font-weight: 600;
+.menu-panel { left: 12px; }
+.share-panel { right: 12px; }
+.menu-panel button, .share-panel button, .share-panel a {
+  display: block; width: 100%; padding: 11px 12px; border-radius: 9px;
+  text-align: left; color: var(--ink); font-size: 14px;
 }
-nav.bottom button .em { font-size: 19px; line-height: 1; filter: grayscale(1) opacity(.65); }
-nav.bottom button[aria-current="true"] { color: var(--accent); }
-nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY(-1px); }
-
+.menu-panel button[aria-current="page"], .menu-panel button:hover,
+.share-panel button:hover, .share-panel a:hover { background: var(--bg-soft); color: var(--accent); }
+.menu-panel button:focus-visible, .share-panel button:focus-visible,
+.share-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .update-banner {
   position: fixed; left: 12px; right: 12px;
-  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
   z-index: 49; max-width: 680px; margin: 0 auto;
   display: flex; align-items: center; gap: 10px;
   padding: 11px 12px; border: 1px solid var(--accent); border-radius: 14px;
@@ -416,10 +388,7 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 .city-item b { color: var(--ink); }
 
 @media (min-width: 640px) {
-  :root { --nav-h: 60px; }
   main { padding-left: 20px; padding-right: 20px; }
-  nav.bottom { flex-wrap: nowrap; }
-  nav.bottom button { flex: 1 1 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -427,24 +396,32 @@ nav.bottom button[aria-current="true"] .em { filter: none; transform: translateY
 <body>
 
 <header class="top">
+  <button class="icon-btn" id="menu-btn" title="Abrir menú" aria-label="Abrir menú" aria-expanded="false" aria-controls="app-menu">☰</button>
   <div class="grow">
     <h1 id="app-title">Japón + Corea 2027</h1>
     <div class="sub" id="app-sub"></div>
   </div>
+  <button class="icon-btn" id="share-btn" title="Compartir viaje" aria-label="Compartir viaje" aria-expanded="false" aria-controls="share-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg></button>
   <button class="icon-btn" id="theme-btn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
 </header>
 
+<nav id="app-menu" class="menu-panel" aria-label="Menú principal" hidden>
+  <button type="button" data-tab="calendario">🗓️ Calendario y ruta</button>
+  <button type="button" data-tab="cambio">💱 Cambio</button>
+  <button type="button" data-tab="info">ℹ️ Info</button>
+</nav>
+<div id="share-panel" class="share-panel" hidden>
+  <button type="button" id="share-native" hidden>Compartir enlace…</button>
+  <button type="button" id="share-copy">Copiar enlace</button>
+  <a id="share-whatsapp" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+  <a id="share-email">Enviar por correo</a>
+</div>
+
 <main>
-  <section id="tab-dias" class="tab" hidden></section>
   <section id="tab-calendario" class="tab" hidden></section>
-  <section id="tab-ruta" class="tab" hidden></section>
-  <section id="tab-vuelos" class="tab" hidden></section>
-  <section id="tab-alojamientos" class="tab" hidden></section>
   <section id="tab-cambio" class="tab" hidden></section>
   <section id="tab-info" class="tab" hidden></section>
 </main>
-
-<nav class="bottom" id="nav"></nav>
 
 <div class="update-banner" id="update-banner" role="status" hidden>
   <span id="update-message">Hay una versión nueva de la app.</span>
@@ -612,37 +589,85 @@ const APP_VERSION = '@@APP_VERSION@@';
     applyTheme(theme);
   });
 
-  // ─────────────────────────────────────────────────────── pestañas
+  // ─────────────────────────────────────────────────────── compartir
+
+  const shareUrl = location.protocol.startsWith('http')
+    ? new URL('./', location.href).href : 'https://crueda.github.io/viaje-japon-2027/';
+  const shareBtn = $('#share-btn');
+  const sharePanel = $('#share-panel');
+  const shareNative = $('#share-native');
+  function closeSharePanel() {
+    sharePanel.hidden = true;
+    shareBtn.setAttribute('aria-expanded', 'false');
+  }
+  shareBtn.addEventListener('click', () => {
+    closeMenu();
+    sharePanel.hidden = !sharePanel.hidden;
+    shareBtn.setAttribute('aria-expanded', String(!sharePanel.hidden));
+  });
+  shareNative.hidden = typeof navigator.share !== 'function';
+  shareNative.addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: meta.title || 'Viaje', url: shareUrl });
+      closeSharePanel();
+    } catch (error) {
+      if (error?.name !== 'AbortError') $('#share-copy').textContent = 'Usa «Copiar enlace»';
+    }
+  });
+  $('#share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent((meta.title || 'Viaje') + ' ' + shareUrl);
+  $('#share-email').href = 'mailto:?subject=' + encodeURIComponent(meta.title || 'Viaje') +
+    '&body=' + encodeURIComponent(shareUrl);
+  $('#share-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      $('#share-copy').textContent = '✓ Enlace copiado';
+      setTimeout(() => { $('#share-copy').textContent = 'Copiar enlace'; closeSharePanel(); }, 1200);
+    } catch (_) {
+      window.prompt('Copia este enlace:', shareUrl);
+    }
+  });
+
+  // ─────────────────────────────────────────────────────── navegación
 
   const TABS = [
-    { id: 'dias', em: '📅', label: 'Días' },
-    { id: 'calendario', em: '🗓️', label: 'Calendario' },
-    { id: 'ruta', em: '🗺️', label: 'Ruta' },
-    { id: 'vuelos', em: '✈️', label: 'Vuelos' },
-    { id: 'alojamientos', em: '🏨', label: 'Alojamientos' },
-    { id: 'cambio', em: '💱', label: 'Cambio' },
-    { id: 'info', em: 'ℹ️', label: 'Info' },
+    { id: 'calendario' }, { id: 'cambio' }, { id: 'info' },
   ];
-  const nav = $('#nav');
-  let current = store.get(K.tab, 'dias');
-  if (!TABS.some(t => t.id === current)) current = 'dias';
+  const nav = $('#app-menu');
+  const menuBtn = $('#menu-btn');
+  const previousTab = store.get(K.tab, null);
+  const legacyInfoView = previousTab === 'vuelos' ? 'flights' : previousTab === 'alojamientos' ? 'stays' : null;
+  let current = 'calendario';
 
-  TABS.forEach(t => {
-    const b = el('button', null, '<span class="em">' + t.em + '</span><span>' + t.label + '</span>');
-    b.dataset.tab = t.id;
-    b.addEventListener('click', () => show(t.id));
-    nav.appendChild(b);
+  function closeMenu() {
+    nav.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', () => {
+    closeSharePanel();
+    nav.hidden = !nav.hidden;
+    menuBtn.setAttribute('aria-expanded', String(!nav.hidden));
+  });
+  nav.querySelectorAll('[data-tab]').forEach(button => {
+    button.addEventListener('click', () => show(button.dataset.tab));
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) && !menuBtn.contains(event.target)) closeMenu();
+    if (!sharePanel.contains(event.target) && !shareBtn.contains(event.target)) closeSharePanel();
   });
 
   function show(id) {
+    if (!TABS.some(t => t.id === id)) return;
     current = id;
     store.set(K.tab, id);
     TABS.forEach(t => {
       $('#tab-' + t.id).hidden = t.id !== id;
-      nav.querySelector('[data-tab="' + t.id + '"]').setAttribute('aria-current', String(t.id === id));
+      const button = nav.querySelector('[data-tab="' + t.id + '"]');
+      if (t.id === id) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
     });
+    closeMenu();
+    closeSharePanel();
     toTop();
-    if (id === 'dias') scrollStripToSelected();
   }
 
   // ────────────────────────────────────────────────────────── modal
@@ -661,7 +686,9 @@ const APP_VERSION = '@@APP_VERSION@@';
     document.body.style.overflow = '';
   }
   modal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeModal(); closeMenu(); closeSharePanel(); }
+  });
 
   // ──────────────────────────────────────────── bloques reutilizables
 
@@ -736,7 +763,7 @@ const APP_VERSION = '@@APP_VERSION@@';
         : '🎉 Viaje completado · ' + fmtLong(meta.end);
   }
 
-  // ─────────────────────────────────────────────────────── pestaña Días
+  // ─────────────────────────────────────────────────────── día elegido
 
   let selected = store.get(K.day, null);
   const firstToday = days.find(d => d.date === todayISO());
@@ -746,58 +773,14 @@ const APP_VERSION = '@@APP_VERSION@@';
   } else if (!days.some(d => d.id === selected)) selected = 1;
   let lastSeenDate = todayISO();
 
-  function renderDias() {
-    const t = todayISO();
-    let strip = '<div class="strip-wrap"><div class="strip" id="strip">';
-    for (const d of days) {
-      const isToday = d.date === t;
-      strip += '<button class="pill' + (isToday ? ' is-today' : '') + '" data-day="' + d.id + '"' +
-        ' aria-pressed="' + (d.id === selected ? 'true' : 'false') + '"' +
-        (isToday ? ' aria-current="date"' : '') +
-        ' aria-label="' + (isToday ? 'Hoy, ' : '') + 'día ' + d.id + ', ' + fmtLong(d.date) + '">' +
-        '<div class="e">' + d.emoji + '</div><div class="n">' + d.id + '</div><div class="d">' + fmtShort(d.date) + '</div></button>';
-    }
-    strip += '</div></div>';
-
-    const d = days.find(x => x.id === selected) || days[0];
-    const i = days.indexOf(d);
-    const navBtns = '<div class="day-nav">' +
-      '<button data-go="' + (d.id - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← ' + (days[i - 1] ? 'Día ' + days[i - 1].id : '') + '</button>' +
-      '<button data-go="' + (d.id + 1) + '"' + (i === days.length - 1 ? ' disabled' : '') + '>' + (days[i + 1] ? 'Día ' + days[i + 1].id : '') + ' →</button>' +
-      '</div>';
-
-    $('#tab-dias').innerHTML = strip + dayCard(d) + navBtns;
-
-    $('#tab-dias').querySelectorAll('[data-day]').forEach(b => {
-      b.addEventListener('click', () => selectDay(Number(b.dataset.day)));
-    });
-    $('#tab-dias').querySelectorAll('[data-go]').forEach(b => {
-      b.addEventListener('click', () => selectDay(Number(b.dataset.go)));
-    });
-    scrollStripToSelected();
-  }
-
-  function selectDay(id) {
+  function selectDay(id, scroll = true) {
     if (!days.some(d => d.id === id)) return;
     selected = id;
     store.set(K.day, id);
-    renderDias();
     renderCalendar();
-    toTop();
-  }
-
-  // Centrar la tira de días es un adorno: si el navegador no trae scrollTo en
-  // elementos (Safari viejo, WebView raro), no puede tumbar el resto de la app.
-  function scrollStripToSelected() {
-    try {
-      const strip = $('#strip');
-      if (!strip) return;
-      const active = strip.querySelector('[aria-pressed="true"]');
-      if (!active) return;
-      const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
-      if (typeof strip.scrollTo === 'function') strip.scrollTo({ left: left, behavior: 'smooth' });
-      else strip.scrollLeft = left;
-    } catch (_) {}
+    if (scroll) {
+      try { $('#calendar-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+    }
   }
 
   function toTop() {
@@ -815,9 +798,10 @@ const APP_VERSION = '@@APP_VERSION@@';
     const lastDate = Math.min(daysInMonth, last.getDate() + 6 - (last.getDay() + 6) % 7);
     const byDate = new Map(days.map(d => [d.date, d]));
     const bookings = TRIP.lodging?.bookings || {};
-    let h = '<div class="card flat"><div class="eyebrow">Calendario de noches</div>' +
+    const routeWasOpen = $('#route-details')?.open || false;
+    let h = '<div class="card flat"><div class="eyebrow">Calendario del viaje</div>' +
       '<h2 style="font-size:20px">' + MONTHS[month][0].toUpperCase() + MONTHS[month].slice(1) + ' ' + year + '</h2>' +
-      '<div class="small muted" style="margin-top:7px">Cada color indica dónde dormís esa noche. Tocad un día para ver el hotel y sus enlaces.</div></div>' +
+      '<div class="small muted" style="margin-top:7px">Tocad una fecha para ver el plan del día debajo. Cada color indica dónde dormís.</div></div>' +
       '<div class="card"><div class="calendar-grid">' +
       ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map(x => '<div class="calendar-weekday">' + x + '</div>').join('');
     for (let date = firstDate; date <= lastDate; date++) {
@@ -830,43 +814,46 @@ const APP_VERSION = '@@APP_VERSION@@';
       const city = sleepCity(d);
       const candidate = bookings[city] || {};
       const booking = bookingCoversNight(candidate, iso) ? candidate : {};
-      const name = booking.booked && booking.name ? booking.name : city;
       h += '<button type="button" class="calendar-day in-trip" style="--stay-color:' +
         (stayColors[city] || '#64748b') + '" data-calendar-day="' + d.id + '"' +
-        ' aria-pressed="' + (d.id === selected) + '" aria-label="' + esc(fmtLong(iso) + ': dormís en ' + name) + '">' +
+        ' aria-pressed="' + (d.id === selected) + '" aria-label="' + esc(fmtLong(iso) + ': ver plan del día ' + d.id + ', noche en ' + city) + '">' +
         '<span class="day-number">' + date + '</span><span class="sleep-city">' + esc(city) + '</span>' +
         (booking.booked ? '<span class="hotel-mark" aria-hidden="true">🏨</span>' : '') + '</button>';
     }
     h += '</div></div>';
     const d = days.find(x => x.id === selected) || days[0];
+    const i = days.indexOf(d);
     const city = sleepCity(d);
     const candidate = bookings[city] || {};
     const booking = bookingCoversNight(candidate, d.date) ? candidate : {};
-    h += '<div class="card" id="calendar-detail"><div class="eyebrow">Día ' + d.id + ' · ' + esc(fmtLong(d.date)) + '</div>' +
-      '<h2 style="font-size:18px">Esta noche: ' + esc(city === 'Casa' ? 'en casa' : city === 'En el avión' ? 'en el avión' : city) + '</h2>';
+    h += '<div id="calendar-detail">' + dayCard(d) +
+      '<div class="card"><div class="eyebrow">Esta noche</div><h2 style="font-size:18px">' +
+      esc(city === 'Casa' ? 'En casa' : city === 'En el avión' ? 'En el avión' : city) + '</h2>';
     if (city !== 'Casa' && city !== 'En el avión') {
       h += '<div class="small" style="margin-top:8px">' +
         (booking.booked ? '<b>' + esc(booking.name || 'Reserva confirmada') + '</b>' +
           (booking.address ? '<br>' + esc(booking.address) : '') : 'Alojamiento sin reserva documentada en la app.') + '</div>';
       if (booking.booked) h += '<div class="tiny" style="margin-top:7px">' + esc(cancellationText(booking)) + '</div>' +
         hotelLinks({ city }, booking);
+      h += '<button type="button" class="map-btn" style="margin-top:12px" data-calendar-stays>Ver alojamientos en Info</button>';
     }
-    h += '<div class="wrap" style="margin-top:12px"><button type="button" class="map-btn" data-calendar-itinerary>Ver plan del día</button>' +
-      (city !== 'Casa' && city !== 'En el avión' ? '<button type="button" class="map-btn" data-calendar-stays>Ver alojamientos</button>' : '') +
-      '</div></div>';
+    h += '</div><div class="day-nav">' +
+      '<button data-go="' + (d.id - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← ' + (days[i - 1] ? 'Día ' + days[i - 1].id : '') + '</button>' +
+      '<button data-go="' + (d.id + 1) + '"' + (i === days.length - 1 ? ' disabled' : '') + '>' + (days[i + 1] ? 'Día ' + days[i + 1].id : '') + ' →</button></div></div>';
+    h += '<details class="acc" id="route-details"' + (routeWasOpen ? ' open' : '') +
+      '><summary><span class="em">🗺️</span>Ruta completa</summary><div class="acc-body">' +
+      renderRoute() + '</div></details>';
     const root = $('#tab-calendario');
     root.innerHTML = h;
-    root.querySelectorAll('[data-calendar-day]').forEach(button => button.addEventListener('click', () => {
-      selected = Number(button.dataset.calendarDay);
-      store.set(K.day, selected);
-      renderCalendar();
-      try { $('#calendar-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-    }));
-    root.querySelector('[data-calendar-itinerary]').addEventListener('click', () => { renderDias(); show('dias'); });
-    root.querySelector('[data-calendar-stays]')?.addEventListener('click', () => show('alojamientos'));
+    root.querySelectorAll('[data-calendar-day]').forEach(button => button.addEventListener('click', () =>
+      selectDay(Number(button.dataset.calendarDay))));
+    root.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () =>
+      selectDay(Number(button.dataset.go))));
+    root.querySelector('[data-calendar-stays]')?.addEventListener('click', () => openInfoView('stays'));
+    root.querySelectorAll('[data-city]').forEach(button => button.addEventListener('click', () => openCity(button.dataset.city)));
   }
 
-  function renderRuta() {
+  function renderRoute() {
     // Días consecutivos en la misma ciudad = un tramo.
     const legs = [];
     for (const d of days) {
@@ -907,10 +894,7 @@ const APP_VERSION = '@@APP_VERSION@@';
       h += '</div>';
     }
 
-    $('#tab-ruta').innerHTML = h;
-    $('#tab-ruta').querySelectorAll('[data-city]').forEach(b => {
-      b.addEventListener('click', () => openCity(b.dataset.city));
-    });
+    return h;
   }
 
   function openCity(key) {
@@ -929,7 +913,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     h += '<button class="icon-btn" data-close style="width:100%;margin-top:16px;height:44px">Cerrar</button>';
     openModal(h);
     modalBody.querySelectorAll('[data-jump]').forEach(b => {
-      b.addEventListener('click', () => { closeModal(); selectDay(Number(b.dataset.jump)); show('dias'); });
+      b.addEventListener('click', () => { closeModal(); show('calendario'); selectDay(Number(b.dataset.jump)); });
     });
   }
 
@@ -1081,13 +1065,21 @@ const APP_VERSION = '@@APP_VERSION@@';
   let medicalState = store.get(K.medical, {});
   const INFO_VIEWS = [
     { id: 'general', label: 'Viaje' },
+    { id: 'flights', label: 'Vuelos' },
+    { id: 'stays', label: 'Alojamientos' },
     { id: 'cars', label: 'Coches' },
     { id: 'expenses', label: 'Gastos' },
     { id: 'shopping', label: 'Compras' },
     { id: 'medical', label: 'Salud' },
   ];
-  let infoView = store.get(K.infoView, 'general');
+  let infoView = store.get(K.infoView, legacyInfoView || 'general');
   if (!INFO_VIEWS.some(view => view.id === infoView)) infoView = 'general';
+  function openInfoView(id) {
+    infoView = id;
+    store.set(K.infoView, id);
+    renderInfo();
+    show('info');
+  }
   const prepPriority = { urgente: 0, alta: 1, media: 2, baja: 3 };
   const PREP = [...(TRIP.prep || [])].sort((a, b) =>
     (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') ||
@@ -1137,7 +1129,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     }
     if (fl.tips?.length) h += '<div class="card flat"><div class="eyebrow">Antes de volar</div><ul class="plain">' +
       fl.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul></div>';
-    $('#tab-vuelos').innerHTML = h;
+    return h;
   }
 
   function renderAlojamientos() {
@@ -1182,14 +1174,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     }
     if (lo.tips?.length) h += '<div class="card flat"><div class="eyebrow">Consejos</div><ul class="plain">' +
       lo.tips.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul></div>';
-    const root = $('#tab-alojamientos');
-    root.innerHTML = h;
-    root.querySelectorAll('[data-stay-day]').forEach(button => button.addEventListener('click', () => {
-      selected = Number(button.dataset.stayDay);
-      store.set(K.day, selected);
-      renderCalendar();
-      show('calendario');
-    }));
+    return h;
   }
 
   function renderCarRentals() {
@@ -1462,53 +1447,40 @@ const APP_VERSION = '@@APP_VERSION@@';
     h += acc('📌', 'El viaje y sus revisiones', mh);
 
     const info = $('#tab-info');
-    info.innerHTML = '<div class="info-tabs" role="tablist" aria-label="Apartados de Info">' +
-      INFO_VIEWS.map(view => '<button type="button" role="tab" id="info-tab-' + view.id +
-        '" data-info-tab="' + view.id + '" aria-controls="info-panel-' + view.id + '">' + view.label + '</button>').join('') +
-      '</div>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-general" aria-labelledby="info-tab-general" tabindex="0">' + h + '</section>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-cars" aria-labelledby="info-tab-cars" tabindex="0">' +
-        '<h2 class="info-heading">🚗 Coches</h2>' + renderCarRentals() + '</section>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-expenses" aria-labelledby="info-tab-expenses" tabindex="0">' +
-        '<h2 class="info-heading">💶 Gastos</h2>' + renderExpenses() + '</section>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-shopping" aria-labelledby="info-tab-shopping" tabindex="0">' +
-        '<h2 class="info-heading">🛍️ Compras</h2><div class="card">' + buys + '</div></section>' +
-      '<section class="info-panel" role="tabpanel" id="info-panel-medical" aria-labelledby="info-tab-medical" tabindex="0">' +
-        '<h2 class="info-heading">🏥 Salud y asistencia médica</h2><div class="card">' + medh + '</div></section>';
+    info.innerHTML = '<label class="info-picker" for="info-view-select"><span>Apartado de Info</span>' +
+      '<select id="info-view-select" aria-label="Apartado de Info">' +
+      INFO_VIEWS.map(view => '<option value="' + view.id + '">' + view.label + '</option>').join('') +
+      '</select></label>' +
+      '<section class="info-panel" id="info-panel-general">' + h + '</section>' +
+      '<section class="info-panel" id="info-panel-flights"><h2 class="info-heading">✈️ Vuelos</h2>' +
+        renderVuelos() + '</section>' +
+      '<section class="info-panel" id="info-panel-stays"><h2 class="info-heading">🏨 Alojamientos</h2>' +
+        renderAlojamientos() + '</section>' +
+      '<section class="info-panel" id="info-panel-cars"><h2 class="info-heading">🚗 Coches</h2>' +
+        renderCarRentals() + '</section>' +
+      '<section class="info-panel" id="info-panel-expenses"><h2 class="info-heading">💶 Gastos</h2>' +
+        renderExpenses() + '</section>' +
+      '<section class="info-panel" id="info-panel-shopping"><h2 class="info-heading">🛍️ Compras</h2><div class="card">' +
+        buys + '</div></section>' +
+      '<section class="info-panel" id="info-panel-medical"><h2 class="info-heading">🏥 Salud y asistencia médica</h2><div class="card">' +
+        medh + '</div></section>';
 
-    const infoButtons = [...info.querySelectorAll('[data-info-tab]')];
-    function selectInfoView(id, scroll) {
+    const infoSelect = $('#info-view-select');
+    function selectInfoView(id) {
       infoView = id;
       store.set(K.infoView, id);
+      infoSelect.value = id;
       for (const view of INFO_VIEWS) {
-        const selected = view.id === id;
-        const button = info.querySelector('#info-tab-' + view.id);
-        button.setAttribute('aria-selected', String(selected));
-        button.tabIndex = selected ? 0 : -1;
-        info.querySelector('#info-panel-' + view.id).hidden = !selected;
+        info.querySelector('#info-panel-' + view.id).hidden = view.id !== id;
       }
-      if (scroll) toTop();
     }
-    infoButtons.forEach((button, index) => {
-      button.addEventListener('click', () => selectInfoView(button.dataset.infoTab, true));
-      button.addEventListener('keydown', event => {
-        let next = index;
-        if (event.key === 'ArrowRight') next = (index + 1) % infoButtons.length;
-        else if (event.key === 'ArrowLeft') next = (index - 1 + infoButtons.length) % infoButtons.length;
-        else if (event.key === 'Home') next = 0;
-        else if (event.key === 'End') next = infoButtons.length - 1;
-        else return;
-        event.preventDefault();
-        const target = infoButtons[next];
-        selectInfoView(target.dataset.infoTab, true);
-        target.focus();
-      });
-    });
-    selectInfoView(infoView, false);
+    infoSelect.addEventListener('change', () => { selectInfoView(infoSelect.value); toTop(); });
+    selectInfoView(infoView);
 
-    info.querySelectorAll('[data-car-day]').forEach(button => button.addEventListener('click', () => {
-      selectDay(Number(button.dataset.carDay));
-      show('dias');
+    info.querySelectorAll('[data-car-day], [data-stay-day]').forEach(button => button.addEventListener('click', () => {
+      const id = Number(button.dataset.carDay || button.dataset.stayDay);
+      show('calendario');
+      selectDay(id);
     }));
 
     $('#tab-info').querySelectorAll('[data-prep]').forEach(cb => {
@@ -1618,11 +1590,7 @@ const APP_VERSION = '@@APP_VERSION@@';
   document.title = meta.title || 'Viaje';
 
   renderTripStatus();
-  renderDias();
   renderCalendar();
-  renderRuta();
-  renderVuelos();
-  renderAlojamientos();
   renderCambio();
   renderInfo();
   $('#check-update').addEventListener('click', () => checkForUpdate(true));
@@ -1652,7 +1620,7 @@ const APP_VERSION = '@@APP_VERSION@@';
       }
     }
     renderTripStatus();
-    renderDias();
+    renderCalendar();
     checkForUpdate();
   });
   window.addEventListener('online', fetchRates);
