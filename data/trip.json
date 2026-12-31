@@ -114,6 +114,11 @@
         "date": "2026-12-31",
         "summary": "Importes completos de los alojamientos",
         "detail": "Carlos comunica 166 € para Kyoto Tower Hotel Annex (16–18 de agosto), 281 € para hotel androoms Naha Port (18–21 de agosto) y 475 € para The garden hotel de Seúl (21–26 de agosto). Los siete alojamientos suman 2.433 € para tres personas y 21 noches. Los importes se incorporan a Gastos sin asumir estados de pago."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Comprobación de datos e ingesta local",
+        "detail": "Se reingieren los Markdown locales, que siguen sin deseos nuevos. Se comprueba que las 21 noches están cubiertas por siete alojamientos y que sus importes suman 2.433 €. Se corrigen referencias antiguas a Kamakura como día libre y a una cena supuestamente incluida en Hakone. No ha sido posible sincronizar la carpeta privada de Drive porque no hay una ruta local configurada."
       }
     ]
   },
@@ -399,7 +404,7 @@
       "city": "tokio",
       "type": [],
       "sleep": "Tokio",
-      "sleepDetail": "Misma base en Tokio. Aún quedan Nikko y un día flexible para Kamakura o descanso.",
+      "sleepDetail": "Misma base en Tokio. Mañana toca Nikko y el 10 se cambia de hotel para visitar Kamakura y dormir en Ofuna.",
       "activities": [
         {
           "text": "Desayuno en el mercado exterior de Tsukiji: tamagoyaki, brochetas de atún, ostras 🐟",
@@ -458,7 +463,7 @@
           "q": "Tsukiji Yamacho"
         }
       ],
-      "note": "Después de hoy todavía quedan Nikko y el día flexible de Kamakura o descanso. Elegid Ginza o Ikebukuro según la energía que os quede.",
+      "note": "Después de hoy quedan Nikko y el cambio de hotel a Ofuna para visitar Kamakura. Elegid Ginza o Ikebukuro según la energía que os quede.",
       "tip": "Tsukiji se disfruta temprano. En Odaiba podéis comer y descansar en DiverCity; dejad los paseos largos para la tarde.",
       "indoor": "DiverCity · Ginza Six · Sunshine City"
     },
@@ -2607,7 +2612,7 @@
         "<b>Lavandería</b> — Con 23 días, llevad ropa para unos 8–10 días y lavad durante el viaje; muchos hoteles tienen lavadora de monedas.",
         "<b>Takkyubin</b> — Si os ayuda a viajar ligeros, enviad las maletas grandes de Ueno a Osaka y llevad solo una bolsa para las noches de Ofuna y Hakone. Confirmad plazos y recepción con los hoteles.",
         "<b>Vuelos internos low cost</b> — Si volaéis con Peach o Jetstar a Okinawa, el equipaje va aparte y las medidas se miden. Pesad las maletas antes.",
-        "<b>Ropa para el ryokan</b> — No hace falta: en Hakone os dan yukata, y se cena y se pasea con ella."
+        "<b>Ropa para el ryokan</b> — Confirmad si Manten-no-Hoshi facilita yukata y si la reserva incluye cena; la exportación de Booking no lo especifica."
       ]
     }
   ],
