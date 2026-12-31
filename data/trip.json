@@ -124,6 +124,11 @@
         "date": "2026-12-31",
         "summary": "Kamakura y Enoshima según el plan de Carlos",
         "detail": "El plan facilitado para el 10 de agosto prioriza Zeniarai Benten y Sasuke Inari, continúa hacia Enoshima para el atardecer y vuelve en monorraíl a Ofuna. El Gran Buda y Hase-dera quedan como paradas flexibles porque esa mañana se sale de Ueno con equipaje. Se conserva la reserva confirmada de dos habitaciones por 142 €; una triple cómoda por ese importe o menos es solo una preferencia."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Trenes y transbordos entre etapas",
+        "detail": "Se añaden al calendario los tramos ferroviarios con estaciones, líneas y enlaces de transporte público para Kamakura y Enoshima, Hakone, Osaka, Nara y Kioto. La ubicación pública de Manten-no-Hoshi apunta a Ohiradai; hay que cotejar la dirección con la reserva. Los tiempos son orientativos y los horarios de 2027 siguen pendientes de verificar."
       }
     ]
   },
@@ -602,6 +607,43 @@
           "text": "19:00–20:00 · Caminad a Shonan-Enoshima y volved en Shonan Monorail a Ofuna (trayecto de unos 14 min). Haced el registro en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi; la entrada está permitida hasta las 00:00. Mañana salís hacia Hakone sin volver a Tokio."
         }
       ],
+      "railLegs": [
+        {
+          "from": "Ueno",
+          "to": "Ofuna",
+          "line": "JR Ueno-Tokyo Line → JR Tokaido Line",
+          "duration": "50–60 min",
+          "note": "Buscad un tren que continúe directo por la línea Tokaido y pare en Ofuna; allí dejad las maletas.",
+          "mapFrom": "Ueno Station, Tokyo, Japan",
+          "mapTo": "Ofuna Station, Kamakura, Japan"
+        },
+        {
+          "from": "Ofuna",
+          "to": "Kamakura",
+          "line": "JR Yokosuka Line",
+          "duration": "7–10 min",
+          "mapFrom": "Ofuna Station, Kamakura, Japan",
+          "mapTo": "Kamakura Station, Japan"
+        },
+        {
+          "from": "Hase",
+          "to": "Enoshima",
+          "line": "Enoden",
+          "duration": "18–20 min",
+          "note": "Desde la estación Enoshima, seguid a pie hasta la isla.",
+          "mapFrom": "Hase Station, Kamakura, Japan",
+          "mapTo": "Enoshima Station, Fujisawa, Japan"
+        },
+        {
+          "from": "Shonan-Enoshima",
+          "to": "Ofuna",
+          "line": "Shonan Monorail",
+          "duration": "unos 14 min",
+          "note": "Después del atardecer, contad también el paseo desde la costa occidental hasta Shonan-Enoshima.",
+          "mapFrom": "Shonan-Enoshima Station, Fujisawa, Japan",
+          "mapTo": "Ofuna Station, Kamakura, Japan"
+        }
+      ],
       "places": [
         {
           "name": "Zeniarai Benten",
@@ -675,18 +717,64 @@
           "highlight": true
         },
         {
-          "text": "En Odawara, comprad el Hakone Freepass de 2 días válido desde allí y continuad en Hakone Tozan hasta Hakone-Yumoto (unos 15 min). Reservad en total alrededor de 1 h 15–1 h 30 desde Ofuna, según el enlace.",
+          "text": "En Odawara, comprad el Hakone Freepass de 2 días válido desde allí. Tomad el tren a Hakone-Yumoto (unos 15 min), cambiad al tren de montaña Hakone Tozan y bajad en Ohiradai, junto a Manten-no-Hoshi. Calculad alrededor de 1 h 30–2 h desde Ofuna con los enlaces; confirmad la dirección exacta del hotel.",
           "highlight": true
         },
         {
-          "text": "Consultad si podéis dejar las maletas en Manten-no-Hoshi; si no, usad una consigna o el servicio local de entrega de equipaje antes de empezar el circuito."
+          "text": "Consultad si podéis dejar las maletas en Manten-no-Hoshi; si no, usad una consigna o el servicio local de entrega de equipaje antes de empezar el circuito. Desde Ohiradai, continuad en el tren de montaña hacia Gora."
         },
         {
           "text": "Recorred Hakone por Gora, Sounzan y Owakudani. Si el tiempo y el teleférico lo permiten, seguid hasta el lago Ashi y cruzad en barco hacia Moto-Hakone.",
           "highlight": true
         },
         {
-          "text": "El santuario y su torii quedan como ampliación si vais con margen. Volved al alojamiento a tiempo y comprobad si la reserva incluye cena u onsen."
+          "text": "El santuario y su torii quedan como ampliación si vais con margen. Desde Moto-Hakone, buscad el autobús de vuelta a Hakone-Yumoto y enlazad con el tren a Ohiradai; comprobad la última salida. Confirmad si la reserva incluye cena u onsen."
+        }
+      ],
+      "railLegs": [
+        {
+          "from": "Ofuna",
+          "to": "Odawara",
+          "line": "JR Tokaido Line, directo",
+          "duration": "45–55 min",
+          "mapFrom": "Ofuna Station, Kamakura, Japan",
+          "mapTo": "Odawara Station, Japan"
+        },
+        {
+          "from": "Odawara",
+          "to": "Hakone-Yumoto",
+          "line": "Hakone Tozan Line",
+          "duration": "unos 15 min",
+          "note": "En Hakone-Yumoto cambiad al tren de montaña hacia Gora.",
+          "mapFrom": "Odawara Station, Japan",
+          "mapTo": "Hakone-Yumoto Station, Japan"
+        },
+        {
+          "from": "Hakone-Yumoto",
+          "to": "Ohiradai",
+          "line": "Hakone Tozan Railway, dirección Gora",
+          "duration": "unos 15 min",
+          "note": "Estación cercana a Manten-no-Hoshi; comprobad la dirección de vuestra reserva.",
+          "mapFrom": "Hakone-Yumoto Station, Japan",
+          "mapTo": "Ohiradai Station, Hakone, Japan"
+        },
+        {
+          "from": "Ohiradai",
+          "to": "Gora",
+          "line": "Hakone Tozan Railway",
+          "duration": "25–30 min",
+          "note": "Después de dejar el equipaje, seguid hacia el circuito de Hakone.",
+          "mapFrom": "Ohiradai Station, Hakone, Japan",
+          "mapTo": "Gora Station, Hakone, Japan"
+        },
+        {
+          "from": "Gora",
+          "to": "Sounzan",
+          "line": "Hakone Tozan Cable Car (funicular)",
+          "duration": "unos 10 min",
+          "note": "En Sounzan enlazad con el teleférico hacia Owakudani si funciona.",
+          "mapFrom": "Gora Station, Hakone, Japan",
+          "mapTo": "Sounzan Station, Hakone, Japan"
         }
       ],
       "places": [
@@ -714,6 +802,11 @@
           "name": "Hakone-Yumoto",
           "desc": "Pueblo termal de entrada al valle",
           "q": "Hakone Yumoto Station"
+        },
+        {
+          "name": "Estación Ohiradai",
+          "desc": "Parada del tren de montaña cercana a Manten-no-Hoshi; confirmad la dirección del hotel",
+          "q": "Ohiradai Station Hakone"
         }
       ],
       "food": [
@@ -751,7 +844,7 @@
           "text": "Desayuno y salida de Manten-no-Hoshi; comprobad los servicios incluidos en la reserva."
         },
         {
-          "text": "Bajada a Odawara y shinkansen hacia Shin-Osaka. Reservad margen para el traslado hasta Umeda.",
+          "text": "Desde Ohiradai, bajad en tren de montaña a Hakone-Yumoto y enlazad con el tren a Odawara. Tomad un shinkansen Hikari que pare en Odawara y Shin-Osaka, o un Kodama con transbordo según el horario de 2027. Desde Shin-Osaka, el JR os deja en Osaka Station, junto a Umeda y el hotel.",
           "highlight": true
         },
         {
@@ -759,6 +852,41 @@
         },
         {
           "text": "Si queda energía, paseo breve por Dotonbori y cena; las visitas largas quedan para mañana."
+        }
+      ],
+      "railLegs": [
+        {
+          "from": "Ohiradai",
+          "to": "Hakone-Yumoto",
+          "line": "Hakone Tozan Railway",
+          "duration": "unos 15 min",
+          "mapFrom": "Ohiradai Station, Hakone, Japan",
+          "mapTo": "Hakone-Yumoto Station, Japan"
+        },
+        {
+          "from": "Hakone-Yumoto",
+          "to": "Odawara",
+          "line": "Hakone Tozan Line",
+          "duration": "unos 15 min",
+          "mapFrom": "Hakone-Yumoto Station, Japan",
+          "mapTo": "Odawara Station, Japan"
+        },
+        {
+          "from": "Odawara",
+          "to": "Shin-Osaka",
+          "line": "Tokaido Shinkansen · Hikari o Kodama con enlace",
+          "note": "Reservad un servicio que pare en Odawara; los Nozomi no lo hacen. Comprobad horario, precio y equipaje de 2027.",
+          "mapFrom": "Odawara Station, Japan",
+          "mapTo": "Shin-Osaka Station, Japan"
+        },
+        {
+          "from": "Shin-Osaka",
+          "to": "Osaka (Umeda)",
+          "line": "JR Kyoto Line",
+          "duration": "unos 4 min",
+          "note": "Desde Osaka Station, id a pie al Hotel Monterey Osaka.",
+          "mapFrom": "Shin-Osaka Station, Japan",
+          "mapTo": "Osaka Station, Osaka, Japan"
         }
       ],
       "places": [
@@ -915,7 +1043,7 @@
       "sleepDetail": "Cuarta y última noche en Hotel Monterey Osaka. Mañana se cambia a Kioto.",
       "activities": [
         {
-          "text": "Tren de Osaka a Nara; elegid la línea según la ubicación del hotel.",
+          "text": "Desde Osaka Station, junto al Hotel Monterey Osaka, tomad un JR Yamatoji Rapid directo a JR Nara cuando esté disponible (unos 50–60 min). Desde JR Nara, caminad al parque; Kintetsu-Nara queda más cerca, pero exige cambiar de red desde Umeda.",
           "highlight": true
         },
         {
@@ -927,6 +1055,25 @@
         },
         {
           "text": "Regreso a Osaka para dormir. Dejad preparado el traslado a Kioto del día siguiente."
+        }
+      ],
+      "railLegs": [
+        {
+          "from": "Osaka",
+          "to": "Nara",
+          "line": "JR Yamatoji Rapid, directo cuando esté disponible",
+          "duration": "50–60 min",
+          "note": "JR Nara queda a pie del parque; verificad el servicio directo del día.",
+          "mapFrom": "Osaka Station, Osaka, Japan",
+          "mapTo": "Nara Station, Nara, Japan"
+        },
+        {
+          "from": "Nara",
+          "to": "Osaka",
+          "line": "JR Yamatoji Rapid, dirección Osaka",
+          "duration": "50–60 min",
+          "mapFrom": "Nara Station, Nara, Japan",
+          "mapTo": "Osaka Station, Osaka, Japan"
         }
       ],
       "places": [
@@ -987,13 +1134,13 @@
       "country": "jp",
       "city": "kioto",
       "type": [
-        "move"
+        "train"
       ],
       "sleep": "Kioto",
       "sleepDetail": "Primera de dos noches en Kyoto Tower Hotel Annex (16–17 ago), por 166 € en total.",
       "activities": [
         {
-          "text": "Tren de Osaka a Kioto; dejad las maletas en el hotel o en una consigna."
+          "text": "Desde Osaka Station, tomad el JR Special Rapid a Kyoto Station (unos 30 min). Dejad las maletas en Kyoto Tower Hotel Annex o en una consigna y seguid en JR Nara Line a Inari para Fushimi Inari."
         },
         {
           "text": "Fushimi Inari y sus torii por la mañana.",
@@ -1005,6 +1152,35 @@
         {
           "text": "Kiyomizu-dera e Higashiyama al final de la tarde; cena por Gion si aún tenéis energía.",
           "highlight": true
+        }
+      ],
+      "railLegs": [
+        {
+          "from": "Osaka",
+          "to": "Kioto",
+          "line": "JR Kyoto Line · Special Rapid",
+          "duration": "unos 30 min",
+          "note": "Kyoto Tower Hotel Annex queda junto a Kyoto Station; dejad allí el equipaje.",
+          "mapFrom": "Osaka Station, Osaka, Japan",
+          "mapTo": "Kyoto Station, Kyoto, Japan"
+        },
+        {
+          "from": "Kyoto Station",
+          "to": "Inari",
+          "line": "JR Nara Line, tren local",
+          "duration": "unos 5 min",
+          "note": "Inari Station está junto a Fushimi Inari Taisha.",
+          "mapFrom": "Kyoto Station, Kyoto, Japan",
+          "mapTo": "Inari Station, Kyoto, Japan"
+        },
+        {
+          "from": "Fushimi-Inari",
+          "to": "Kiyomizu-Gojo",
+          "line": "Keihan Main Line",
+          "duration": "10–15 min",
+          "note": "Caminad de JR Inari a la estación Keihan Fushimi-Inari; desde Kiyomizu-Gojo hay subida a pie hacia Higashiyama.",
+          "mapFrom": "Fushimi-Inari Station, Kyoto, Japan",
+          "mapTo": "Kiyomizu-Gojo Station, Kyoto, Japan"
         }
       ],
       "places": [
@@ -1795,7 +1971,7 @@
       "items": [
         {
           "ic": "🚆",
-          "text": "<b>Cómo llegar</b> — JR Tokaido directo de <b>Ofuna a Odawara</b> (aprox. 45–55 min), y desde allí Hakone Tozan a Hakone-Yumoto (unos 15 min). Calculad 1 h 15–1 h 30 con el enlace y confirmad horarios de 2027."
+          "text": "<b>Cómo llegar</b> — JR Tokaido directo de Ofuna a Odawara (aprox. 45–55 min), tren a Hakone-Yumoto (unos 15 min) y cambio al Hakone Tozan Railway hasta Ohiradai (unos 15 min). Calculad 1 h 30–2 h con enlaces y confirmad horarios de 2027."
         },
         {
           "ic": "🎫",
@@ -1807,7 +1983,7 @@
         },
         {
           "ic": "🛏️",
-          "text": "<b>Manten-no-Hoshi</b> — Habitación japonesa superior reservada para tres el 11 de agosto. La exportación no confirma onsen ni cena: revisad la confirmación antes de organizar la tarde."
+          "text": "<b>Manten-no-Hoshi</b> — La ubicación pública apunta a una zona próxima a la estación Ohiradai. Confirmad en la reserva la dirección exacta, el acceso, la consigna y si la habitación incluye onsen o cena."
         },
         {
           "ic": "🖼️",
@@ -2309,7 +2485,7 @@
         "name": "Ofuna → Odawara",
         "where": "Día 8 · 11 ago",
         "price": "~800–1.100 ¥ / persona",
-        "detail": "JR Tokaido directo, aprox. 45–55 min. Para tres: ~2.400–3.300 ¥. En Odawara enlazad con el transporte de Hakone; el JR no está incluido en el Hakone Freepass.",
+        "detail": "JR Tokaido directo, aprox. 45–55 min. Para tres: ~2.400–3.300 ¥. En Odawara enlazad con el tren a Hakone-Yumoto y cambiad allí al tren de montaña hasta Ohiradai; el JR no está incluido en el Hakone Freepass.",
         "verdict": "billete JR suelto; verificar tarifa de 2027",
         "verify": true
       },
@@ -2326,7 +2502,7 @@
         "name": "Shinkansen Odawara → Shin-Osaka",
         "where": "Día 9",
         "price": "Tarifa de 2027 por confirmar",
-        "detail": "Billete suelto hacia Shin-Osaka para la noche reservada en Osaka. Consultad horario y precio de 2027; con 3 maletas grandes, reservad asiento con espacio para equipaje si superan el límite indicado por el operador.",
+        "detail": "Desde Ohiradai, tren de montaña a Hakone-Yumoto y enlace a Odawara. Buscad un Hikari que pare en Odawara y Shin-Osaka, o un Kodama con transbordo según el horario. En Shin-Osaka, JR Kyoto Line hasta Osaka Station. Consultad precio y horario de 2027; con maletas grandes, comprobad la reserva de espacio de equipaje.",
         "verdict": "billete suelto",
         "verify": true
       },

@@ -535,6 +535,9 @@ const APP_VERSION = '@@APP_VERSION@@';
   const mapsUrl = (place) => place.url
     ? place.url
     : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.q || place.name);
+  const transitUrl = (leg) => 'https://www.google.com/maps/dir/?api=1&origin=' +
+    encodeURIComponent(leg.mapFrom || leg.from) + '&destination=' +
+    encodeURIComponent(leg.mapTo || leg.to) + '&travelmode=transit';
   const naverUrl = (place) => 'https://map.naver.com/p/search/' + encodeURIComponent(place.q || place.name);
 
   const verifyBadge = (note) =>
@@ -717,7 +720,7 @@ const APP_VERSION = '@@APP_VERSION@@';
     for (const pl of list) {
       h += '<div class="place"><div class="body">' +
         '<div class="name">' + esc(pl.name) +
-        // Lo que salió de los Markdown de Drive se distingue de lo que propuse yo.
+        // Los lugares de las notas de Carlos se distinguen de los propuestos.
         (pl.wish ? ' <span class="chip mine" title="Sale de tus notas">✍️ de tus notas</span>' : '') +
         '</div>' +
         (pl.desc ? '<div class="desc">' + rich(pl.desc) + '</div>' : '') +
@@ -748,6 +751,19 @@ const APP_VERSION = '@@APP_VERSION@@';
       h += '<div class="sep"></div><div class="eyebrow">El plan</div><ul class="acts">';
       for (const a of d.activities) h += '<li class="' + (a.highlight ? 'hl' : '') + '">' + rich(a.text) + '</li>';
       h += '</ul>';
+    }
+    if (d.railLegs && d.railLegs.length) {
+      h += '<div class="sep"></div><div class="eyebrow">🚆 Trenes y transbordos</div>';
+      for (const leg of d.railLegs) {
+        h += '<div class="place rail-leg"><div class="body"><div class="name">' +
+          esc(leg.from) + ' → ' + esc(leg.to) + '</div><div class="desc">' +
+          esc(leg.line) + (leg.duration ? ' · ' + esc(leg.duration) : '') +
+          (leg.note ? '<br>' + esc(leg.note) : '') + '</div></div>' +
+          '<a class="map-btn" target="_blank" rel="noopener" href="' +
+          esc(transitUrl(leg)) + '" aria-label="Ruta en transporte público: ' +
+          esc(leg.from) + ' a ' + esc(leg.to) + '">🗺️ Ruta</a></div>';
+      }
+      h += '<div class="tiny muted" style="margin-top:7px">Duraciones orientativas: comprobad horarios, andenes y enlaces para la fecha del viaje.</div>';
     }
     if (d.places && d.places.length) h += '<div class="sep"></div>' + placesBlock(d.places, 'Lugares', d.country);
     if (d.food && d.food.length) h += '<div class="sep"></div>' + placesBlock(d.food, 'Comer', d.country);

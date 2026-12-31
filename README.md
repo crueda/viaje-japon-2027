@@ -69,7 +69,8 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 
 ## La app
 
-Tres pestañas principales: **Calendario** (los días y su itinerario, con la ruta),
+Tres pestañas principales: **Calendario** (los días, su itinerario y los tramos de
+tren con enlaces a rutas de transporte público),
 **Cambio** e **Info**. La cuenta atrás aparece en la cabecera. Dentro de Info,
 un menú da acceso a **Viaje**, **Vuelos**, **Alojamientos** (reservas y
 cancelación), **Coches**, **Gastos**, **Compras** y **Salud**.
