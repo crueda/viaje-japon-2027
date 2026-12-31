@@ -109,6 +109,11 @@
         "date": "2026-12-31",
         "summary": "Importe comunicado del alojamiento de Osaka",
         "detail": "Carlos comunica que Hotel Monterey Osaka cuesta 566 € en total para las cuatro noches del 12 al 16 de agosto. Se añade a Gastos sin asumir el estado de pago ni cambiar el aviso de verificar la reserva gestionada por un colaborador."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Importes completos de los alojamientos",
+        "detail": "Carlos comunica 166 € para Kyoto Tower Hotel Annex (16–18 de agosto), 281 € para hotel androoms Naha Port (18–21 de agosto) y 475 € para The garden hotel de Seúl (21–26 de agosto). Los siete alojamientos suman 2.433 € para tres personas y 21 noches. Los importes se incorporan a Gastos sin asumir estados de pago."
       }
     ]
   },
@@ -945,7 +950,7 @@
         "move"
       ],
       "sleep": "Kioto",
-      "sleepDetail": "Primera de dos noches en Kyoto Tower Hotel Annex (16–17 ago).",
+      "sleepDetail": "Primera de dos noches en Kyoto Tower Hotel Annex (16–17 ago), por 166 € en total.",
       "activities": [
         {
           "text": "Tren de Osaka a Kioto; dejad las maletas en el hotel o en una consigna."
@@ -1113,7 +1118,7 @@
         "fly"
       ],
       "sleep": "Okinawa",
-      "sleepDetail": "Primera de tres noches en hotel androoms Naha Port (18–20 ago). La visita a Shuri depende de la hora del vuelo desde Kansai.",
+      "sleepDetail": "Primera de tres noches en hotel androoms Naha Port (18–20 ago), por 281 € en total. La visita a Shuri depende de la hora del vuelo desde Kansai.",
       "activities": [
         {
           "text": "Traslado desde Kioto al aeropuerto elegido y vuelo a Naha pendiente de comprar; dejad margen para el check-in.",
@@ -1334,7 +1339,7 @@
         "fly"
       ],
       "sleep": "Seúl",
-      "sleepDetail": "Primera de cinco noches en The garden hotel (21–25 ago).",
+      "sleepDetail": "Primera de cinco noches en The garden hotel (21–25 ago), por 475 € en total.",
       "activities": [
         {
           "text": "Desayuno y traslado a Naha Airport con margen; el vuelo a Seúl sigue pendiente de comprar.",
@@ -2085,7 +2090,7 @@
     ]
   },
   "lodging": {
-    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €), Ofuna (142 €), Hakone (212 €) y Osaka (566 €); los otros tres siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
+    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado el importe de los siete: 2.433 € en total para tres personas y 21 noches. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
     "nights": [
       {
         "city": "En el avión",
@@ -2132,7 +2137,7 @@
         "nights": "16–17 ago",
         "count": 2,
         "zone": "Estación de Kioto",
-        "price": "Importe pendiente",
+        "price": "166 € en total",
         "note": "Kyoto Tower Hotel Annex; salida el 18 de agosto hacia Okinawa."
       },
       {
@@ -2140,7 +2145,7 @@
         "nights": "18–20 ago",
         "count": 3,
         "zone": "Naha",
-        "price": "Importe pendiente",
+        "price": "281 € en total",
         "note": "hotel androoms Naha Port: Tokashiki el 19 y Ogimi en coche el 20."
       },
       {
@@ -2148,7 +2153,7 @@
         "nights": "21–25 ago",
         "count": 5,
         "zone": "Seúl",
-        "price": "Importe pendiente",
+        "price": "475 € en total",
         "note": "The garden hotel; salida hacia Madrid el 26 de agosto."
       }
     ],
@@ -2202,6 +2207,7 @@
         "name": "Kyoto Tower Hotel Annex",
         "checkIn": "2027-08-16",
         "checkOut": "2027-08-18",
+        "totalEur": 166,
         "cancelUntil": "2027-08-14",
         "cancelUntilLabel": "antes del 14 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
         "note": "Habitación registrada para 3 personas."
@@ -2212,6 +2218,7 @@
         "name": "hotel androoms Naha Port",
         "checkIn": "2027-08-18",
         "checkOut": "2027-08-21",
+        "totalEur": 281,
         "cancelUntil": "2027-08-17",
         "cancelUntilLabel": "antes del 17 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
         "note": "Habitación registrada para 3 personas."
@@ -2222,6 +2229,7 @@
         "name": "The garden hotel",
         "checkIn": "2027-08-21",
         "checkOut": "2027-08-26",
+        "totalEur": 475,
         "cancellationPolicy": "La exportación marca la política como desconocida y no permite fijar un plazo de cancelación. Consultad la confirmación en Booking.",
         "note": "Habitación registrada para 3 personas."
       }
@@ -2229,7 +2237,7 @@
     "tips": [
       "<b>22 noches en total</b> — 21 documentadas en siete alojamientos y una en el avión. La noche del 10 de agosto se duerme en Ofuna.",
       "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
-      "<b>Importes</b> — Tokio costó 591 €, Ofuna 142 €, Hakone 212 € y Osaka 566 € según Carlos: 1.511 € documentados entre los cuatro. De los otros tres hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
+      "<b>Importes</b> — Los siete hoteles suman 2.433 € para tres personas y 21 noches, según los importes facilitados por Carlos. Info → Gastos muestra el desglose de cada reserva; el estado de pago solo figura si consta."
     ]
   },
   "transport": {
@@ -2461,7 +2469,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €), Ofuna (142 €), Hakone (212 €) y Osaka (566 €) suman 1.511 €; faltan los importes de los otros tres hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
+    "note": "Presupuesto para tres personas y 23 días. El alojamiento ya tiene importes documentados: siete reservas y 21 noches por 2.433 € en total. Los vuelos internacionales están reservados; vuelos internos, coches, transporte, comidas y actividades mantienen estimaciones o importes pendientes.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2472,10 +2480,10 @@
       },
       {
         "concept": "Alojamiento",
-        "detail": "21 noches de alojamiento para tres, incluido el ryokan de Hakone",
-        "min": 3500,
-        "max": 5200,
-        "note": "Tokio (cinco noches) cuesta 591 €, Ofuna (dos habitaciones, una noche) 142 €, Hakone (una noche) 212 € y Osaka (cuatro noches) 566 €: 1.511 € documentados. Los otros tres hoteles siguen sin importe documentado."
+        "detail": "Siete reservas y 21 noches de alojamiento para tres, incluida la noche de Hakone",
+        "min": 2433,
+        "max": 2433,
+        "note": "Tokio 591 € + Ofuna 142 € + Hakone 212 € + Osaka 566 € + Kioto 166 € + Naha 281 € + Seúl 475 € = 2.433 €. No se asume que ya se hayan pagado."
       },
       {
         "concept": "Transporte interno",
@@ -2506,9 +2514,9 @@
         "note": "Aquí manda cada uno. Corea es donde más rinde el dinero."
       }
     ],
-    "totalMin": 10850,
-    "totalMax": 16700,
-    "verdict": "Horquilla provisional para los tres: <b>10.850 – 16.700 €</b>. Los vuelos internacionales ya están reservados y los hoteles figuran en Booking, pero faltan sus importes y los vuelos internos; el gasto real puede quedar fuera de esta estimación.",
+    "totalMin": 9783,
+    "totalMax": 13933,
+    "verdict": "Horquilla provisional para los tres: <b>9.783 – 13.933 €</b>. El alojamiento ya suma 2.433 € documentados; faltan los vuelos internos y varios gastos de transporte. El gasto real puede quedar fuera de esta estimación.",
     "verify": true
   },
   "expenses": {
