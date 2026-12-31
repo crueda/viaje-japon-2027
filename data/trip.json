@@ -119,6 +119,11 @@
         "date": "2026-12-31",
         "summary": "Comprobación de datos e ingesta local",
         "detail": "Se reingieren los Markdown locales, que siguen sin deseos nuevos. Se comprueba que las 21 noches están cubiertas por siete alojamientos y que sus importes suman 2.433 €. Se corrigen referencias antiguas a Kamakura como día libre y a una cena supuestamente incluida en Hakone. No ha sido posible sincronizar la carpeta privada de Drive porque no hay una ruta local configurada."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Kamakura y Enoshima según el plan de Carlos",
+        "detail": "El plan facilitado para el 10 de agosto prioriza Zeniarai Benten y Sasuke Inari, continúa hacia Enoshima para el atardecer y vuelve en monorraíl a Ofuna. El Gran Buda y Hase-dera quedan como paradas flexibles porque esa mañana se sale de Ueno con equipaje. Se conserva la reserva confirmada de dos habitaciones por 142 €; una triple cómoda por ese importe o menos es solo una preferencia."
       }
     ]
   },
@@ -561,8 +566,8 @@
       "id": 7,
       "date": "2027-08-10",
       "emoji": "🌊",
-      "title": "Tokio → Kamakura · noche en Ofuna",
-      "location": "Kamakura · Ofuna",
+      "title": "Kamakura y Enoshima · noche en Ofuna",
+      "location": "Kamakura · Enoshima · Ofuna",
       "country": "jp",
       "city": "kamakura",
       "type": [
@@ -572,54 +577,84 @@
       "sleepDetail": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi reservado del 10 al 11 de agosto: 2 habitaciones para 3 adultos. Entrada 15:00–00:00; salida hasta las 11:00. Importe total confirmado: 142 €.",
       "activities": [
         {
-          "text": "Salid de Tabist HOTEL UENO 39 con las maletas. Tomad un JR de la línea Ueno-Tokyo/Tokaido hasta Ofuna (aprox. 50–60 min); confirmad el tren concreto. Dejad el equipaje en el hotel si admite consigna antes de las 15:00, o en taquillas de la estación.",
+          "text": "07:30–09:30 · Salid de Tabist HOTEL UENO 39 con las maletas. Tomad el JR Ueno-Tokyo/Tokaido hasta Ofuna (aprox. 50–60 min), dejad el equipaje en el hotel si admite consigna o en taquillas y seguid en JR a Kamakura (7–10 min). Desde la estación, calculad 25–30 min a pie cuesta arriba hasta Zeniarai Benten; si aprieta el calor, valorad un taxi.",
           "highlight": true
         },
         {
-          "text": "Desde Ofuna, JR Yokosuka hasta Kamakura (aprox. 7–10 min). Visitad Tsurugaoka Hachimangu y Komachi-dori por la mañana.",
+          "text": "09:30–10:20 · Entrad en Zeniarai Benten por el túnel de roca y repetid el ritual del manantial: poned monedas o billetes en una cesta, verted agua con el cucharón y dejadlos secar. Es la visita prioritaria del día.",
           "highlight": true
         },
         {
-          "text": "Id a Hase en el Enoden para ver el Gran Buda de Kotoku-in. Comed y descansad a cubierto durante las horas de más calor.",
+          "text": "10:35–11:15 · Caminad al cercano Sasuke Inari para ver los torii rojos y los pequeños zorros blancos entre árboles. Reservad unos 30–40 min.",
           "highlight": true
         },
         {
-          "text": "Si aún os apetece mar, alargad la tarde hasta Enoshima o Katase Nishihama. Si vais cansados después de Nikko y el cambio de hotel, volved directamente a Ofuna."
+          "text": "11:45–13:15 · Caminad hacia Hase. Si vais con margen, haced una parada breve en Kōtoku-in para el Gran Buda (20–30 min) y entrad en Hase-dera (40–50 min) solo si el horario y la energía lo permiten. Ya conocéis ambos; si hay retraso, priorizad Enoshima."
         },
         {
-          "text": "Entrada en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi desde las 15:00. Dormís en Ofuna; mañana no hace falta volver a Tokio."
+          "text": "13:15–15:15 · Comed y descansad a cubierto en Hase. Tomad el Enoden hacia Enoshima (unos 18–20 min) y contad también el paseo de la estación a la isla."
+        },
+        {
+          "text": "15:15–18:40 · Recorred Nakamise-dori, Enoshima-jinja y, si os interesa, el jardín Samuel Cocking y Sea Candle. Las cuevas Iwaya solo encajan si siguen abiertas y vais bien de tiempo. Acercaos a la costa occidental para la puesta de sol, calculada a las 18:37.",
+          "highlight": true
+        },
+        {
+          "text": "19:00–20:00 · Caminad a Shonan-Enoshima y volved en Shonan Monorail a Ofuna (trayecto de unos 14 min). Haced el registro en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi; la entrada está permitida hasta las 00:00. Mañana salís hacia Hakone sin volver a Tokio."
         }
       ],
       "places": [
         {
-          "name": "Santuario Tsurugaoka Hachimangu",
-          "desc": "Visita de mañana en Kamakura",
-          "q": "Tsurugaoka Hachimangu Kamakura"
+          "name": "Zeniarai Benten",
+          "desc": "Prioridad del día · túnel de roca y ritual del agua",
+          "q": "Zeniarai Benten Kamakura",
+          "wish": "kamakura/zeniarai-benten"
         },
         {
-          "name": "Komachi-dori",
-          "desc": "Calle de tiendas y comida junto a la estación",
-          "q": "Komachi Dori Kamakura"
+          "name": "Sasuke Inari Jinja",
+          "desc": "Prioridad del día · torii rojos y zorros blancos",
+          "q": "Sasuke Inari Jinja Kamakura",
+          "wish": "kamakura/sasuke-inari-jinja"
         },
         {
           "name": "Gran Buda de Kamakura",
-          "desc": "Kotoku-in · se puede combinar con Hasedera",
-          "q": "Kotoku-in Kamakura Daibutsu"
+          "desc": "Kōtoku-in · repetición breve si vais con margen",
+          "q": "Kotoku-in Kamakura Daibutsu",
+          "wish": "kamakura/kotoku-in"
+        },
+        {
+          "name": "Hase-dera",
+          "desc": "Jardines y vistas · opcional si da tiempo",
+          "q": "Hasedera Kamakura",
+          "wish": "kamakura/hase-dera"
         },
         {
           "name": "Isla de Enoshima",
-          "desc": "Paseo opcional junto al mar",
-          "q": "Enoshima Island"
+          "desc": "Nakamise-dori, Enoshima-jinja y costa occidental al atardecer",
+          "q": "Enoshima Island",
+          "wish": "kamakura/enoshima"
         },
         {
-          "name": "Playa Katase Nishihama",
-          "desc": "Opción de playa junto a Enoshima",
-          "q": "Katase Nishihama Beach"
+          "name": "Samuel Cocking Garden y Sea Candle",
+          "desc": "Jardín y mirador · comprobar horario de 2027",
+          "q": "Enoshima Sea Candle Samuel Cocking Garden",
+          "wish": "kamakura/sea-candle"
+        },
+        {
+          "name": "Cuevas Iwaya",
+          "desc": "Opcionales · comprobar la hora de cierre antes de cruzar la isla",
+          "q": "Enoshima Iwaya Caves",
+          "wish": "kamakura/cuevas-iwaya"
+        },
+        {
+          "name": "Estación Shonan-Enoshima",
+          "desc": "Monorraíl de regreso a Ofuna",
+          "q": "Shonan-Enoshima Station"
         }
       ],
-      "note": "Kamakura es el plan principal porque ya dormís en Ofuna. Contad aproximadamente 1.800–2.300 ¥ por persona para Ueno→Ofuna, Ofuna↔Kamakura y el Enoden de ida y vuelta a Hase; son tarifas orientativas, pendientes de verificar para agosto de 2027. Enoshima, entradas y taquillas van aparte.",
-      "tip": "El hotel está en Kanagawa, Kamakura, Ofuna 1-26-5. Confirmad que guarda las maletas antes de la entrada; si no, usad taquillas en Ofuna. El 11 tomad el JR directo a Odawara desde Ofuna.",
-      "indoor": "Cafés y tiendas de Komachi-dori · pausa en Ofuna durante las horas centrales"
+      "note": "Estimad 1.800–2.300 ¥ por persona para Ueno→Ofuna, Ofuna→Kamakura, Enoden Hase→Enoshima y Shonan Monorail de vuelta a Ofuna; son importes orientativos que hay que verificar para 2027. Entradas, taxi y equipaje van aparte. La puesta de sol del 10 de agosto de 2027 en Enoshima se calcula a las 18:37, hora de Japón (sunrise-sunset.org; 35,3000° N, 139,4790° E).",
+      "tip": "Confirmad que el hotel de Ofuna guarda las maletas antes de las 15:00; si no, usad taquillas. Las cuestas de Zeniarai y Sasuke Inari exigen agua, sombrero y calzado cómodo. Si vais justos, recortad primero Hase-dera y luego Kōtoku-in; conservad Zeniarai, Sasuke y Enoshima.",
+      "indoor": "Comida y descanso a cubierto en Hase · cafés de Enoshima",
+      "warn": "La salida temprana de Ueno y la consigna son necesarias para este horario. Comprobad los horarios de apertura de Zeniarai, Sasuke Inari, Sea Candle e Iwaya antes del viaje; las cuevas pueden cerrar antes del atardecer."
     },
     {
       "id": 8,
@@ -1960,7 +1995,7 @@
       ]
     },
     "kamakura": {
-      "name": "Kamakura · noche en Ofuna",
+      "name": "Kamakura y Enoshima · noche en Ofuna",
       "emoji": "🌊",
       "country": "jp",
       "items": [
@@ -1970,15 +2005,15 @@
         },
         {
           "ic": "⛩️",
-          "text": "<b>Kamakura</b> — Tsurugaoka Hachimangu, Komachi-dori y el Gran Buda de Kotoku-in encajan en una mañana si salís temprano."
+          "text": "<b>Kamakura</b> — Zeniarai Benten y Sasuke Inari son las dos prioridades de la mañana. El Gran Buda y Hase-dera son repeticiones flexibles si vais con margen."
         },
         {
           "ic": "🏖️",
-          "text": "<b>Enoshima</b> — La isla y la playa de Katase Nishihama quedan como ampliación opcional si el calor y el traslado de hotel dejan tiempo. Volved a Ofuna para hacer el registro desde las 15:00."
+          "text": "<b>Enoshima</b> — Enoden desde Hase, paseo por Nakamise-dori y Enoshima-jinja, y costa occidental para el atardecer de las 18:37. Sea Candle e Iwaya dependen del horario. Regresad a Ofuna en Shonan Monorail y haced el registro después."
         },
         {
           "ic": "🌡️",
-          "text": "<b>Agosto</b> — Buscad sombra y una pausa a cubierto al mediodía. La playa es mejor a última hora de la tarde."
+          "text": "<b>Agosto</b> — La subida a Zeniarai y las escaleras de Enoshima son exigentes con calor. Llevad agua y haced la pausa de mediodía a cubierto."
         }
       ]
     }
@@ -2119,7 +2154,7 @@
         "count": 1,
         "zone": "Ofuna, Kamakura",
         "price": "142 € en total",
-        "note": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi: dos habitaciones para tres adultos."
+        "note": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi: dos habitaciones reservadas para tres adultos. Preferís una triple cómoda si encontráis una opción por 142 € o menos en total."
       },
       {
         "city": "Hakone",
@@ -2183,7 +2218,7 @@
         "checkOut": "2027-08-11",
         "totalEur": 142,
         "cancellationPolicy": "Carlos no ha facilitado las condiciones de cancelación; consultad la confirmación de la reserva.",
-        "note": "Tres adultos, dos habitaciones, una noche. Entrada de 15:00 a 00:00; salida hasta las 11:00. El importe de 142 € corresponde al total de las dos habitaciones; no consta si ya se ha pagado."
+        "note": "Tres adultos, dos habitaciones, una noche. Entrada de 15:00 a 00:00; salida hasta las 11:00. El importe de 142 € corresponde al total de las dos habitaciones; no consta si ya se ha pagado. Preferís una habitación triple cómoda solo si cuesta 142 € o menos en total; las dos habitaciones actuales siguen reservadas."
       },
       "Hakone": {
         "booked": true,
@@ -2263,10 +2298,10 @@
         "verdict": "pendiente de reservar y presupuestar"
       },
       {
-        "name": "Ueno → Ofuna → Kamakura",
+        "name": "Kamakura y Enoshima desde Ueno",
         "where": "Día 7 · 10 ago",
-        "price": "~1.800–2.300 ¥ / persona con Hase",
-        "detail": "Estimación para JR Ueno→Ofuna (~1.000–1.300 ¥), JR Ofuna↔Kamakura (~400–500 ¥ ida y vuelta) y Enoden Kamakura↔Hase (~400–500 ¥ ida y vuelta). Para tres: ~5.400–6.900 ¥. Enoshima, entradas y equipaje aparte.",
+        "price": "~1.800–2.300 ¥ / persona con Enoshima",
+        "detail": "Estimación para JR Ueno→Ofuna (~1.000–1.300 ¥), JR Ofuna→Kamakura, Enoden Hase→Enoshima y Shonan Monorail Shonan-Enoshima→Ofuna. Para tres: ~5.400–6.900 ¥. Si necesitáis tomar el Enoden entre Kamakura y Hase, sumad ese billete. Entradas, taxi y equipaje aparte.",
         "verdict": "billetes sueltos o tarjeta IC; verificar tarifa de 2027",
         "verify": true
       },
@@ -3015,9 +3050,9 @@
       "impact": "grande"
     },
     {
-      "title": "Kamakura confirmado; Enoshima opcional",
+      "title": "Kamakura y Enoshima el 10 de agosto",
       "emoji": "🌊",
-      "text": "Nikko sigue en el día 6. El día 7 salís de Ueno, visitáis Kamakura y dormís en Ofuna; Enoshima queda como ampliación si hay energía. El día 8 vais directamente a Odawara y Hakone.",
+      "text": "Nikko sigue en el día 6. El día 7 salís temprano de Ueno, visitáis Zeniarai Benten y Sasuke Inari, pasáis la tarde en Enoshima y dormís en Ofuna. El Gran Buda y Hase-dera son flexibles. El día 8 vais directamente a Odawara y Hakone.",
       "impact": "ruta confirmada"
     },
     {

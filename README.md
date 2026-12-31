@@ -9,7 +9,7 @@ de terceros.
 Carlos, Angelica y Sara · 23 días · del 4 al 26 de agosto de 2027
 (vuelos internacionales reservados; vuelos internos pendientes; siete alojamientos documentados).
 
-Ruta actual: Tokio (con Nikko) → Kamakura (noche en Ofuna; Enoshima opcional) →
+Ruta actual: Tokio (con Nikko) → Kamakura y Enoshima (noche en Ofuna) →
 Hakone → Osaka (Nara; Himeji opcional) → Kioto → Okinawa → Seúl. Hiroshima y Miyajima
 quedan fuera del recorrido principal.
 
@@ -69,11 +69,10 @@ calor de agosto, la energía de la familia) y por eso ese paso no es automático
 
 ## La app
 
-Siete pestañas principales: **Días** (los 23, uno a uno), **Calendario** (cada
-noche coloreada por ciudad, con el hotel del día), **Ruta**, **Vuelos**,
-**Alojamientos** (reservas, cancelación, Booking y Maps), **Cambio** e **Info**.
-La cuenta atrás aparece en la cabecera. Dentro de Info están **Viaje**
-(preparativos, transporte y otros datos), **Coches**, **Gastos**, **Compras** y **Salud**.
+Tres pestañas principales: **Calendario** (los días y su itinerario, con la ruta),
+**Cambio** e **Info**. La cuenta atrás aparece en la cabecera. Dentro de Info,
+un menú da acceso a **Viaje**, **Vuelos**, **Alojamientos** (reservas y
+cancelación), **Coches**, **Gastos**, **Compras** y **Salud**.
 
 Detalles que importan sobre el terreno:
 
