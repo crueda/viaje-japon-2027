@@ -99,6 +99,11 @@
         "date": "2026-12-31",
         "summary": "Importe confirmado del alojamiento de Tokio",
         "detail": "Carlos comunica que la reserva de Tabist HOTEL UENO 39, del 5 al 10 de agosto, cuesta 591 € en total. El importe se incorpora a Gastos sin asumir que ya se haya pagado."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Importe confirmado del alojamiento de Hakone",
+        "detail": "Carlos comunica que la reserva de Manten-no-Hoshi para la noche del 11 de agosto cuesta 212 € en total. Se añade a Gastos sin asumir que ya se haya pagado."
       }
     ]
   },
@@ -613,7 +618,7 @@
         "train"
       ],
       "sleep": "Hakone",
-      "sleepDetail": "Manten-no-Hoshi reservado para la noche del 11. La exportación indica habitación japonesa superior para tres; confirmad directamente si incluye onsen o cena.",
+      "sleepDetail": "Manten-no-Hoshi reservado para la noche del 11 por 212 € en total. La exportación indica habitación japonesa superior para tres; confirmad directamente si incluye onsen o cena.",
       "activities": [
         {
           "text": "Salid de Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi (la salida es hasta las 11:00). Tomad el JR Tokaido directo de Ofuna a Odawara: calculad unos 45–55 min más el paseo a la estación.",
@@ -2075,7 +2080,7 @@
     ]
   },
   "lodging": {
-    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €) y Ofuna (142 €); los otros cinco siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
+    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Carlos ha comunicado los importes de Tokio (591 €), Ofuna (142 €) y Hakone (212 €); los otros cuatro siguen sin importe. Los botones de Booking abren búsquedas por fecha cuando no consta una ficha pública.",
     "nights": [
       {
         "city": "En el avión",
@@ -2106,7 +2111,7 @@
         "nights": "11 ago",
         "count": 1,
         "zone": "Hakone",
-        "price": "Importe pendiente",
+        "price": "212 € en total",
         "note": "Manten-no-Hoshi reservado para una noche; confirmar si hay onsen y cena incluidos."
       },
       {
@@ -2171,6 +2176,7 @@
         "name": "Manten-no-Hoshi",
         "checkIn": "2027-08-11",
         "checkOut": "2027-08-12",
+        "totalEur": 212,
         "cancelUntil": "2027-08-06",
         "cancelUntilLabel": "antes del 6 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
         "note": "Habitación japonesa superior para 3 personas. La exportación no confirma onsen ni cena."
@@ -2217,7 +2223,7 @@
     "tips": [
       "<b>22 noches en total</b> — 21 documentadas en siete alojamientos y una en el avión. La noche del 10 de agosto se duerme en Ofuna.",
       "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
-      "<b>Importes</b> — Tokio costó 591 € y Ofuna 142 € según Carlos: 733 € documentados entre ambos. De los otros cinco hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
+      "<b>Importes</b> — Tokio costó 591 €, Ofuna 142 € y Hakone 212 € según Carlos: 945 € documentados entre los tres. De los otros cuatro hoteles aún no constan importes. Info → Gastos suma únicamente los precios documentados."
     ]
   },
   "transport": {
@@ -2449,7 +2455,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €) y Ofuna (142 €) suman 733 €; faltan los importes de los otros cinco hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados: Tokio (591 €), Ofuna (142 €) y Hakone (212 €) suman 945 €; faltan los importes de los otros cuatro hoteles. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos pendientes.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2463,7 +2469,7 @@
         "detail": "21 noches de alojamiento para tres, incluido el ryokan de Hakone",
         "min": 3500,
         "max": 5200,
-        "note": "Tokio (cinco noches) cuesta 591 € y Ofuna (dos habitaciones, una noche) 142 €: 733 € documentados. Los otros cinco hoteles siguen sin importe documentado."
+        "note": "Tokio (cinco noches) cuesta 591 €, Ofuna (dos habitaciones, una noche) 142 € y Hakone (una noche) 212 €: 945 € documentados. Los otros cuatro hoteles siguen sin importe documentado."
       },
       {
         "concept": "Transporte interno",
