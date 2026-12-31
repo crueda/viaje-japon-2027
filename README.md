@@ -7,10 +7,10 @@ de terceros.
 **La app:** <https://crueda.github.io/viaje-japon-2027/>
 
 Carlos, Angelica y Sara · 23 días · del 4 al 26 de agosto de 2027
-(vuelos internacionales reservados; vuelos internos pendientes; reservas de alojamiento por incorporar).
+(vuelos internacionales reservados; vuelos internos pendientes; siete alojamientos documentados).
 
-Ruta actual: Tokio (Nikko seguro; Kamakura y Enoshima opcionales) → Hakone →
-Kioto (Nara; Himeji opcional) → Osaka → Okinawa → Seúl. Hiroshima y Miyajima
+Ruta actual: Tokio (con Nikko) → Kamakura (noche en Ofuna; Enoshima opcional) →
+Hakone → Osaka (Nara; Himeji opcional) → Kioto → Okinawa → Seúl. Hiroshima y Miyajima
 quedan fuera del recorrido principal.
 
 ---

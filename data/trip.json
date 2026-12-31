@@ -5,7 +5,7 @@
     "start": "2027-08-04",
     "end": "2027-08-26",
     "datesConfirmed": true,
-    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados y vuelos internos pendientes. La exportación de Booking documenta seis alojamientos; falta confirmar dónde se duerme el 10 de agosto en Tokio.",
+    "datesNote": "Viaje del 4 al 26 de agosto de 2027. Vuelos internacionales reservados y vuelos internos pendientes. Siete alojamientos documentados: seis de la exportación de Booking y el del 10 de agosto en Ofuna facilitado por Carlos.",
     "travelers": [
       {
         "name": "Carlos",
@@ -89,6 +89,11 @@
         "date": "2026-12-30",
         "summary": "Seúl: tradición, K-pop, Yongsan y barrios modernos",
         "detail": "La nota de Carlos del 21 al 26 de agosto sustituye la DMZ por un día de K-pop en Hongdae, agrupa HYBE, Museo Nacional y Nodeul Island en Yongsan, y reserva el último día urbano para Seongsu y Gangnam. KATSEYE no tiene ningún evento confirmado para el viaje. Se mantienen el hotel registrado y el vuelo de regreso desde Incheon."
+      },
+      {
+        "date": "2026-12-31",
+        "summary": "Kamakura con noche en Ofuna y acceso directo a Hakone",
+        "detail": "Carlos confirma dos habitaciones para tres adultos en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi del 10 al 11 de agosto por 142 € en total. Kamakura deja de ser una excursión con regreso a Tokio: se sale de Ueno, se duerme en Ofuna y el día 11 se llega a Hakone por Odawara. Enoshima sigue como ampliación opcional. Se actualizan el itinerario, la logística de equipaje y el presupuesto de transporte orientativo."
       }
     ]
   },
@@ -142,7 +147,7 @@
         "arrive"
       ],
       "sleep": "Tokio",
-      "sleepDetail": "Tabist HOTEL UENO 39 reservado del 5 al 10 de agosto (5 noches). La noche del 10 sigue sin hotel documentado.",
+      "sleepDetail": "Tabist HOTEL UENO 39 reservado del 5 al 10 de agosto (5 noches). La noche del 10 está reservada en Ofuna para visitar Kamakura.",
       "activities": [
         {
           "text": "Llegada a Tokio · inmigración con el QR de Visit Japan Web",
@@ -531,33 +536,33 @@
       "id": 7,
       "date": "2027-08-10",
       "emoji": "🌊",
-      "title": "Kamakura y Enoshima · excursión opcional",
-      "location": "Kamakura · Enoshima",
+      "title": "Tokio → Kamakura · noche en Ofuna",
+      "location": "Kamakura · Ofuna",
       "country": "jp",
       "city": "kamakura",
       "type": [
         "train"
       ],
-      "sleep": "Tokio",
-      "sleepDetail": "Noche en Tokio del 10 de agosto: la exportación no muestra ninguna reserva que la cubra. Confirmad el alojamiento antes de viajar.",
+      "sleep": "Ofuna",
+      "sleepDetail": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi reservado del 10 al 11 de agosto: 2 habitaciones para 3 adultos. Entrada 15:00–00:00; salida hasta las 11:00. Importe total confirmado: 142 €.",
       "activities": [
         {
-          "text": "Si os apetece la excursión, salid temprano de Tokio hacia Kamakura. Si necesitáis descanso tras Nikko, queda como día libre en Tokio.",
+          "text": "Salid de Tabist HOTEL UENO 39 con las maletas. Tomad un JR de la línea Ueno-Tokyo/Tokaido hasta Ofuna (aprox. 50–60 min); confirmad el tren concreto. Dejad el equipaje en el hotel si admite consigna antes de las 15:00, o en taquillas de la estación.",
           "highlight": true
         },
         {
-          "text": "Mañana en Kamakura: santuario Tsurugaoka Hachimangu y Komachi-dori; después, el Gran Buda de Kotoku-in.",
+          "text": "Desde Ofuna, JR Yokosuka hasta Kamakura (aprox. 7–10 min). Visitad Tsurugaoka Hachimangu y Komachi-dori por la mañana.",
           "highlight": true
         },
         {
-          "text": "Comida y pausa a cubierto en las horas de más calor."
-        },
-        {
-          "text": "Opción de tarde: Enoshima y la playa de Katase Nishihama para acercaros al mar. Si no queréis playa, volved a Tokio con calma.",
+          "text": "Id a Hase en el Enoden para ver el Gran Buda de Kotoku-in. Comed y descansad a cubierto durante las horas de más calor.",
           "highlight": true
         },
         {
-          "text": "Regreso a Tokio y preparación de una bolsa pequeña para la noche siguiente en Hakone."
+          "text": "Si aún os apetece mar, alargad la tarde hasta Enoshima o Katase Nishihama. Si vais cansados después de Nikko y el cambio de hotel, volved directamente a Ofuna."
+        },
+        {
+          "text": "Entrada en Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi desde las 15:00. Dormís en Ofuna; mañana no hace falta volver a Tokio."
         }
       ],
       "places": [
@@ -587,15 +592,15 @@
           "q": "Katase Nishihama Beach"
         }
       ],
-      "note": "La excursión a Kamakura es opcional. Antes de decidirla, comprobad dónde dormiréis esta noche: el hotel de Ueno tiene salida el 10 de agosto.",
-      "tip": "Si vais a la playa, llevad bañador y toalla ligera. Comprobad las condiciones de baño y la zona vigilada ese día; en agosto puede haber mucha gente.",
-      "indoor": "Cafés y tiendas de Komachi-dori · acuario de Enoshima si preferís aire acondicionado"
+      "note": "Kamakura es el plan principal porque ya dormís en Ofuna. Contad aproximadamente 1.800–2.300 ¥ por persona para Ueno→Ofuna, Ofuna↔Kamakura y el Enoden de ida y vuelta a Hase; son tarifas orientativas, pendientes de verificar para agosto de 2027. Enoshima, entradas y taquillas van aparte.",
+      "tip": "El hotel está en Kanagawa, Kamakura, Ofuna 1-26-5. Confirmad que guarda las maletas antes de la entrada; si no, usad taquillas en Ofuna. El 11 tomad el JR directo a Odawara desde Ofuna.",
+      "indoor": "Cafés y tiendas de Komachi-dori · pausa en Ofuna durante las horas centrales"
     },
     {
       "id": 8,
       "date": "2027-08-11",
       "emoji": "♨️",
-      "title": "Tokio → Hakone · lago Ashi",
+      "title": "Ofuna → Hakone · lago Ashi",
       "location": "Hakone",
       "country": "jp",
       "city": "hakone",
@@ -606,29 +611,22 @@
       "sleepDetail": "Manten-no-Hoshi reservado para la noche del 11. La exportación indica habitación japonesa superior para tres; confirmad directamente si incluye onsen o cena.",
       "activities": [
         {
-          "text": "Salida de Tokio con las maletas · Odakyu Romancecar desde Shinjuku a Hakone-Yumoto (~85 min)",
+          "text": "Salid de Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi (la salida es hasta las 11:00). Tomad el JR Tokaido directo de Ofuna a Odawara: calculad unos 45–55 min más el paseo a la estación.",
           "highlight": true
         },
         {
-          "text": "Dejar el equipaje en el ryokan, o usar el servicio de transporte de maletas de Hakone"
-        },
-        {
-          "text": "Circuito clásico de Hakone: tren de montaña Tozan hasta Gora, con sus cambios de sentido en zigzag"
-        },
-        {
-          "text": "Funicular a Sounzan y teleférico a Owakudani: valle volcánico humeante y huevos negros cocidos en aguas sulfurosas 🥚",
+          "text": "En Odawara, comprad el Hakone Freepass de 2 días válido desde allí y continuad en Hakone Tozan hasta Hakone-Yumoto (unos 15 min). Reservad en total alrededor de 1 h 15–1 h 30 desde Ofuna, según el enlace.",
           "highlight": true
         },
         {
-          "text": "Teleférico hasta el lago Ashi y barco pirata hasta Moto-Hakone"
+          "text": "Consultad si podéis dejar las maletas en Manten-no-Hoshi; si no, usad una consigna o el servicio local de entrega de equipaje antes de empezar el circuito."
         },
         {
-          "text": "Torii de Heiwa del santuario de Hakone, con los pies en el agua del lago ⛩️",
+          "text": "Recorred Hakone por Gora, Sounzan y Owakudani. Si el tiempo y el teleférico lo permiten, seguid hasta el lago Ashi y cruzad en barco hacia Moto-Hakone.",
           "highlight": true
         },
         {
-          "text": "Regreso a Manten-no-Hoshi; comprobad en la reserva qué servicios y comidas incluye la habitación.",
-          "highlight": true
+          "text": "El santuario y su torii quedan como ampliación si vais con margen. Volved al alojamiento a tiempo y comprobad si la reserva incluye cena u onsen."
         }
       ],
       "places": [
@@ -660,9 +658,9 @@
       ],
       "food": [
         {
-          "name": "Cena en el ryokan",
-          "desc": "Kaiseki incluido en la mayoría de reservas · avisar de alergias al reservar",
-          "q": "Hakone ryokan"
+          "name": "Cena en Hakone",
+          "desc": "Comprobad si la reserva del alojamiento incluye cena; si no, buscad una opción abierta antes de regresar",
+          "q": "restaurants Hakone Yumoto"
         },
         {
           "name": "Bakery & Table Hakone",
@@ -670,10 +668,10 @@
           "q": "Bakery and Table Hakone"
         }
       ],
-      "note": "El monte Fuji está aquí al lado, pero en agosto se esconde detrás de las nubes la mayoría de los días. Si aparece, es un regalo; si no, Hakone merece la pena igual. No construyáis el día alrededor de verlo.",
-      "tip": "El Hakone Free Pass de 2 días cubre el tren Tozan, el funicular, el teleférico, el barco y los autobuses de la zona: es la forma sensata de hacer el circuito. El Romancecar lleva suplemento de asiento reservado aparte, y merece la pena reservarlo con antelación por el equipaje.",
+      "note": "Desde Ofuna evitáis el rodeo por Shinjuku. Presupuestad unos 800–1.100 ¥ por persona para el JR a Odawara y 6.000 ¥ por persona para el Hakone Freepass de 2 días desde Odawara (tarifa publicada en diciembre de 2026). Junto con el traslado del día 10: aprox. 8.600–9.400 ¥ por persona, 25.800–28.200 ¥ los tres. Verificad tarifas y horarios de 2027.",
+      "tip": "El pase desde Odawara cubre el transporte local de Hakone y la vuelta a Odawara al día siguiente; no cubre el JR desde Ofuna. No necesitáis Romancecar desde Shinjuku. Fuente de la tarifa del pase: odakyu.jp/english/passes/hakone/.",
       "indoor": "Museo al aire libre (en parte) · Museo Pola · el propio onsen",
-      "warn": "Si queréis onsen o cena en el alojamiento, comprobad que estén incluidos o disponibles. La exportación de Booking no lo especifica."
+      "warn": "Confirmad el acceso y la consigna de equipaje de Manten-no-Hoshi. La exportación de Booking no especifica si la habitación incluye cena u onsen. El teleférico y el barco pueden suspenderse por mal tiempo."
     },
     {
       "id": 9,
@@ -1683,7 +1681,7 @@
         },
         {
           "ic": "🏨",
-          "text": "<b>Dónde dormir</b> — <b>Shinjuku</b> es la mejor base: mucho transporte, vida nocturna y el Romancecar a Hakone sale de aquí. <b>Shinagawa</b> si preferís algo más tranquilo y con el shinkansen a mano. <b>Asakusa</b> es más barato y tradicional, pero está a desmano."
+          "text": "<b>Dónde dormir</b> — Tabist HOTEL UENO 39 cubre las noches del 5 al 9 de agosto. La noche del 10 ya está reservada en Ofuna para visitar Kamakura; al día siguiente se sale hacia Odawara y Hakone sin volver a Tokio."
         },
         {
           "ic": "💰",
@@ -1737,11 +1735,11 @@
       "items": [
         {
           "ic": "🚆",
-          "text": "<b>Cómo llegar</b> — Odakyu Romancecar desde <b>Shinjuku</b> a Hakone-Yumoto (~85 min). Asiento reservado con suplemento: merece la pena con maletas."
+          "text": "<b>Cómo llegar</b> — JR Tokaido directo de <b>Ofuna a Odawara</b> (aprox. 45–55 min), y desde allí Hakone Tozan a Hakone-Yumoto (unos 15 min). Calculad 1 h 15–1 h 30 con el enlace y confirmad horarios de 2027."
         },
         {
           "ic": "🎫",
-          "text": "<b>Hakone Free Pass</b> — 2 días. Cubre el tren de montaña Tozan, el funicular, el teleférico, el barco pirata del lago Ashi y los autobuses. Es el pase que hace que el circuito tenga sentido."
+          "text": "<b>Hakone Freepass</b> — Comprad la versión de 2 días desde Odawara: tarifa publicada de 6.000 ¥ por adulto en diciembre de 2026. Cubre el transporte local de Hakone y la vuelta a Odawara al salir hacia Osaka; el JR desde Ofuna se paga aparte."
         },
         {
           "ic": "🧳",
@@ -1937,13 +1935,13 @@
       ]
     },
     "kamakura": {
-      "name": "Kamakura y Enoshima",
+      "name": "Kamakura · noche en Ofuna",
       "emoji": "🌊",
       "country": "jp",
       "items": [
         {
           "ic": "🚉",
-          "text": "<b>Excursión desde Tokio</b> — Kamakura se visita sin cambiar de hotel. La jornada es opcional: si necesitáis descanso tras Nikko, queda como día libre en Tokio."
+          "text": "<b>Desde Tokio</b> — Salid de Ueno hacia Ofuna con las maletas, dejadlas en el hotel o en taquillas y tomad el JR a Kamakura. Dormís en Ofuna; no regresáis a Tokio."
         },
         {
           "ic": "⛩️",
@@ -1951,7 +1949,7 @@
         },
         {
           "ic": "🏖️",
-          "text": "<b>Enoshima</b> — La isla y la playa de Katase Nishihama son una extensión opcional para acercaros al mar. Comprobad tiempo y condiciones de baño."
+          "text": "<b>Enoshima</b> — La isla y la playa de Katase Nishihama quedan como ampliación opcional si el calor y el traslado de hotel dejan tiempo. Volved a Ofuna para hacer el registro desde las 15:00."
         },
         {
           "ic": "🌡️",
@@ -2072,7 +2070,7 @@
     ]
   },
   "lodging": {
-    "note": "Reservas cotejadas con la exportación de Booking del 30 de diciembre de 2026. La noche del 10 de agosto en Tokio no aparece cubierta. La exportación no incluye importes ni enlaces directos a las fichas públicas; los botones de Booking abren una búsqueda con las fechas de cada estancia.",
+    "note": "Seis alojamientos cotejados con la exportación de Booking del 30 de diciembre de 2026 y una reserva adicional en Ofuna facilitada por Carlos el 31 de diciembre. Solo consta el importe del hotel de Ofuna: 142 € en total. Los botones de Booking de las demás estancias abren búsquedas por fecha.",
     "nights": [
       {
         "city": "En el avión",
@@ -2084,11 +2082,19 @@
       },
       {
         "city": "Tokio",
-        "nights": "5–10 ago",
-        "count": 6,
+        "nights": "5–9 ago",
+        "count": 5,
         "zone": "Ueno",
         "price": "Importe pendiente",
-        "note": "Tabist HOTEL UENO 39 cubre del 5 al 10 (5 noches). Falta documentar la noche del 10."
+        "note": "Tabist HOTEL UENO 39 cubre del 5 al 10 de agosto (cinco noches)."
+      },
+      {
+        "city": "Ofuna",
+        "nights": "10 ago",
+        "count": 1,
+        "zone": "Ofuna, Kamakura",
+        "price": "142 € en total",
+        "note": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi: dos habitaciones para tres adultos."
       },
       {
         "city": "Hakone",
@@ -2140,7 +2146,18 @@
         "checkOut": "2027-08-10",
         "cancelUntil": "2027-08-04",
         "cancelUntilLabel": "antes del 4 ago 2027 a las 00:00 (hora de Japón), según la política flexible de la exportación; confirmadlo en Booking.",
-        "note": "Habitación registrada para 3 personas. No cubre la noche del 10 de agosto."
+        "note": "Habitación registrada para 3 personas. Salida el 10 de agosto hacia la noche reservada en Ofuna."
+      },
+      "Ofuna": {
+        "booked": true,
+        "status": "Reserva confirmada por Carlos",
+        "name": "Sotetsu Fresa Inn Kamakura-Ofuna kasamaguchi",
+        "address": "Kanagawa, Kamakura, Ofuna 1-26-5, Japón",
+        "checkIn": "2027-08-10",
+        "checkOut": "2027-08-11",
+        "totalEur": 142,
+        "cancellationPolicy": "Carlos no ha facilitado las condiciones de cancelación; consultad la confirmación de la reserva.",
+        "note": "Tres adultos, dos habitaciones, una noche. Entrada de 15:00 a 00:00; salida hasta las 11:00. El importe de 142 € corresponde al total de las dos habitaciones; no consta si ya se ha pagado."
       },
       "Hakone": {
         "booked": true,
@@ -2192,14 +2209,14 @@
       }
     },
     "tips": [
-      "<b>22 noches en total</b> — 20 documentadas en seis alojamientos, una sin hotel documentado (Tokio, 10 ago) y una en el avión.",
+      "<b>22 noches en total</b> — 21 documentadas en siete alojamientos y una en el avión. La noche del 10 de agosto se duerme en Ofuna.",
       "<b>Cancelación</b> — Las fechas de cuatro hoteles salen de la política flexible de la exportación. Revisad la hora exacta y el cargo aplicable en cada confirmación antes de cancelar.",
-      "<b>Importes</b> — El ZIP no incluye precios de los hoteles. Info → Gastos los sumará cuando consten los importes de cada reserva."
+      "<b>Importes</b> — El hotel de Ofuna costó 142 € en total según Carlos; de los otros seis aún no constan importes. Info → Gastos suma únicamente los precios documentados."
     ]
   },
   "transport": {
-    "note": "Análisis hecho con tarifas de referencia de 2026. Verificad los precios en 2027: el Japan Rail Pass ya subió mucho en octubre de 2023 y puede volver a moverse.",
-    "verdict": "Sin el tramo de Hiroshima, el <b>Japan Rail Pass nacional y el Kansai-Hiroshima Area Pass no encajan</b>. Combinad billetes sueltos para Odawara → Kioto y los traslados largos con tarjeta IC para desplazamientos urbanos; verificad tarifas de 2027.",
+    "note": "Tarifas de referencia consultadas el 31 de diciembre de 2026. El Hakone Freepass de 2 días desde Odawara figura a 6.000 ¥ por adulto en la web oficial de Odakyu; los importes JR son horquillas orientativas. Comprobad todas las tarifas y horarios para agosto de 2027.",
+    "verdict": "Sin el tramo de Hiroshima, el <b>Japan Rail Pass nacional y el Kansai-Hiroshima Area Pass no encajan</b>. Combinad billetes sueltos para Odawara → Shin-Osaka y los traslados largos con tarjeta IC para desplazamientos urbanos; verificad tarifas de 2027.",
     "items": [
       {
         "name": "Suica o Pasmo en el móvil",
@@ -2215,19 +2232,37 @@
         "verdict": "pendiente de reservar y presupuestar"
       },
       {
-        "name": "Hakone Free Pass (Odakyu)",
-        "where": "Días 8–9 · Hakone",
-        "price": "~6.100 ¥ / 2 días desde Shinjuku",
-        "detail": "Tren de Shinjuku a Hakone, tren de montaña Tozan, funicular, teleférico, barco pirata del lago Ashi y autobuses. Es lo que hace que el circuito de Hakone tenga sentido económico.",
-        "verdict": "imprescindible",
-        "alt": "El <b>Romancecar</b> lleva suplemento de asiento reservado (~1.200 ¥). Con maletas, merece la pena."
+        "name": "Ueno → Ofuna → Kamakura",
+        "where": "Día 7 · 10 ago",
+        "price": "~1.800–2.300 ¥ / persona con Hase",
+        "detail": "Estimación para JR Ueno→Ofuna (~1.000–1.300 ¥), JR Ofuna↔Kamakura (~400–500 ¥ ida y vuelta) y Enoden Kamakura↔Hase (~400–500 ¥ ida y vuelta). Para tres: ~5.400–6.900 ¥. Enoshima, entradas y equipaje aparte.",
+        "verdict": "billetes sueltos o tarjeta IC; verificar tarifa de 2027",
+        "verify": true
       },
       {
-        "name": "Shinkansen Odawara → Kioto",
+        "name": "Ofuna → Odawara",
+        "where": "Día 8 · 11 ago",
+        "price": "~800–1.100 ¥ / persona",
+        "detail": "JR Tokaido directo, aprox. 45–55 min. Para tres: ~2.400–3.300 ¥. En Odawara enlazad con el transporte de Hakone; el JR no está incluido en el Hakone Freepass.",
+        "verdict": "billete JR suelto; verificar tarifa de 2027",
+        "verify": true
+      },
+      {
+        "name": "Hakone Free Pass (Odakyu)",
+        "where": "Días 8–9 · Hakone",
+        "price": "6.000 ¥ / adulto · 2 días desde Odawara",
+        "detail": "Tarifa publicada en diciembre de 2026 por Odakyu. Cubre Odawara↔Hakone-Yumoto, tren de montaña Tozan, funicular, teleférico, barco del lago Ashi y autobuses de la zona. Para tres adultos: 18.000 ¥; no incluye el JR desde Ofuna.",
+        "verdict": "comprar en Odawara si hacéis el circuito; verificar tarifa de 2027",
+        "alt": "No necesitáis volver a Shinjuku ni pagar el Romancecar. Fuente: odakyu.jp/english/passes/hakone/.",
+        "verify": true
+      },
+      {
+        "name": "Shinkansen Odawara → Shin-Osaka",
         "where": "Día 9",
-        "price": "~11.500 ¥ / persona",
-        "detail": "Billete suelto. Es JR Central y no lo cubre ningún pase regional de JR West. Reservad asiento: en agosto los trenes van llenos y con 3 maletas conviene el vagón con espacio para equipaje grande.",
-        "verdict": "billete suelto"
+        "price": "Tarifa de 2027 por confirmar",
+        "detail": "Billete suelto hacia Shin-Osaka para la noche reservada en Osaka. Consultad horario y precio de 2027; con 3 maletas grandes, reservad asiento con espacio para equipaje si superan el límite indicado por el operador.",
+        "verdict": "billete suelto",
+        "verify": true
       },
       {
         "name": "Osaka Amazing Pass",
@@ -2268,7 +2303,7 @@
     "tips": [
       "<b>Reserva de asiento en shinkansen</b> — Gratis con pase, pero hay que hacerla. Con 3 maletas grandes, pedid el vagón con <b>zona de equipaje grande</b> (obligatorio reservarla en los Nozomi y Hikari para maletas de más de 160 cm de suma de dimensiones).",
       "<b>Nozomi y Mizuho</b> — Son los trenes más rápidos y <b>no están incluidos</b> en el Japan Rail Pass básico (sí en los pases regionales de JR West en su zona). Con el Hikari se tarda 20 min más y ya está.",
-      "<b>Envío de maletas (takkyubin)</b> — Podéis enviar las maletas grandes de Tokio a Kioto y pasar la noche de Hakone con una bolsa pequeña. Confirmad plazo y entrega con los hoteles.",
+      "<b>Envío de maletas (takkyubin)</b> — Podéis enviar las maletas grandes de Ueno a Osaka y pasar las noches de Ofuna y Hakone con una bolsa pequeña. Confirmad plazo y entrega con los hoteles.",
       "<b>Google Maps en Japón sí</b> — Funciona perfectamente para transporte público japonés, con horarios reales y andenes. En Corea, no: allí Naver o Kakao."
     ]
   },
@@ -2408,7 +2443,7 @@
     ]
   },
   "budget": {
-    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados; los seis hoteles figuran en Booking pero su exportación no incluye importes. Ajustad la horquilla al conocer precios de vuelos internos, coches y alojamientos.",
+    "note": "Estimación provisional para tres personas y 23 días, basada en precios de referencia de 2026. Los vuelos internacionales están reservados. Hay siete alojamientos documentados; solo consta el importe de Ofuna (142 € por dos habitaciones). Ajustad la horquilla al conocer precios de vuelos internos, coches y los demás hoteles.",
     "items": [
       {
         "concept": "Vuelos",
@@ -2422,7 +2457,7 @@
         "detail": "21 noches de alojamiento para tres, incluido el ryokan de Hakone",
         "min": 3500,
         "max": 5200,
-        "note": "El ryokan de Hakone se lleva una noche a precio de tres."
+        "note": "La noche de Ofuna ya tiene un importe confirmado de 142 € por dos habitaciones; los otros seis hoteles siguen sin importe documentado."
       },
       {
         "concept": "Transporte interno",
@@ -2544,7 +2579,7 @@
       "items": [
         "<b>El vuelo de vuelta sale de Seúl</b>. Lo que compréis en Japón seguirá con vosotros hasta entonces; dejad espacio y proteged bien lo frágil.",
         "<b>Lavandería</b> — Con 23 días, llevad ropa para unos 8–10 días y lavad durante el viaje; muchos hoteles tienen lavadora de monedas.",
-        "<b>Takkyubin</b> — Si os ayuda a viajar ligeros, enviad las maletas grandes de Tokio a Kioto y llevad solo una bolsa para la noche de Hakone. Confirmad plazos y recepción con los hoteles.",
+        "<b>Takkyubin</b> — Si os ayuda a viajar ligeros, enviad las maletas grandes de Ueno a Osaka y llevad solo una bolsa para las noches de Ofuna y Hakone. Confirmad plazos y recepción con los hoteles.",
         "<b>Vuelos internos low cost</b> — Si volaéis con Peach o Jetstar a Okinawa, el equipaje va aparte y las medidas se miden. Pesad las maletas antes.",
         "<b>Ropa para el ryokan</b> — No hace falta: en Hakone os dan yukata, y se cena y se pasea con ella."
       ]
@@ -2860,14 +2895,6 @@
       "priority": "media"
     },
     {
-      "id": "hotel-tokio-10",
-      "text": "Confirmar alojamiento para la noche del 10 de agosto en Tokio",
-      "when": "cuanto antes",
-      "why": "Tabist HOTEL UENO 39 termina el 10 y Hakone empieza el 11; la exportación no muestra hotel para esa noche.",
-      "due": "2026-12-31",
-      "priority": "urgente"
-    },
-    {
       "id": "katseye-eventos",
       "text": "Seguir anuncios oficiales de KATSEYE para los días de Seúl",
       "when": "desde primavera y de nuevo al acercarse agosto",
@@ -2957,21 +2984,21 @@
       "impact": "grande"
     },
     {
-      "title": "Nikko se mantiene; Kamakura y Enoshima son opcionales",
+      "title": "Kamakura confirmado; Enoshima opcional",
       "emoji": "🌊",
-      "text": "Nikko sigue en el día 6. El día 7 podéis ir a Kamakura y, si os apetece playa, continuar hasta Enoshima y Katase Nishihama. Si hace demasiado calor o necesitáis descanso, queda como otro día en Tokio.",
-      "impact": "opcional"
+      "text": "Nikko sigue en el día 6. El día 7 salís de Ueno, visitáis Kamakura y dormís en Ofuna; Enoshima queda como ampliación si hay energía. El día 8 vais directamente a Odawara y Hakone.",
+      "impact": "ruta confirmada"
     },
     {
       "title": "Sin Hiroshima ni Miyajima",
       "emoji": "🧭",
-      "text": "Hiroshima y Miyajima quedan fuera. La ruta mantiene Kamakura como excursión opcional y las noches de Kansai se ajustan a los hoteles registrados: cuatro en Osaka y dos en Kioto.",
+      "text": "Hiroshima y Miyajima quedan fuera. La ruta incluye una noche en Ofuna para Kamakura; las noches de Kansai se ajustan a los hoteles registrados: cuatro en Osaka y dos en Kioto.",
       "impact": "ruta"
     },
     {
       "title": "La ruta no retrocede nunca",
       "emoji": "🧭",
-      "text": "Madrid → Tokio (con Nikko y Kamakura/Enoshima opcional) → Hakone → Osaka (con Nara y quizá Himeji) → Kioto → Okinawa → Seúl → Madrid. Los vuelos internos siguen pendientes.",
+      "text": "Madrid → Tokio (con Nikko) → Kamakura/Ofuna → Hakone → Osaka (con Nara y quizá Himeji) → Kioto → Okinawa → Seúl → Madrid. Los vuelos internos siguen pendientes.",
       "impact": "estructura"
     },
     {
